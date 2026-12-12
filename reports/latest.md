@@ -1,6 +1,6 @@
-# klaw-lean4 보고서 2026-12-12
+# klaw-lean4 보고서 2026-12-13
 
-대한민국 법령을 컴파일러와 Lean 4로 검사하는 [klaw-lean4](https://github.com/klaw-lean4/klaw-lean4)의 현황입니다. 스크립트가 빌드 출력과 GitHub 기록에서 만들었고, LLM은 쓰지 않았습니다. 기간은 2026-12-06부터 2026-12-12까지 7일입니다.
+대한민국 법령을 컴파일러와 Lean 4로 검사하는 [klaw-lean4](https://github.com/klaw-lean4/klaw-lean4)의 현황입니다. 스크립트가 빌드 출력과 GitHub 기록에서 만들었고, LLM은 쓰지 않았습니다. 기간은 2026-12-07부터 2026-12-13까지 7일입니다.
 
 빌드 지표는 2026-12-12에 끝난 전체 빌드(커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7), 법령 스냅샷 2026-12-09)의 값입니다.[^m]
 
@@ -10,19 +10,19 @@
 |---|---:|---|---|
 | 유효 인용률 | 97.07% | 첫 보고 | [^m] |
 | IR 파싱률 | 96.97% | 첫 보고 | [^m] |
-| 원문 대조가 끝난 발견 | 10 | +10 · 기간 시작(2026-12-06) | [^f] |
+| 원문 대조가 끝난 발견 | 10 | +10 · 기간 시작(2026-12-07) | [^f] |
 | 공리 감사를 통과한 Lean 선언 | 1,697,751 | 첫 보고 | [^m] |
-| 열린 버그 이슈 | 8 | +8 · 기간 시작(2026-12-06) | [^g] |
+| 열린 버그 이슈 | 8 | +8 · 기간 시작(2026-12-07) | [^g] |
 
 유효 인용률은 인용한 조·항·호가 실제로 있는 비율이고, IR 파싱률은 문장을 규범 형식으로 읽은 비율입니다. 공리 감사 선언 수는 빌드 실행마다 센 수의 합이라 고유한 선언의 수보다 큽니다.
 
 ## 2. 빌드별 지표
 
-![빌드별 유효 인용률 (%)](charts/2026-12-12/refs.svg)
+![빌드별 유효 인용률 (%)](charts/2026-12-13/refs.svg)
 
-![빌드별 IR 파싱률 (%)](charts/2026-12-12/parse.svg)
+![빌드별 IR 파싱률 (%)](charts/2026-12-13/parse.svg)
 
-![빌드별 공리 감사를 통과한 Lean 선언 수](charts/2026-12-12/audit.svg)
+![빌드별 공리 감사를 통과한 Lean 선언 수](charts/2026-12-13/audit.svg)
 
 | 빌드 | 커밋 | 코퍼스 | 법령 수 | 유효 인용률 | 원문 왕복률 | IR 파싱률 | A | B | C | M | 충돌 후보 | 해소 쌍 | 공리 감사 선언 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -248,7 +248,7 @@ klaw-lean4 README의 글입니다.[^l]
 |---|---:|---:|---:|
 | check.sh·빌드 신뢰성 | 21 | 13 | 62% |
 | 오탐 정리: 구조·정의·과태료 | 18 | 3 | 86% |
-| 운영: 이슈·라벨 체계 | 17 | 4 | 81% |
+| 운영: 이슈·라벨 체계 | 20 | 1 | 95% |
 | 저장소 공개 마무리 | 5 | 0 | 100% |
 | 판정 정밀도와 집계 | 27 | 16 | 63% |
 
@@ -277,8 +277,12 @@ klaw-lean4 README의 글입니다.[^l]
 
 나머지 108건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
 
-### 닫힌 이슈 115건
+### 닫힌 이슈 119건
 
+- [#283](https://github.com/klaw-lean4/klaw-lean4/issues/283) 옵시디언 문서화 본격 진행
+- [#289](https://github.com/klaw-lean4/klaw-lean4/issues/289) IR 형식 사람용 보고서 자동 생성 (상위)
+- [#288](https://github.com/klaw-lean4/klaw-lean4/issues/288) IR 보고서: 전체 빌드 뒤와 하루 한 번 자동 갱신
+- [#287](https://github.com/klaw-lean4/klaw-lean4/issues/287) IR 보고서: 별도 보고서 레포와 그 Pages, vault Reports/로 게시
 - [#286](https://github.com/klaw-lean4/klaw-lean4/issues/286) IR 보고서: 원문 대조가 끝난 발견 목록
 - [#285](https://github.com/klaw-lean4/klaw-lean4/issues/285) IR 보고서: 생성 스크립트와 템플릿 (LLM 없이)
 - [#284](https://github.com/klaw-lean4/klaw-lean4/issues/284) IR 보고서: 빌드별 지표 시계열 저장
@@ -295,12 +299,8 @@ klaw-lean4 README의 글입니다.[^l]
 - [#139](https://github.com/klaw-lean4/klaw-lean4/issues/139) 부칙 인용 간주 규정 표: 코퍼스 밖 법령명 인용 분류(옛 법령명·폐지·표기 차이)와 구조 결함의 간주 사실(#140 합침)
 - [#275](https://github.com/klaw-lean4/klaw-lean4/issues/275) 서버 상태 감시: 쓰인 swap 양으로 경보를 내고, 기준선에서 경보가 깜빡임
 - [#271](https://github.com/klaw-lean4/klaw-lean4/issues/271) 서버 상태 감시: 메모리 경보를 커널 워터마크처럼 세 단계로, PSI 함께
-- [#212](https://github.com/klaw-lean4/klaw-lean4/issues/212) 조례 법률유보 후보 26만 건: 지방자치법 제28조 단서대로 받는 쪽과 위임 근거를 나누고 읽기로 남기기
-- [#262](https://github.com/klaw-lean4/klaw-lean4/issues/262) 빌드 줄: 메모리 예약을 실제 사용량에 맞춰 동적으로 (은행원 알고리즘)
-- [#259](https://github.com/klaw-lean4/klaw-lean4/issues/259) 빌드 줄: 전체 빌드가 줄 상태에 따라 작업자 수를 줄이고 늘리기 (작은 일과 겹쳐 돌기)
-- [#266](https://github.com/klaw-lean4/klaw-lean4/issues/266) 빌드 줄 현황판: 코어별 사용률과 작업별 CPU 할당·사용 표시
 
-나머지 95건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
+나머지 99건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
 
 이 절의 수는 GitHub 기록에서 셌습니다.[^g]
 
@@ -315,5 +315,5 @@ klaw-lean4 README의 글입니다.[^l]
 [^m]: 이 보고서 레포의 `data/metrics.jsonl`, 마지막 줄의 커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7)
 [^b]: 이 보고서 레포의 `data/build.json`, 커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7)
 [^f]: klaw-lean4의 [`docs/ir-report/findings.jsonl`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/docs/ir-report/findings.jsonl). 마지막 빌드와 맞춰 본 결과는 이 보고서 레포의 `data/findings.jsonl`
-[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-12 17:39
+[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-13 07:08
 [^l]: klaw-lean4의 [`README.md`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/README.md) "한계" 절과 코퍼스 표 아래 주의
