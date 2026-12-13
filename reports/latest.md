@@ -1,36 +1,45 @@
-# klaw-lean4 보고서 2026-12-13
+# klaw-lean4 보고서 2026-12-14
 
-대한민국 법령을 컴파일러와 Lean 4로 검사하는 [klaw-lean4](https://github.com/klaw-lean4/klaw-lean4)의 현황입니다. 스크립트가 빌드 출력과 GitHub 기록에서 만들었고, LLM은 쓰지 않았습니다. 기간은 2026-12-07부터 2026-12-13까지 7일입니다.
+대한민국 법령을 컴파일러와 Lean 4로 검사하는 [klaw-lean4](https://github.com/klaw-lean4/klaw-lean4)의 현황입니다. 스크립트가 빌드 출력과 GitHub 기록에서 만들었고, LLM은 쓰지 않았습니다. 기간은 2026-12-08부터 2026-12-14까지 7일입니다.
 
-빌드 지표는 2026-12-12에 끝난 전체 빌드(커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7), 법령 스냅샷 2026-12-09)의 값입니다.[^m]
+빌드 지표는 2026-12-14에 끝난 전체 빌드(커밋 [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34), 법령 스냅샷 2026-12-09)의 값입니다.[^m]
 
 ## 1. 한 쪽 요약
 
 | 지표 | 값 | 증감 · 비교한 때 | 출처 |
 |---|---:|---|---|
-| 유효 인용률 | 97.07% | 첫 보고 | [^m] |
-| IR 파싱률 | 96.97% | 첫 보고 | [^m] |
-| 원문 대조가 끝난 발견 | 10 | +10 · 기간 시작(2026-12-07) | [^f] |
-| 공리 감사를 통과한 Lean 선언 | 1,697,751 | 첫 보고 | [^m] |
-| 열린 버그 이슈 | 6 | +6 · 기간 시작(2026-12-07) | [^g] |
+| 유효 인용률 | 95.80% | -1.27%p · 앞 빌드(2026-12-12) | [^m] |
+| IR 파싱률 | 96.44% | -0.54%p · 앞 빌드(2026-12-12) | [^m] |
+| 원문 대조가 끝난 발견 | 10 | +10 · 기간 시작(2026-12-08) | [^f] |
+| 공리 감사를 통과한 Lean 선언 | 모름 | 비교할 값 없음 · 앞 빌드(2026-12-12) | [^m] |
+| 열린 버그 이슈 | 6 | +6 · 기간 시작(2026-12-08) | [^g] |
 
 유효 인용률은 인용한 조·항·호가 실제로 있는 비율이고, IR 파싱률은 문장을 규범 형식으로 읽은 비율입니다. 공리 감사 선언 수는 빌드 실행마다 센 수의 합이라 고유한 선언의 수보다 큽니다.
 
 ## 2. 빌드별 지표
 
-![빌드별 유효 인용률 (%)](charts/2026-12-13/refs.svg)
+![빌드별 유효 인용률 (%)](charts/2026-12-14/refs.svg)
 
-![빌드별 IR 파싱률 (%)](charts/2026-12-13/parse.svg)
+![빌드별 IR 파싱률 (%)](charts/2026-12-14/parse.svg)
 
-![빌드별 공리 감사를 통과한 Lean 선언 수](charts/2026-12-13/audit.svg)
+![빌드별 공리 감사를 통과한 Lean 선언 수](charts/2026-12-14/audit.svg)
 
 | 빌드 | 커밋 | 코퍼스 | 법령 수 | 유효 인용률 | 원문 왕복률 | IR 파싱률 | A | B | C | M | 충돌 후보 | 해소 쌍 | 공리 감사 선언 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 행정심판례 | 64,864 | 80.96% | 100.00% | 83.87% | 0 | 0 | 0 | 7 | 0 | 2 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 헌재결정례 | 68,272 | 30.18% | 100.00% | 88.97% | 0 | 0 | 0 | 4 | 0 | 1 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 법령해석례 | 38,491 | 81.12% | 100.00% | 81.39% | 0 | 0 | 4 | 1 | 4 | 19 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 법령·행정규칙 | 29,512 | 97.81% | 100.00% | 97.21% | 15,802 | 0 | 66 | 3,926 | 66 | 2,058 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 별표·서식 목록 | 35,152 | 97.50% | 100.00% | 94.96% | 332 | 0 | 0 | 44 | 0 | 11 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 자치법규 | 167,988 | 97.38% | 100.00% | 97.56% | 145,362 | 0 | 193 | 24,030 | 182 | 2,397 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 판례 | 154,627 | 52.22% | 100.00% | 81.37% | 0 | 0 | 9 | 34 | 3 | 144 | 모름 |
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 조약 | 33,130 | 92.51% | 100.00% | 88.28% | 0 | 0 | 0 | 4 | 0 | 14 | 모름 |
 | 2026-12-12 | [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7) | 법령·행정규칙 | 29,512 | 97.65% | 100.00% | 96.78% | 16,854 | 0 | 65 | 1,775 | 65 | 2,071 | 350,952 |
 | 2026-12-12 | [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7) | 자치법규 | 167,988 | 96.68% | 100.00% | 97.03% | 145,307 | 0 | 190 | 1,771 | 179 | 2,088 | 1,346,799 |
 
 | 빌드 | 커밋 | 빌드 시간 | 최고 메모리 |
 |---|---|---:|---:|
+| 2026-12-14 | [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34) | 5.3시간 | 20.1GiB |
 | 2026-12-12 | [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7) | 모름 | 모름 |
 
 등급: A 구조 결함(커널 확인), B 모든 상황에서 충돌, C 증인이 있거나 읽기에 따라 충돌, M 기계적 신호. A와 M은 후보를 센 수이고 링커·파서의 오탐이 들어 있습니다(5절). 원문과 대조한 것은 4절에만 싣습니다.[^m]
@@ -41,40 +50,58 @@
 
 | 코퍼스 | 위계 | 문장 단위 | IR 파싱률 |
 |---|---|---:|---:|
-| 법령·행정규칙 | 헌법 | 400 | 97.00% |
-| 법령·행정규칙 | 법률 | 456,371 | 97.51% |
-| 법령·행정규칙 | 대통령령 | 406,091 | 98.80% |
-| 법령·행정규칙 | 총리령·부령 | 299,784 | 98.93% |
-| 법령·행정규칙 | 행정규칙 | 1,498,801 | 95.60% |
-| 법령·행정규칙 | 규칙 | 20,144 | 95.93% |
-| 자치법규 | 조례 | 6,785,273 | 97.13% |
-| 자치법규 | 규칙 | 1,728,588 | 96.66% |
+| 행정심판례 | 9 | 89,589 | 83.87% |
+| 헌재결정례 | 9 | 88,193 | 88.97% |
+| 법령해석례 | 9 | 11,277 | 81.39% |
+| 법령·행정규칙 | 헌법 | 400 | 98.25% |
+| 법령·행정규칙 | 법률 | 456,371 | 98.27% |
+| 법령·행정규칙 | 대통령령 | 406,091 | 99.06% |
+| 법령·행정규칙 | 총리령·부령 | 299,784 | 99.17% |
+| 법령·행정규칙 | 행정규칙 | 1,498,801 | 96.00% |
+| 법령·행정규칙 | 규칙 | 20,144 | 96.50% |
+| 별표·서식 목록 | 법률 | 276 | 93.84% |
+| 별표·서식 목록 | 대통령령 | 22,355 | 95.97% |
+| 별표·서식 목록 | 총리령·부령 | 120,586 | 94.78% |
+| 별표·서식 목록 | 규칙 | 77 | 100.00% |
+| 자치법규 | 조례 | 6,785,273 | 97.67% |
+| 자치법규 | 규칙 | 1,728,588 | 97.11% |
+| 판례 | 9 | 542,178 | 81.37% |
+| 조약 | 법률 | 153,599 | 88.28% |
 
 ### 구조 검사별 신호 수
 
-| 등급 | 검사 | 법령·행정규칙 | 자치법규 |
-|---|---|---:|---:|
-| A | 없는 별표·서식 인용 | 1,380 | 119,446 |
-| A | 없는 조 인용 | 4,765 | 6,681 |
-| A | 없는 항 인용 | 3,775 | 6,570 |
-| A | 없는 호 인용 | 2,736 | 6,246 |
-| A | 없는 목 인용 | 2,169 | 2,428 |
-| A | 삭제된 조 인용 | 1,192 | 3,016 |
-| A | 같은 조 번호가 둘 | 344 | 571 |
-| A | 삭제된 항 인용 | 260 | 349 |
-| A | 부칙의 없는 조 인용 | 233 | 0 |
-| M | 위임 미이행 후보 | 1,621 | 0 |
-| M | 없는 별표·서식 인용 | 2 | 1,069 |
-| M | 삭제된 조 인용 | 21 | 393 |
-| M | 없는 호 인용 | 28 | 74 |
-| M | 없는 항 인용 | 30 | 61 |
-| M | 없는 조 인용 | 20 | 46 |
-| M | 없는 목 인용 | 13 | 32 |
-| M | 삭제된 항 인용 | 9 | 30 |
-| M | 같은 조 번호가 둘 | 0 | 5 |
-| M | 준용 순환 | 1 | 1 |
-| M | 위헌 결정 뒤 개정됨 | 2 | 0 |
-| M | 위헌 결정 조문이 남음 | 1 | 0 |
+| 등급 | 검사 | 행정심판례 | 헌재결정례 | 법령해석례 | 법령·행정규칙 | 별표·서식 목록 | 자치법규 | 판례 | 조약 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 없는 별표·서식 인용 | 0 | 0 | 0 | 1,380 | 0 | 119,446 | 0 | 0 |
+| A | 없는 조 인용 | 0 | 0 | 0 | 4,333 | 74 | 6,676 | 0 | 0 |
+| A | 없는 항 인용 | 0 | 0 | 0 | 3,262 | 93 | 6,573 | 0 | 0 |
+| A | 없는 호 인용 | 0 | 0 | 0 | 2,662 | 52 | 6,258 | 0 | 0 |
+| A | 없는 목 인용 | 0 | 0 | 0 | 2,178 | 2 | 2,439 | 0 | 0 |
+| A | 삭제된 조 인용 | 0 | 0 | 0 | 1,150 | 96 | 3,047 | 0 | 0 |
+| A | 같은 조 번호가 둘 | 0 | 0 | 0 | 344 | 0 | 571 | 0 | 0 |
+| A | 삭제된 항 인용 | 0 | 0 | 0 | 260 | 15 | 352 | 0 | 0 |
+| A | 부칙의 없는 조 인용 | 0 | 0 | 0 | 233 | 0 | 0 | 0 | 0 |
+| M | itemJump | 0 | 0 | 0 | 876 | 0 | 15,729 | 0 | 0 |
+| M | paraJump | 0 | 0 | 0 | 1,112 | 0 | 3,791 | 0 | 0 |
+| M | effectiveDate | 0 | 0 | 0 | 6 | 0 | 2,480 | 0 | 0 |
+| M | 위임 미이행 후보 | 0 | 0 | 0 | 1,620 | 0 | 0 | 0 | 0 |
+| M | 없는 별표·서식 인용 | 0 | 0 | 0 | 2 | 0 | 1,069 | 0 | 0 |
+| M | 삭제된 조 인용 | 0 | 0 | 0 | 21 | 5 | 393 | 0 | 0 |
+| M | citeOrder | 1 | 3 | 1 | 88 | 1 | 152 | 24 | 2 |
+| M | 없는 호 인용 | 0 | 0 | 0 | 28 | 2 | 74 | 0 | 0 |
+| M | 없는 항 인용 | 0 | 0 | 0 | 30 | 1 | 61 | 0 | 0 |
+| M | provisionExpired | 0 | 0 | 0 | 41 | 0 | 37 | 0 | 0 |
+| M | 없는 조 인용 | 0 | 0 | 0 | 20 | 3 | 46 | 1 | 0 |
+| M | invalidDate | 5 | 1 | 0 | 6 | 0 | 48 | 7 | 0 |
+| M | 없는 목 인용 | 0 | 0 | 0 | 13 | 0 | 32 | 0 | 0 |
+| M | 삭제된 항 인용 | 0 | 0 | 0 | 11 | 2 | 30 | 0 | 0 |
+| M | repeatedWord | 1 | 0 | 0 | 13 | 2 | 22 | 2 | 2 |
+| M | caseCiteMissing | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+| M | 같은 조 번호가 둘 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| M | treatyCiteMissing | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| M | 준용 순환 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| M | 위헌 결정 뒤 개정됨 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| M | 위헌 결정 조문이 남음 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 
 ### 원문 유형별 입력
 
@@ -202,14 +229,33 @@
 
 | 코퍼스 | 원인 | 문장 단위 | 비중 | 많이 나온 끝말 |
 |---|---|---:|---:|---|
-| 법령·행정규칙 | 모르는 술어 | 40,686 | 47.17% | 등(2,384), 보칙(1,528), 관리(1,360), 사항(883), 운영(836) |
-| 법령·행정규칙 | 문법에 맞는 읽기가 없음 | 33,979 | 39.39% |  |
-| 법령·행정규칙 | 문장이 너무 김 | 7,040 | 8.16% |  |
-| 법령·행정규칙 | 각 호의 문법 | 4,553 | 5.28% |  |
-| 자치법규 | 모르는 술어 | 140,794 | 55.76% | 삭제(2,619), 경우(1,472), 사항(1,314), 사람(708), 이동&#93;(594) |
-| 자치법규 | 문법에 맞는 읽기가 없음 | 95,058 | 37.65% |  |
-| 자치법규 | 문장이 너무 김 | 9,265 | 3.67% |  |
-| 자치법규 | 각 호의 문법 | 7,377 | 2.92% |  |
+| 행정심판례 | 모르는 술어 | 8,929 | 61.80% | 기각(2,072), 인용(717), 각하(646), 일부인용(369), 취소청구(287) |
+| 행정심판례 | 문장이 너무 김 | 3,602 | 24.93% |  |
+| 행정심판례 | 문법에 맞는 읽기가 없음 | 1,918 | 13.27% |  |
+| 헌재결정례 | 문법에 맞는 읽기가 없음 | 5,088 | 52.29% |  |
+| 헌재결정례 | 문장이 너무 김 | 3,045 | 31.29% |  |
+| 헌재결정례 | 모르는 술어 | 1,597 | 16.41% | 반대의견(204), 있지만(118), 검사(60), 것이지만(52), 않으나(31) |
+| 법령해석례 | 문법에 맞는 읽기가 없음 | 1,864 | 88.80% |  |
+| 법령해석례 | 모르는 술어 | 136 | 6.48% | 경우(9), 경우,(8), 받았으나(8), 하였으나(8), 말함(7) |
+| 법령해석례 | 문장이 너무 김 | 99 | 4.72% |  |
+| 법령·행정규칙 | 모르는 술어 | 40,686 | 54.37% | 등(2,384), 보칙(1,528), 관리(1,360), 사항(883), 운영(836) |
+| 법령·행정규칙 | 문법에 맞는 읽기가 없음 | 22,708 | 30.35% |  |
+| 법령·행정규칙 | 문장이 너무 김 | 7,039 | 9.41% |  |
+| 법령·행정규칙 | 각 호의 문법 | 4,396 | 5.87% |  |
+| 별표·서식 목록 | 모르는 술어 | 4,730 | 65.54% | 것(125), 한(90), 끝(63), 며(46), 있(46) |
+| 별표·서식 목록 | 문법에 맞는 읽기가 없음 | 2,270 | 31.45% |  |
+| 별표·서식 목록 | 문장이 너무 김 | 217 | 3.01% |  |
+| 자치법규 | 모르는 술어 | 140,794 | 67.72% | 삭제(2,619), 경우(1,472), 사항(1,314), 사람(708), 이동&#93;(653) |
+| 자치법규 | 문법에 맞는 읽기가 없음 | 50,591 | 24.33% |  |
+| 자치법규 | 문장이 너무 김 | 9,265 | 4.46% |  |
+| 자치법규 | 각 호의 문법 | 7,267 | 3.50% |  |
+| 판례 | 모르는 술어 | 49,980 | 49.47% | 사례(18,968), 지급하라(11,474), 판결(2,053), 이행하라(1,429), 무죄(1,359) |
+| 판례 | 문법에 맞는 읽기가 없음 | 26,310 | 26.04% |  |
+| 판례 | 문장이 너무 김 | 24,740 | 24.49% |  |
+| 조약 | 문법에 맞는 읽기가 없음 | 8,286 | 46.03% |  |
+| 조약 | 모르는 술어 | 5,562 | 30.90% | 목적상,(235), 경우(167), 규정(159), 것(126), 최종규정(85) |
+| 조약 | 각 호의 문법 | 3,283 | 18.24% |  |
+| 조약 | 문장이 너무 김 | 870 | 4.83% |  |
 
 출처[^b]
 
@@ -221,8 +267,8 @@
 | [#209](https://github.com/klaw-lean4/klaw-lean4/issues/209) | 법령 파서가 &lt;조문참고자료&gt;의 조 단위 개정·이동 표지를 버림 | 판정 정밀도와 집계 | bug, status: in-progress |
 | [#214](https://github.com/klaw-lean4/klaw-lean4/issues/214) | 부칙이 정한 효력 기한이 지난 조항을 현행 규범으로 읽음 (근로기준법 제53조제3항 등) | 판정 정밀도와 집계 | bug, status: in-progress |
 | [#304](https://github.com/klaw-lean4/klaw-lean4/issues/304) | 문장층: '"…"이라는 표시'의 '이라는'이 주어로 읽힘 | 판정 정밀도와 집계 | bug, status: todo |
-| [#306](https://github.com/klaw-lean4/klaw-lean4/issues/306) | 민감 정보 훅의 자체 시험이 실패함: 사설 대역 IP 를 패턴은 빼고 시험은 막기를 기대 | 없음 | area: infra, bug, status: todo |
-| [#343](https://github.com/klaw-lean4/klaw-lean4/issues/343) | 문장층: '타인의 주거나'의 명사 '주거'가 '주다'의 활용으로 읽혀 나열에서 빠짐 | 없음 | bug, status: in-progress |
+| [#362](https://github.com/klaw-lean4/klaw-lean4/issues/362) | Rust 구동기가 빌드 줄 몫(KLAW_GRANT)을 따르지 않아 --jobs 그대로 메모리를 씀 | 없음 | area: infra, bug |
+| [#363](https://github.com/klaw-lean4/klaw-lean4/issues/363) | kbuild 가 오래된 Rust 실행 파일을 확인 없이 쓰고, 어느 구동기로 돌았는지 남지 않음 | 없음 | area: infra, bug |
 
 전체 6건 가운데 앞의 6건입니다. 릴리스를 막는 것, 마일스톤이 있는 것 순서입니다.[^g]
 
@@ -240,20 +286,28 @@ klaw-lean4 README의 글입니다.[^l]
 
 ## 6. 진행 상황
 
-- **전체 빌드 실패**: 2026-12-13 20:31, 커밋 [`8d1c3ec`](https://github.com/klaw-lean4/klaw-lean4/commit/8d1c3ec017cc034370b33f4f2a1fc8b7568161c7). 지표는 앞 빌드의 값입니다.[^x]
-
 ### 마일스톤
 
 | 마일스톤 | 닫힌 이슈 | 열린 이슈 | 진척 |
 |---|---:|---:|---:|
-| check.sh·빌드 신뢰성 | 28 | 8 | 78% |
-| 오탐 정리: 구조·정의·과태료 | 18 | 3 | 86% |
+| check.sh·빌드 신뢰성 | 35 | 1 | 97% |
+| 오탐 정리: 구조·정의·과태료 | 20 | 1 | 95% |
 | 운영: 이슈·라벨 체계 | 21 | 0 | 100% |
 | 저장소 공개 마무리 | 5 | 0 | 100% |
-| 판정 정밀도와 집계 | 31 | 13 | 70% |
+| 판정 정밀도와 집계 | 34 | 10 | 77% |
 
-### 머지된 PR 147건
+### 머지된 PR 157건
 
+- [#345](https://github.com/klaw-lean4/klaw-lean4/pull/345) fix(resolve): 인용 링커 조각 연결·동명 지자체 org 매칭·외부 문서/괄호 오연결 수정 (#207, #239, #265)
+- [#344](https://github.com/klaw-lean4/klaw-lean4/pull/344) 문장층: 앞말을 보고 '주거나'의 명사 '주거'와 동사 '주다'를 가름 (#343)
+- [#342](https://github.com/klaw-lean4/klaw-lean4/pull/342) feat(pilot): 대통령선거일 규칙의 헌법 제68조 ① 구간 충족 여부 Lean 형식화 (#233)
+- [#346](https://github.com/klaw-lean4/klaw-lean4/pull/346) fix: 장·절 표제 행을 조문 텍스트에서 제거 (#318)
+- [#367](https://github.com/klaw-lean4/klaw-lean4/pull/367) feat(rust): CI·거버넌스·보안 훅 도구 klaw-tools 크레이트 신설 (#366)
+- [#360](https://github.com/klaw-lean4/klaw-lean4/pull/360) feat(remote): 원격 빌드 워커 임대·CAS·조각 위임·입력 고정·자원 매칭 구현 (#276-#281)
+- [#359](https://github.com/klaw-lean4/klaw-lean4/pull/359) feat: klaw-queue 같은 일 합치기(--key), 끝 대기(--wait), 알림(--notify) 추가 (#243)
+- [#341](https://github.com/klaw-lean4/klaw-lean4/pull/341) docs(rigor): 해소 우선순위 설명을 resolved() 구현과 일치시킴 (#229)
+- [#340](https://github.com/klaw-lean4/klaw-lean4/pull/340) fix(hooks): 민감 정보 훅 자체 시험 수정 및 CI ops 연결 (#306)
+- [#354](https://github.com/klaw-lean4/klaw-lean4/pull/354) ops: lake 실행 PATH 폴백과 runner 유닛 elan drop-in (#353)
 - [#339](https://github.com/klaw-lean4/klaw-lean4/pull/339) docs: 에이전트 절차서 및 PR 양식을 Rust 기본 파이프라인 기준으로 통일 (#338)
 - [#337](https://github.com/klaw-lean4/klaw-lean4/pull/337) rust: 열린 Rust 파이프라인·공유 파싱 캐시·다단계 병렬화 PR 통합 (#180, #328, #331)
 - [#335](https://github.com/klaw-lean4/klaw-lean4/pull/335) ops: Rust OS-Wide 동적 시스템 큐(klaw-queue-rs) 구현 및 Discord 관제 현황판 고도화 (#334)
@@ -264,43 +318,33 @@ klaw-lean4 README의 글입니다.[^l]
 - [#326](https://github.com/klaw-lean4/klaw-lean4/pull/326) ci: Copilot Setup Steps의 runs-on을 klaw-copilot으로 수정 (#325)
 - [#320](https://github.com/klaw-lean4/klaw-lean4/pull/320) ci: PR 커밋 작성자·Co-authored-by 공용 에이전트 이메일 차단 (#319)
 - [#307](https://github.com/klaw-lean4/klaw-lean4/pull/307) 문장층: 어미 '-거나'를 앞말과 관계없이 연결 어미로 태깅 (#303)
-- [#315](https://github.com/klaw-lean4/klaw-lean4/pull/315) 증분 빌드: 코드가 바뀌면 옛 문장층·파스 결과를 다시 쓰지 않는다 (#300)
-- [#324](https://github.com/klaw-lean4/klaw-lean4/pull/324) Actions 빌드 병렬 처리: klaw-queue --serial-on-heavy 및 server-check 복수 러너 대응 (#322)
-- [#314](https://github.com/klaw-lean4/klaw-lean4/pull/314) 과태료: 금액 정규식이 긴 숫자 줄에서 지수 시간으로 되돌아가지 않게 한다 (#240)
-- [#305](https://github.com/klaw-lean4/klaw-lean4/pull/305) 검사·감사 결정성: covers_detail 증인 순서, junyongCycle SCC 정규화, 다중 바이트 XML 감사 (#202, #206, #235)
-- [#296](https://github.com/klaw-lean4/klaw-lean4/pull/296) psi-guard: 없는 cgroup 건너뜀, PSI 경보 가용 메모리 문턱 (#295)
-- [#313](https://github.com/klaw-lean4/klaw-lean4/pull/313) 빌드: 기준일 뒤 시행 법령도 문장층 파일을 쓰고, 문장층 실패는 실패로 끝낸다 (#299)
-- [#298](https://github.com/klaw-lean4/klaw-lean4/pull/298) 빌드 알림 채널: 카테고리마다 메시지 하나를 고치고 기록은 스레드로 (#297)
-- [#317](https://github.com/klaw-lean4/klaw-lean4/pull/317) docs: GitHub noreply 이메일 형식 명시 및 workflow.md 안내 수정 (#316)
-- [#274](https://github.com/klaw-lean4/klaw-lean4/pull/274) 모든 원문 유형에 규범 분석·충돌 검사·Lean 검증, slice의 조각 기준 (#258, #261)
-- [#311](https://github.com/klaw-lean4/klaw-lean4/pull/311) TEAM.md: 일을 끝낼 때 vault 노트를 확인 (#290)
 
-나머지 127건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
+나머지 137건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
 
-### 닫힌 이슈 142건
+### 닫힌 이슈 158건
 
+- [#265](https://github.com/klaw-lean4/klaw-lean4/issues/265) 인용 링커: 「」 없는 이름·약칭·학칙·조약 인용이 자기 법으로 이어져 A 결함이 됨 (#145 표본)
+- [#239](https://github.com/klaw-lean4/klaw-lean4/issues/239) 이름이 같은 다른 지자체 자치법규로 인용이 읽는 순서에 따라 풀림
+- [#207](https://github.com/klaw-lean4/klaw-lean4/issues/207) 링커: '제X조제1항 본문ㆍ제3항'의 제3항이 앞 조가 아니라 자기 조로 감 (danglingPara 132건)
+- [#343](https://github.com/klaw-lean4/klaw-lean4/issues/343) 문장층: '타인의 주거나'의 명사 '주거'가 '주다'의 활용으로 읽혀 나열에서 빠짐
+- [#233](https://github.com/klaw-lean4/klaw-lean4/issues/233) 대통령선거일: 공직선거법 제34조의 날짜 규칙이 헌법 제68조 ①의 70~40일 구간에 늘 드는지 Lean으로
+- [#318](https://github.com/klaw-lean4/klaw-lean4/issues/318) 파싱: 행정규칙 등의 장·절 표제(제N편/장/절/관)가 앞 조문·항에 합쳐져 unknownPredicate 실패로 잡히는 문제
+- [#281](https://github.com/klaw-lean4/klaw-lean4/issues/281) 원격 빌드 워커: 멀리 떨어진 PC에 조각 빌드를 나눠 맡기기 (상위)
+- [#280](https://github.com/klaw-lean4/klaw-lean4/issues/280) 원격 빌드 워커: 자원 매칭과 현황판 워커 상태
+- [#279](https://github.com/klaw-lean4/klaw-lean4/issues/279) 원격 빌드 워커: 입력 고정·버전 검증·스냅샷 동기화
+- [#278](https://github.com/klaw-lean4/klaw-lean4/issues/278) 원격 빌드 워커: kbuild 문장층 조각을 독립 작업으로, 합치기 시한 뒤 직접 실행
+- [#277](https://github.com/klaw-lean4/klaw-lean4/issues/277) 원격 빌드 워커: 결과 업로드·내용 해시 저장소·버퍼
+- [#276](https://github.com/klaw-lean4/klaw-lean4/issues/276) 원격 빌드 워커: klaw-queue 임대·하트비트·재큐
+- [#243](https://github.com/klaw-lean4/klaw-lean4/issues/243) 빌드 줄: 같은 일 합치기와 끝났을 때 알림 (기다리는 쪽 폴링 없애기)
+- [#229](https://github.com/klaw-lean4/klaw-lean4/issues/229) RIGOR.md 해소 우선순위(신법·상위법 우선)가 resolved 구현과 다름
+- [#306](https://github.com/klaw-lean4/klaw-lean4/issues/306) 민감 정보 훅의 자체 시험이 실패함: 사설 대역 IP 를 패턴은 빼고 시험은 막기를 기대
+- [#353](https://github.com/klaw-lean4/klaw-lean4/issues/353) 코퍼스 빌드가 runner 에서 lake 를 찾지 못해 실패한다 (systemd PATH 에 elan 없음)
 - [#338](https://github.com/klaw-lean4/klaw-lean4/issues/338) docs: 에이전트 절차서 및 PR 양식을 Rust 기본 파이프라인 기준으로 통일
 - [#331](https://github.com/klaw-lean4/klaw-lean4/issues/331) rust: 남은 파이프라인 모듈(kdeleg·kquorum·kdocs·kbuild) 포팅 및 빌드 병렬화·최적화 (#180 후속)
 - [#328](https://github.com/klaw-lean4/klaw-lean4/issues/328) 전체 코퍼스 빌드: 자치법규 조각마다 같은 문맥 법령 12만 건을 다시 파싱한다
 - [#334](https://github.com/klaw-lean4/klaw-lean4/issues/334) ops: Rust 기반 운영체제 전반 동적 리소스 큐(klaw-queue-rs) 및 Discord 관제 대시보드 개편
-- [#147](https://github.com/klaw-lean4/klaw-lean4/issues/147) 법령 DB: 서버 메모리 측정 후 PostgreSQL 원본 + Elasticsearch 검색 구축 (#127)
-- [#308](https://github.com/klaw-lean4/klaw-lean4/issues/308) 문장층: '취소 또는 정지할 수 있다'처럼 서술 명사가 또는·및으로 이어진 술어를 읽지 못함 (#192 후속)
-- [#273](https://github.com/klaw-lean4/klaw-lean4/issues/273) 파싱 실패 문장에서 정규화 규칙 갱신안을 받아 게이트로 거르는 도구와 규칙 표
-- [#325](https://github.com/klaw-lean4/klaw-lean4/issues/325) CI: Copilot Setup Steps 워크플로우가 self-hosted 라벨 불일치로 queued에 멈춤
-- [#319](https://github.com/klaw-lean4/klaw-lean4/issues/319) CI: PR 커밋 작성자·Co-authored-by 공용 에이전트 이메일 차단으로 기여자 분리
-- [#303](https://github.com/klaw-lean4/klaw-lean4/issues/303) 문장층: '거치거나·받거나·있거나'가 명사 + '나'로 읽혀 앞 절의 서술어가 목적어·조건에 묶임
-- [#300](https://github.com/klaw-lean4/klaw-lean4/issues/300) 증분 빌드: 파서·판례 코드가 바뀌어도 옛 문장층·판례 결과를 다시 씀
-- [#301](https://github.com/klaw-lean4/klaw-lean4/issues/301) 모든 종류의 스냅샷 데이터 파싱
-- [#322](https://github.com/klaw-lean4/klaw-lean4/issues/322) Actions 빌드 병렬 처리: 자원 여유·대규모 빌드 부재 시 server-check 병렬 실행
-- [#240](https://github.com/klaw-lean4/klaw-lean4/issues/240) kfine MONEY 정규식이 개정 날짜 목록에서 지수 시간 역추적
-- [#235](https://github.com/klaw-lean4/klaw-lean4/issues/235) source_audit: 다중 바이트 인코딩 선언 XML 하나로 감사 단계가 멈춘다
-- [#206](https://github.com/klaw-lean4/klaw-lean4/issues/206) junyongCycle 결함의 순서와 대표 조문이 PYTHONHASHSEED에 따라 달라짐 (set 순회 DFS)
-- [#202](https://github.com/klaw-lean4/klaw-lean4/issues/202) covers_detail 증인이 PYTHONHASHSEED에 따라 달라짐 (set 순회)
-- [#295](https://github.com/klaw-lean4/klaw-lean4/issues/295) psi-guard: 없는 유닛을 멈추려다 실패하고, 메모리가 넉넉할 때도 PSI만으로 crit 를 깜빡인다
-- [#299](https://github.com/klaw-lean4/klaw-lean4/issues/299) 빌드: 기준일 뒤 시행 법령·문장층 예외가 결과에서 조용히 빠지고, 자치법규 요약에 문맥 법령이 섞임
-- [#297](https://github.com/klaw-lean4/klaw-lean4/issues/297) 빌드 알림 채널: 카테고리마다 메시지 하나를 고치고 기록은 스레드로
 
-나머지 122건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
+나머지 138건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
 
 이 절의 수는 GitHub 기록에서 셌습니다.[^g]
 
@@ -312,9 +356,8 @@ klaw-lean4 README의 글입니다.[^l]
 
 ## 출처
 
-[^m]: 이 보고서 레포의 `data/metrics.jsonl`, 마지막 줄의 커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7)
-[^b]: 이 보고서 레포의 `data/build.json`, 커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7)
+[^m]: 이 보고서 레포의 `data/metrics.jsonl`, 마지막 줄의 커밋 [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34)
+[^b]: 이 보고서 레포의 `data/build.json`, 커밋 [`65dc5de`](https://github.com/klaw-lean4/klaw-lean4/commit/65dc5dee52c3a94aef0bbbd34439631febdf6f34)
 [^f]: klaw-lean4의 [`docs/ir-report/findings.jsonl`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/docs/ir-report/findings.jsonl). 마지막 빌드와 맞춰 본 결과는 이 보고서 레포의 `data/findings.jsonl`
-[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-13 20:40
+[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-14 03:26
 [^l]: klaw-lean4의 [`README.md`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/README.md) "한계" 절과 코퍼스 표 아래 주의
-[^x]: 이 보고서 레포의 `data/failures.jsonl`

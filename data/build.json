@@ -1,51 +1,119 @@
 {
- "commit": "ea1fdf0186120d818e790497e72626d778b915b7",
+ "commit": "65dc5dee52c3a94aef0bbbd34439631febdf6f34",
  "fail_reason": {
+  "decc": {
+   "grammar": 1918,
+   "tooLong": 3602,
+   "unknownPredicate": 8929
+  },
+  "detc": {
+   "grammar": 5088,
+   "tooLong": 3045,
+   "unknownPredicate": 1597
+  },
+  "expc": {
+   "grammar": 1864,
+   "tooLong": 99,
+   "unknownPredicate": 136
+  },
   "law": {
-   "grammar": 33979,
-   "itemGrammar": 4553,
-   "tooLong": 7040,
+   "grammar": 22708,
+   "itemGrammar": 4396,
+   "tooLong": 7039,
    "unknownPredicate": 40686
   },
+  "licbyl": {
+   "grammar": 2270,
+   "tooLong": 217,
+   "unknownPredicate": 4730
+  },
   "ordin": {
-   "grammar": 95058,
-   "itemGrammar": 7377,
+   "grammar": 50591,
+   "itemGrammar": 7267,
    "tooLong": 9265,
    "unknownPredicate": 140794
+  },
+  "prec": {
+   "grammar": 26310,
+   "tooLong": 24740,
+   "unknownPredicate": 49980
+  },
+  "trty": {
+   "grammar": 8286,
+   "itemGrammar": 3283,
+   "tooLong": 870,
+   "unknownPredicate": 5562
   }
  },
  "faults": {
+  "decc": {
+   "M/citeOrder": 1,
+   "M/invalidDate": 5,
+   "M/repeatedWord": 1
+  },
+  "detc": {
+   "M/citeOrder": 3,
+   "M/invalidDate": 1
+  },
+  "expc": {
+   "M/citeOrder": 1
+  },
   "law": {
    "A/addendumDangling": 233,
    "A/danglingAnnex": 1380,
-   "A/danglingArticle": 4765,
-   "A/danglingItem": 2736,
-   "A/danglingMok": 2169,
-   "A/danglingPara": 3775,
-   "A/deletedArticle": 1192,
+   "A/danglingArticle": 4333,
+   "A/danglingItem": 2662,
+   "A/danglingMok": 2178,
+   "A/danglingPara": 3262,
+   "A/deletedArticle": 1150,
    "A/deletedPara": 260,
    "A/duplicateArticle": 344,
+   "M/caseCiteMissing": 5,
+   "M/citeOrder": 88,
    "M/danglingAnnex": 2,
    "M/danglingArticle": 20,
    "M/danglingItem": 28,
    "M/danglingMok": 13,
    "M/danglingPara": 30,
-   "M/delegationUnreceived": 1621,
+   "M/delegationUnreceived": 1620,
    "M/deletedArticle": 21,
-   "M/deletedPara": 9,
+   "M/deletedPara": 11,
+   "M/effectiveDate": 6,
+   "M/invalidDate": 6,
+   "M/itemJump": 876,
    "M/junyongCycle": 1,
+   "M/paraJump": 1112,
+   "M/provisionExpired": 41,
+   "M/repeatedWord": 13,
+   "M/treatyCiteMissing": 3,
    "M/unconstitutionalAmendedAfter": 2,
    "M/unconstitutionalInForce": 1
   },
+  "licbyl": {
+   "A/danglingArticle": 74,
+   "A/danglingItem": 52,
+   "A/danglingMok": 2,
+   "A/danglingPara": 93,
+   "A/deletedArticle": 96,
+   "A/deletedPara": 15,
+   "M/citeOrder": 1,
+   "M/danglingArticle": 3,
+   "M/danglingItem": 2,
+   "M/danglingPara": 1,
+   "M/deletedArticle": 5,
+   "M/deletedPara": 2,
+   "M/repeatedWord": 2
+  },
   "ordin": {
    "A/danglingAnnex": 119446,
-   "A/danglingArticle": 6681,
-   "A/danglingItem": 6246,
-   "A/danglingMok": 2428,
-   "A/danglingPara": 6570,
-   "A/deletedArticle": 3016,
-   "A/deletedPara": 349,
+   "A/danglingArticle": 6676,
+   "A/danglingItem": 6258,
+   "A/danglingMok": 2439,
+   "A/danglingPara": 6573,
+   "A/deletedArticle": 3047,
+   "A/deletedPara": 352,
    "A/duplicateArticle": 571,
+   "M/citeOrder": 152,
    "M/danglingAnnex": 1069,
    "M/danglingArticle": 46,
    "M/danglingItem": 74,
@@ -54,7 +122,23 @@
    "M/deletedArticle": 393,
    "M/deletedPara": 30,
    "M/duplicateArticle": 5,
-   "M/junyongCycle": 1
+   "M/effectiveDate": 2480,
+   "M/invalidDate": 48,
+   "M/itemJump": 15729,
+   "M/junyongCycle": 1,
+   "M/paraJump": 3791,
+   "M/provisionExpired": 37,
+   "M/repeatedWord": 22
+  },
+  "prec": {
+   "M/citeOrder": 24,
+   "M/danglingArticle": 1,
+   "M/invalidDate": 7,
+   "M/repeatedWord": 2
+  },
+  "trty": {
+   "M/citeOrder": 2,
+   "M/repeatedWord": 2
   }
  },
  "findings_in_build": {
@@ -73,40 +157,88 @@
   "정의불일치:54332:제2조:의무기록": true
  },
  "levels": {
+  "decc": {
+   "9": {
+    "fail": 14449,
+    "ok": 75140
+   }
+  },
+  "detc": {
+   "9": {
+    "fail": 9730,
+    "ok": 78463
+   }
+  },
+  "expc": {
+   "9": {
+    "fail": 2099,
+    "ok": 9178
+   }
+  },
   "law": {
    "0": {
-    "fail": 12,
-    "ok": 388
+    "fail": 7,
+    "ok": 393
    },
    "1": {
-    "fail": 11344,
-    "ok": 445027
+    "fail": 7883,
+    "ok": 448488
    },
    "2": {
-    "fail": 4879,
-    "ok": 401212
+    "fail": 3825,
+    "ok": 402266
    },
    "3": {
-    "fail": 3203,
-    "ok": 296581
+    "fail": 2491,
+    "ok": 297293
    },
    "4": {
-    "fail": 66001,
-    "ok": 1432800
+    "fail": 59917,
+    "ok": 1438884
    },
    "6": {
-    "fail": 819,
-    "ok": 19325
+    "fail": 706,
+    "ok": 19438
+   }
+  },
+  "licbyl": {
+   "1": {
+    "fail": 17,
+    "ok": 259
+   },
+   "2": {
+    "fail": 901,
+    "ok": 21454
+   },
+   "3": {
+    "fail": 6299,
+    "ok": 114287
+   },
+   "6": {
+    "fail": 0,
+    "ok": 77
    }
   },
   "ordin": {
    "5": {
-    "fail": 194746,
-    "ok": 6590527
+    "fail": 158020,
+    "ok": 6627253
    },
    "6": {
-    "fail": 57748,
-    "ok": 1670840
+    "fail": 49897,
+    "ok": 1678691
+   }
+  },
+  "prec": {
+   "9": {
+    "fail": 101030,
+    "ok": 441148
+   }
+  },
+  "trty": {
+   "1": {
+    "fail": 18001,
+    "ok": 135598
    }
   }
  },
@@ -158,6 +290,72 @@
   }
  },
  "unknown_tails": {
+  "decc": [
+   [
+    "기각",
+    2072
+   ],
+   [
+    "인용",
+    717
+   ],
+   [
+    "각하",
+    646
+   ],
+   [
+    "일부인용",
+    369
+   ],
+   [
+    "취소청구",
+    287
+   ]
+  ],
+  "detc": [
+   [
+    "반대의견",
+    204
+   ],
+   [
+    "있지만",
+    118
+   ],
+   [
+    "검사",
+    60
+   ],
+   [
+    "것이지만",
+    52
+   ],
+   [
+    "않으나",
+    31
+   ]
+  ],
+  "expc": [
+   [
+    "경우",
+    9
+   ],
+   [
+    "경우,",
+    8
+   ],
+   [
+    "받았으나",
+    8
+   ],
+   [
+    "하였으나",
+    8
+   ],
+   [
+    "말함",
+    7
+   ]
+  ],
   "law": [
    [
     "등",
@@ -180,6 +378,28 @@
     836
    ]
   ],
+  "licbyl": [
+   [
+    "것",
+    125
+   ],
+   [
+    "한",
+    90
+   ],
+   [
+    "끝",
+    63
+   ],
+   [
+    "며",
+    46
+   ],
+   [
+    "있",
+    46
+   ]
+  ],
   "ordin": [
    [
     "삭제",
@@ -199,7 +419,51 @@
    ],
    [
     "이동]",
-    594
+    653
+   ]
+  ],
+  "prec": [
+   [
+    "사례",
+    18968
+   ],
+   [
+    "지급하라",
+    11474
+   ],
+   [
+    "판결",
+    2053
+   ],
+   [
+    "이행하라",
+    1429
+   ],
+   [
+    "무죄",
+    1359
+   ]
+  ],
+  "trty": [
+   [
+    "목적상,",
+    235
+   ],
+   [
+    "경우",
+    167
+   ],
+   [
+    "규정",
+    159
+   ],
+   [
+    "것",
+    126
+   ],
+   [
+    "최종규정",
+    85
    ]
   ]
  }
