@@ -12,7 +12,7 @@
 | IR 파싱률 | 96.97% | 첫 보고 | [^m] |
 | 원문 대조가 끝난 발견 | 10 | +10 · 기간 시작(2026-12-07) | [^f] |
 | 공리 감사를 통과한 Lean 선언 | 1,697,751 | 첫 보고 | [^m] |
-| 열린 버그 이슈 | 8 | +8 · 기간 시작(2026-12-07) | [^g] |
+| 열린 버그 이슈 | 6 | +6 · 기간 시작(2026-12-07) | [^g] |
 
 유효 인용률은 인용한 조·항·호가 실제로 있는 비율이고, IR 파싱률은 문장을 규범 형식으로 읽은 비율입니다. 공리 감사 선언 수는 빌드 실행마다 센 수의 합이라 고유한 선언의 수보다 큽니다.
 
@@ -219,14 +219,12 @@
 |---|---|---|---|
 | [#208](https://github.com/klaw-lean4/klaw-lean4/issues/208) | 헌재 대조가 주문을 읽지 못함: 결정요지·사건 개요로 판단하고 「」 없는 법령명을 놓침 | 오탐 정리: 구조·정의·과태료 | bug, false-positive, status: in-progress |
 | [#209](https://github.com/klaw-lean4/klaw-lean4/issues/209) | 법령 파서가 &lt;조문참고자료&gt;의 조 단위 개정·이동 표지를 버림 | 판정 정밀도와 집계 | bug, status: in-progress |
-| [#214](https://github.com/klaw-lean4/klaw-lean4/issues/214) | 부칙이 정한 효력 기한이 지난 조항을 현행 규범으로 읽음 (근로기준법 제53조제3항 등) | 판정 정밀도와 집계 | bug, status: todo |
-| [#303](https://github.com/klaw-lean4/klaw-lean4/issues/303) | 문장층: '거치거나·받거나·있거나'가 명사 + '나'로 읽혀 앞 절의 서술어가 목적어·조건에 묶임 | 판정 정밀도와 집계 | bug, status: in-progress |
+| [#214](https://github.com/klaw-lean4/klaw-lean4/issues/214) | 부칙이 정한 효력 기한이 지난 조항을 현행 규범으로 읽음 (근로기준법 제53조제3항 등) | 판정 정밀도와 집계 | bug, status: in-progress |
 | [#304](https://github.com/klaw-lean4/klaw-lean4/issues/304) | 문장층: '"…"이라는 표시'의 '이라는'이 주어로 읽힘 | 판정 정밀도와 집계 | bug, status: todo |
-| [#299](https://github.com/klaw-lean4/klaw-lean4/issues/299) | 빌드: 기준일 뒤 시행 법령·문장층 예외가 결과에서 조용히 빠지고, 자치법규 요약에 문맥 법령이 섞임 | 없음 | bug, status: in-progress |
-| [#300](https://github.com/klaw-lean4/klaw-lean4/issues/300) | 증분 빌드: 파서·판례 코드가 바뀌어도 옛 문장층·판례 결과를 다시 씀 | 없음 | bug, status: todo |
 | [#306](https://github.com/klaw-lean4/klaw-lean4/issues/306) | 민감 정보 훅의 자체 시험이 실패함: 사설 대역 IP 를 패턴은 빼고 시험은 막기를 기대 | 없음 | area: infra, bug, status: todo |
+| [#343](https://github.com/klaw-lean4/klaw-lean4/issues/343) | 문장층: '타인의 주거나'의 명사 '주거'가 '주다'의 활용으로 읽혀 나열에서 빠짐 | 없음 | bug, status: in-progress |
 
-전체 8건 가운데 앞의 8건입니다. 릴리스를 막는 것, 마일스톤이 있는 것 순서입니다.[^g]
+전체 6건 가운데 앞의 6건입니다. 릴리스를 막는 것, 마일스톤이 있는 것 순서입니다.[^g]
 
 ### 알려진 한계
 
@@ -242,65 +240,67 @@ klaw-lean4 README의 글입니다.[^l]
 
 ## 6. 진행 상황
 
+- **전체 빌드 실패**: 2026-12-13 20:31, 커밋 [`8d1c3ec`](https://github.com/klaw-lean4/klaw-lean4/commit/8d1c3ec017cc034370b33f4f2a1fc8b7568161c7). 지표는 앞 빌드의 값입니다.[^x]
+
 ### 마일스톤
 
 | 마일스톤 | 닫힌 이슈 | 열린 이슈 | 진척 |
 |---|---:|---:|---:|
-| check.sh·빌드 신뢰성 | 21 | 13 | 62% |
+| check.sh·빌드 신뢰성 | 28 | 8 | 78% |
 | 오탐 정리: 구조·정의·과태료 | 18 | 3 | 86% |
-| 운영: 이슈·라벨 체계 | 20 | 1 | 95% |
+| 운영: 이슈·라벨 체계 | 21 | 0 | 100% |
 | 저장소 공개 마무리 | 5 | 0 | 100% |
-| 판정 정밀도와 집계 | 27 | 16 | 63% |
+| 판정 정밀도와 집계 | 31 | 13 | 70% |
 
-### 머지된 PR 128건
+### 머지된 PR 147건
 
+- [#339](https://github.com/klaw-lean4/klaw-lean4/pull/339) docs: 에이전트 절차서 및 PR 양식을 Rust 기본 파이프라인 기준으로 통일 (#338)
+- [#337](https://github.com/klaw-lean4/klaw-lean4/pull/337) rust: 열린 Rust 파이프라인·공유 파싱 캐시·다단계 병렬화 PR 통합 (#180, #328, #331)
+- [#335](https://github.com/klaw-lean4/klaw-lean4/pull/335) ops: Rust OS-Wide 동적 시스템 큐(klaw-queue-rs) 구현 및 Discord 관제 현황판 고도화 (#334)
+- [#327](https://github.com/klaw-lean4/klaw-lean4/pull/327) 법령 DB: PostgreSQL 원본 스키마·적재기·백업 검증 및 Elasticsearch(nori) 동기화 (#147)
+- [#312](https://github.com/klaw-lean4/klaw-lean4/pull/312) 문장층: '취소 또는 정지할 수 있다'처럼 이어진 술어를 읽음 (#308)
+- [#321](https://github.com/klaw-lean4/klaw-lean4/pull/321) 문장층: 읽지 못한 문장에만 쓰는 표기 규칙 표와 갱신안 게이트 도구 (#273)
+- [#323](https://github.com/klaw-lean4/klaw-lean4/pull/323) 부칙이 정한 효력 기한이 지난 조항을 신호로 내고 충돌 짝에서 뺌 (#214)
+- [#326](https://github.com/klaw-lean4/klaw-lean4/pull/326) ci: Copilot Setup Steps의 runs-on을 klaw-copilot으로 수정 (#325)
+- [#320](https://github.com/klaw-lean4/klaw-lean4/pull/320) ci: PR 커밋 작성자·Co-authored-by 공용 에이전트 이메일 차단 (#319)
+- [#307](https://github.com/klaw-lean4/klaw-lean4/pull/307) 문장층: 어미 '-거나'를 앞말과 관계없이 연결 어미로 태깅 (#303)
+- [#315](https://github.com/klaw-lean4/klaw-lean4/pull/315) 증분 빌드: 코드가 바뀌면 옛 문장층·파스 결과를 다시 쓰지 않는다 (#300)
+- [#324](https://github.com/klaw-lean4/klaw-lean4/pull/324) Actions 빌드 병렬 처리: klaw-queue --serial-on-heavy 및 server-check 복수 러너 대응 (#322)
+- [#314](https://github.com/klaw-lean4/klaw-lean4/pull/314) 과태료: 금액 정규식이 긴 숫자 줄에서 지수 시간으로 되돌아가지 않게 한다 (#240)
+- [#305](https://github.com/klaw-lean4/klaw-lean4/pull/305) 검사·감사 결정성: covers_detail 증인 순서, junyongCycle SCC 정규화, 다중 바이트 XML 감사 (#202, #206, #235)
+- [#296](https://github.com/klaw-lean4/klaw-lean4/pull/296) psi-guard: 없는 cgroup 건너뜀, PSI 경보 가용 메모리 문턱 (#295)
+- [#313](https://github.com/klaw-lean4/klaw-lean4/pull/313) 빌드: 기준일 뒤 시행 법령도 문장층 파일을 쓰고, 문장층 실패는 실패로 끝낸다 (#299)
+- [#298](https://github.com/klaw-lean4/klaw-lean4/pull/298) 빌드 알림 채널: 카테고리마다 메시지 하나를 고치고 기록은 스레드로 (#297)
+- [#317](https://github.com/klaw-lean4/klaw-lean4/pull/317) docs: GitHub noreply 이메일 형식 명시 및 workflow.md 안내 수정 (#316)
+- [#274](https://github.com/klaw-lean4/klaw-lean4/pull/274) 모든 원문 유형에 규범 분석·충돌 검사·Lean 검증, slice의 조각 기준 (#258, #261)
 - [#311](https://github.com/klaw-lean4/klaw-lean4/pull/311) TEAM.md: 일을 끝낼 때 vault 노트를 확인 (#290)
-- [#310](https://github.com/klaw-lean4/klaw-lean4/pull/310) IR 보고서: 빌드 지표, 발견 목록, 보고서 생성과 게시 (#284~#288)
-- [#291](https://github.com/klaw-lean4/klaw-lean4/pull/291) TEAM.md: 팀 vault(작업 기록)를 언제 읽고 쓰는지 (#290)
-- [#302](https://github.com/klaw-lean4/klaw-lean4/pull/302) AGENTS.md: 에이전트 커밋 이메일은 부리는 사람의 noreply 로
-- [#309](https://github.com/klaw-lean4/klaw-lean4/pull/309) 핵심 파이프라인 통합 오케스트레이터(klaw-pipeline) 및 KLAW_RUST=1 전체 단계 포팅 (#180)
-- [#294](https://github.com/klaw-lean4/klaw-lean4/pull/294) Copilot 준비 단계 워크플로를 main 에 (#292)
-- [#293](https://github.com/klaw-lean4/klaw-lean4/pull/293) Copilot cloud agent 전용 self-hosted 러너 (#292)
-- [#272](https://github.com/klaw-lean4/klaw-lean4/pull/272) 서버 상태 감시: 메모리 세 단계(주의·위험·치명)와 PSI (#271)
-- [#248](https://github.com/klaw-lean4/klaw-lean4/pull/248) 자치법규 법률유보: 지방자치법 제28조 단서대로 받는 쪽·근거·읽기로 판정 (#212)
-- [#270](https://github.com/klaw-lean4/klaw-lean4/pull/270) klaw-queue: 기록 없는 일의 메모리 몫이 4G 아래로 내려가게 (#262)
-- [#269](https://github.com/klaw-lean4/klaw-lean4/pull/269) 빌드 줄: 작업자 수·메모리·동시에 도는 수를 줄 상태에 맞춰 조절 (#259, #262)
-- [#268](https://github.com/klaw-lean4/klaw-lean4/pull/268) README: 구조 신호(A) 수에 오탐이 섞여 있음을 적음 (#145 원문 대조)
-- [#267](https://github.com/klaw-lean4/klaw-lean4/pull/267) 빌드 줄 현황판: 코어별 사용률과 작업별 CPU 할당·사용 표시 (#266)
-- [#264](https://github.com/klaw-lean4/klaw-lean4/pull/264) 빌드 줄 현황판: 줄 전체와 실시간 메모리 표시 (#263)
-- [#260](https://github.com/klaw-lean4/klaw-lean4/pull/260) 빌드 줄 현황판: 팀 채팅에 실시간 표시 (#254)
-- [#255](https://github.com/klaw-lean4/klaw-lean4/pull/255) 빌드 줄 현황판: 팀 채팅에 실시간 표시 (#254)
-- [#257](https://github.com/klaw-lean4/klaw-lean4/pull/257) corpus-build: 상한 안에서 끝까지 돌게 하고 조각 요약·경로 가리기 (#256)
-- [#253](https://github.com/klaw-lean4/klaw-lean4/pull/253) 문장층: 읽기 잘림 표시를 최소 비용 읽기가 바뀔 때만, '…하려는 자' 주어 (#245)
-- [#251](https://github.com/klaw-lean4/klaw-lean4/pull/251) 빌드 줄: 짧은 일 먼저·MLFQ 강등, 사라진 대기표 복구 (#241, #250)
-- [#247](https://github.com/klaw-lean4/klaw-lean4/pull/247) 전체 빌드: 자치법규를 시·도 묶음 조각으로 나누고 다른 조각은 문맥으로 (#178)
 
-나머지 108건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
+나머지 127건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
 
-### 닫힌 이슈 119건
+### 닫힌 이슈 142건
 
-- [#283](https://github.com/klaw-lean4/klaw-lean4/issues/283) 옵시디언 문서화 본격 진행
-- [#289](https://github.com/klaw-lean4/klaw-lean4/issues/289) IR 형식 사람용 보고서 자동 생성 (상위)
-- [#288](https://github.com/klaw-lean4/klaw-lean4/issues/288) IR 보고서: 전체 빌드 뒤와 하루 한 번 자동 갱신
-- [#287](https://github.com/klaw-lean4/klaw-lean4/issues/287) IR 보고서: 별도 보고서 레포와 그 Pages, vault Reports/로 게시
-- [#286](https://github.com/klaw-lean4/klaw-lean4/issues/286) IR 보고서: 원문 대조가 끝난 발견 목록
-- [#285](https://github.com/klaw-lean4/klaw-lean4/issues/285) IR 보고서: 생성 스크립트와 템플릿 (LLM 없이)
-- [#284](https://github.com/klaw-lean4/klaw-lean4/issues/284) IR 보고서: 빌드별 지표 시계열 저장
-- [#290](https://github.com/klaw-lean4/klaw-lean4/issues/290) 팀 에이전트 지침에 vault(작업 기록) 쓰는 규칙이 없음
-- [#292](https://github.com/klaw-lean4/klaw-lean4/issues/292) Copilot cloud agent를 팀 서버의 격리된 self-hosted runner에서 돌리기
-- [#252](https://github.com/klaw-lean4/klaw-lean4/issues/252) 자치법규 '없는 별표 인용' 대부분이 별표 구분·번호를 순번으로 읽은 탓
-- [#220](https://github.com/klaw-lean4/klaw-lean4/issues/220) 민법 인용 대조: '동법'·준용 관형절·개정 전 판본·본조 항이 엉뚱한 조로 이어짐
-- [#192](https://github.com/klaw-lean4/klaw-lean4/issues/192) 문장 문법 실패가 CONJW·ADNW에 몰림 (#62 나)
-- [#188](https://github.com/klaw-lean4/klaw-lean4/issues/188) 판례·행정심판례·법령해석례·조약을 분석에 넣기: 인용 대조층과 조약 규범
-- [#180](https://github.com/klaw-lean4/klaw-lean4/issues/180) 빌드 메모리: 단계 경계를 파일로 바꾸고 단계마다 Rust로 교체 (측정 → 스트리밍 → Rust)
-- [#161](https://github.com/klaw-lean4/klaw-lean4/issues/161) 서버 빌드 줄: 코퍼스 빌드를 한 번에 하나만 (self-hosted runner + concurrency, 공용 잠금)
-- [#155](https://github.com/klaw-lean4/klaw-lean4/issues/155) 릴리스: 버전 체계, 릴리스 기준과 주기, develop → main 정기 반영
-- [#150](https://github.com/klaw-lean4/klaw-lean4/issues/150) 서버 OOM 대비: DB·검색엔진 복구와 PSI 기반 메모리 압력 감지
-- [#139](https://github.com/klaw-lean4/klaw-lean4/issues/139) 부칙 인용 간주 규정 표: 코퍼스 밖 법령명 인용 분류(옛 법령명·폐지·표기 차이)와 구조 결함의 간주 사실(#140 합침)
-- [#275](https://github.com/klaw-lean4/klaw-lean4/issues/275) 서버 상태 감시: 쓰인 swap 양으로 경보를 내고, 기준선에서 경보가 깜빡임
-- [#271](https://github.com/klaw-lean4/klaw-lean4/issues/271) 서버 상태 감시: 메모리 경보를 커널 워터마크처럼 세 단계로, PSI 함께
+- [#338](https://github.com/klaw-lean4/klaw-lean4/issues/338) docs: 에이전트 절차서 및 PR 양식을 Rust 기본 파이프라인 기준으로 통일
+- [#331](https://github.com/klaw-lean4/klaw-lean4/issues/331) rust: 남은 파이프라인 모듈(kdeleg·kquorum·kdocs·kbuild) 포팅 및 빌드 병렬화·최적화 (#180 후속)
+- [#328](https://github.com/klaw-lean4/klaw-lean4/issues/328) 전체 코퍼스 빌드: 자치법규 조각마다 같은 문맥 법령 12만 건을 다시 파싱한다
+- [#334](https://github.com/klaw-lean4/klaw-lean4/issues/334) ops: Rust 기반 운영체제 전반 동적 리소스 큐(klaw-queue-rs) 및 Discord 관제 대시보드 개편
+- [#147](https://github.com/klaw-lean4/klaw-lean4/issues/147) 법령 DB: 서버 메모리 측정 후 PostgreSQL 원본 + Elasticsearch 검색 구축 (#127)
+- [#308](https://github.com/klaw-lean4/klaw-lean4/issues/308) 문장층: '취소 또는 정지할 수 있다'처럼 서술 명사가 또는·및으로 이어진 술어를 읽지 못함 (#192 후속)
+- [#273](https://github.com/klaw-lean4/klaw-lean4/issues/273) 파싱 실패 문장에서 정규화 규칙 갱신안을 받아 게이트로 거르는 도구와 규칙 표
+- [#325](https://github.com/klaw-lean4/klaw-lean4/issues/325) CI: Copilot Setup Steps 워크플로우가 self-hosted 라벨 불일치로 queued에 멈춤
+- [#319](https://github.com/klaw-lean4/klaw-lean4/issues/319) CI: PR 커밋 작성자·Co-authored-by 공용 에이전트 이메일 차단으로 기여자 분리
+- [#303](https://github.com/klaw-lean4/klaw-lean4/issues/303) 문장층: '거치거나·받거나·있거나'가 명사 + '나'로 읽혀 앞 절의 서술어가 목적어·조건에 묶임
+- [#300](https://github.com/klaw-lean4/klaw-lean4/issues/300) 증분 빌드: 파서·판례 코드가 바뀌어도 옛 문장층·판례 결과를 다시 씀
+- [#301](https://github.com/klaw-lean4/klaw-lean4/issues/301) 모든 종류의 스냅샷 데이터 파싱
+- [#322](https://github.com/klaw-lean4/klaw-lean4/issues/322) Actions 빌드 병렬 처리: 자원 여유·대규모 빌드 부재 시 server-check 병렬 실행
+- [#240](https://github.com/klaw-lean4/klaw-lean4/issues/240) kfine MONEY 정규식이 개정 날짜 목록에서 지수 시간 역추적
+- [#235](https://github.com/klaw-lean4/klaw-lean4/issues/235) source_audit: 다중 바이트 인코딩 선언 XML 하나로 감사 단계가 멈춘다
+- [#206](https://github.com/klaw-lean4/klaw-lean4/issues/206) junyongCycle 결함의 순서와 대표 조문이 PYTHONHASHSEED에 따라 달라짐 (set 순회 DFS)
+- [#202](https://github.com/klaw-lean4/klaw-lean4/issues/202) covers_detail 증인이 PYTHONHASHSEED에 따라 달라짐 (set 순회)
+- [#295](https://github.com/klaw-lean4/klaw-lean4/issues/295) psi-guard: 없는 유닛을 멈추려다 실패하고, 메모리가 넉넉할 때도 PSI만으로 crit 를 깜빡인다
+- [#299](https://github.com/klaw-lean4/klaw-lean4/issues/299) 빌드: 기준일 뒤 시행 법령·문장층 예외가 결과에서 조용히 빠지고, 자치법규 요약에 문맥 법령이 섞임
+- [#297](https://github.com/klaw-lean4/klaw-lean4/issues/297) 빌드 알림 채널: 카테고리마다 메시지 하나를 고치고 기록은 스레드로
 
-나머지 99건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
+나머지 122건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
 
 이 절의 수는 GitHub 기록에서 셌습니다.[^g]
 
@@ -315,5 +315,6 @@ klaw-lean4 README의 글입니다.[^l]
 [^m]: 이 보고서 레포의 `data/metrics.jsonl`, 마지막 줄의 커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7)
 [^b]: 이 보고서 레포의 `data/build.json`, 커밋 [`ea1fdf0`](https://github.com/klaw-lean4/klaw-lean4/commit/ea1fdf0186120d818e790497e72626d778b915b7)
 [^f]: klaw-lean4의 [`docs/ir-report/findings.jsonl`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/docs/ir-report/findings.jsonl). 마지막 빌드와 맞춰 본 결과는 이 보고서 레포의 `data/findings.jsonl`
-[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-13 07:08
+[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-13 20:40
 [^l]: klaw-lean4의 [`README.md`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/README.md) "한계" 절과 코퍼스 표 아래 주의
+[^x]: 이 보고서 레포의 `data/failures.jsonl`
