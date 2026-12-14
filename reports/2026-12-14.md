@@ -310,6 +310,7 @@ klaw-lean4 README의 글입니다.[^l]
 ## 6. 진행 상황
 
 - **전체 빌드 실패**: 2026-12-14 12:58, 커밋 [`cefbca4`](https://github.com/klaw-lean4/klaw-lean4/commit/cefbca476de02f901cc842ae8a7ce002a047e973). 지표는 앞 빌드의 값입니다.[^x]
+- **전체 빌드 실패**: 2026-12-14 13:43, 커밋 [`8dcc08d`](https://github.com/klaw-lean4/klaw-lean4/commit/8dcc08d26360e99b9b0801c2dee7b48861e571b5). 지표는 앞 빌드의 값입니다.[^x]
 
 ### 마일스톤
 
@@ -318,7 +319,7 @@ klaw-lean4 README의 글입니다.[^l]
 | check.sh·빌드 신뢰성 | 36 | 0 | 100% |
 | 오탐 정리: 구조·정의·과태료 | 21 | 0 | 100% |
 | 운영: 이슈·라벨 체계 | 21 | 0 | 100% |
-| 저장소 공개 마무리 | 5 | 0 | 100% |
+| 저장소 공개 마무리 | 5 | 1 | 83% |
 | 판정 정밀도와 집계 | 43 | 1 | 98% |
 
 ### 머지된 PR 170건
@@ -384,6 +385,6 @@ klaw-lean4 README의 글입니다.[^l]
 [^m]: 이 보고서 레포의 `data/metrics.jsonl`, 마지막 줄의 커밋 [`d0d91e5`](https://github.com/klaw-lean4/klaw-lean4/commit/d0d91e5090ae6f9e5c7e2b208de9cd19b69a332c)
 [^b]: 이 보고서 레포의 `data/build.json`, 커밋 [`d0d91e5`](https://github.com/klaw-lean4/klaw-lean4/commit/d0d91e5090ae6f9e5c7e2b208de9cd19b69a332c)
 [^f]: klaw-lean4의 [`docs/ir-report/findings.jsonl`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/docs/ir-report/findings.jsonl). 마지막 빌드와 맞춰 본 결과는 이 보고서 레포의 `data/findings.jsonl`
-[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-14 12:58
+[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-14 13:52
 [^l]: klaw-lean4의 [`README.md`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/README.md) "한계" 절과 코퍼스 표 아래 주의
 [^x]: 이 보고서 레포의 `data/failures.jsonl`
