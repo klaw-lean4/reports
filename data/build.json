@@ -1,13 +1,13 @@
 {
- "commit": "65dc5dee52c3a94aef0bbbd34439631febdf6f34",
+ "commit": "d0d91e5090ae6f9e5c7e2b208de9cd19b69a332c",
  "fail_reason": {
   "decc": {
-   "grammar": 1918,
+   "grammar": 1919,
    "tooLong": 3602,
    "unknownPredicate": 8929
   },
   "detc": {
-   "grammar": 5088,
+   "grammar": 5081,
    "tooLong": 3045,
    "unknownPredicate": 1597
   },
@@ -17,32 +17,32 @@
    "unknownPredicate": 136
   },
   "law": {
-   "grammar": 22708,
-   "itemGrammar": 4396,
-   "tooLong": 7039,
-   "unknownPredicate": 40686
+   "grammar": 21138,
+   "itemGrammar": 4359,
+   "tooLong": 7026,
+   "unknownPredicate": 13206
   },
   "licbyl": {
-   "grammar": 2270,
+   "grammar": 2150,
    "tooLong": 217,
-   "unknownPredicate": 4730
+   "unknownPredicate": 4735
   },
   "ordin": {
-   "grammar": 50591,
-   "itemGrammar": 7267,
+   "grammar": 50350,
+   "itemGrammar": 7246,
    "tooLong": 9265,
-   "unknownPredicate": 140794
+   "unknownPredicate": 140845
   },
   "prec": {
-   "grammar": 26310,
-   "tooLong": 24740,
-   "unknownPredicate": 49980
+   "grammar": 26290,
+   "tooLong": 24903,
+   "unknownPredicate": 50158
   },
   "trty": {
-   "grammar": 8286,
+   "grammar": 8202,
    "itemGrammar": 3283,
-   "tooLong": 870,
-   "unknownPredicate": 5562
+   "tooLong": 872,
+   "unknownPredicate": 5566
   }
  },
  "faults": {
@@ -59,74 +59,74 @@
    "M/citeOrder": 1
   },
   "law": {
-   "A/addendumDangling": 233,
+   "A/addendumDangling": 234,
    "A/danglingAnnex": 1380,
-   "A/danglingArticle": 4333,
-   "A/danglingItem": 2662,
-   "A/danglingMok": 2178,
-   "A/danglingPara": 3262,
-   "A/deletedArticle": 1150,
-   "A/deletedPara": 260,
+   "A/danglingArticle": 3289,
+   "A/danglingItem": 2478,
+   "A/danglingMok": 2180,
+   "A/danglingPara": 2872,
+   "A/deletedArticle": 1149,
+   "A/deletedPara": 255,
    "A/duplicateArticle": 344,
    "M/caseCiteMissing": 5,
    "M/citeOrder": 88,
    "M/danglingAnnex": 2,
-   "M/danglingArticle": 20,
-   "M/danglingItem": 28,
+   "M/danglingArticle": 18,
+   "M/danglingItem": 21,
    "M/danglingMok": 13,
-   "M/danglingPara": 30,
-   "M/delegationUnreceived": 1620,
-   "M/deletedArticle": 21,
-   "M/deletedPara": 11,
+   "M/danglingPara": 24,
+   "M/delegationUnreceived": 1604,
+   "M/deletedArticle": 20,
+   "M/deletedPara": 10,
    "M/effectiveDate": 6,
    "M/invalidDate": 6,
-   "M/itemJump": 876,
+   "M/itemJump": 873,
    "M/junyongCycle": 1,
-   "M/paraJump": 1112,
+   "M/paraJump": 1111,
    "M/provisionExpired": 41,
    "M/repeatedWord": 13,
    "M/treatyCiteMissing": 3,
-   "M/unconstitutionalAmendedAfter": 2,
-   "M/unconstitutionalInForce": 1
+   "M/unconstitutionalAmendedAfter": 117,
+   "M/unconstitutionalInForce": 24
   },
   "licbyl": {
-   "A/danglingArticle": 74,
+   "A/danglingArticle": 75,
    "A/danglingItem": 52,
    "A/danglingMok": 2,
-   "A/danglingPara": 93,
-   "A/deletedArticle": 96,
+   "A/danglingPara": 91,
+   "A/deletedArticle": 97,
    "A/deletedPara": 15,
    "M/citeOrder": 1,
-   "M/danglingArticle": 3,
+   "M/danglingArticle": 2,
    "M/danglingItem": 2,
-   "M/danglingPara": 1,
-   "M/deletedArticle": 5,
+   "M/danglingPara": 4,
+   "M/deletedArticle": 4,
    "M/deletedPara": 2,
    "M/repeatedWord": 2
   },
   "ordin": {
-   "A/danglingAnnex": 119446,
-   "A/danglingArticle": 6676,
-   "A/danglingItem": 6258,
-   "A/danglingMok": 2439,
-   "A/danglingPara": 6573,
-   "A/deletedArticle": 3047,
-   "A/deletedPara": 352,
-   "A/duplicateArticle": 571,
-   "M/citeOrder": 152,
-   "M/danglingAnnex": 1069,
-   "M/danglingArticle": 46,
-   "M/danglingItem": 74,
-   "M/danglingMok": 32,
-   "M/danglingPara": 61,
-   "M/deletedArticle": 393,
-   "M/deletedPara": 30,
-   "M/duplicateArticle": 5,
-   "M/effectiveDate": 2480,
+   "A/danglingAnnex": 119221,
+   "A/danglingArticle": 5024,
+   "A/danglingItem": 6092,
+   "A/danglingMok": 2432,
+   "A/danglingPara": 6120,
+   "A/deletedArticle": 3018,
+   "A/deletedPara": 350,
+   "A/duplicateArticle": 569,
+   "M/citeOrder": 150,
+   "M/danglingAnnex": 1321,
+   "M/danglingArticle": 44,
+   "M/danglingItem": 81,
+   "M/danglingMok": 33,
+   "M/danglingPara": 63,
+   "M/deletedArticle": 406,
+   "M/deletedPara": 31,
+   "M/duplicateArticle": 6,
+   "M/effectiveDate": 2488,
    "M/invalidDate": 48,
-   "M/itemJump": 15729,
+   "M/itemJump": 15721,
    "M/junyongCycle": 1,
-   "M/paraJump": 3791,
+   "M/paraJump": 3790,
    "M/provisionExpired": 37,
    "M/repeatedWord": 22
   },
@@ -144,7 +144,7 @@
  "findings_in_build": {
   "danglingArticle:001233:제29조": true,
   "danglingArticle:001233:제37조": true,
-  "danglingItem:003136:제2조": true,
+  "danglingItem:003136:제2조": false,
   "danglingMok:009219:제9조": true,
   "danglingPara:008237:제5조": true,
   "danglingPara:32868:제20조의4": true,
@@ -159,20 +159,20 @@
  "levels": {
   "decc": {
    "9": {
-    "fail": 14449,
-    "ok": 75140
+    "fail": 14450,
+    "ok": 75139
    }
   },
   "detc": {
    "9": {
-    "fail": 9730,
-    "ok": 78463
+    "fail": 9723,
+    "ok": 78470
    }
   },
   "expc": {
    "9": {
     "fail": 2099,
-    "ok": 9178
+    "ok": 9199
    }
   },
   "law": {
@@ -181,24 +181,24 @@
     "ok": 393
    },
    "1": {
-    "fail": 7883,
-    "ok": 448488
+    "fail": 7669,
+    "ok": 449379
    },
    "2": {
-    "fail": 3825,
-    "ok": 402266
+    "fail": 3787,
+    "ok": 403300
    },
    "3": {
-    "fail": 2491,
-    "ok": 297293
+    "fail": 2417,
+    "ok": 296886
    },
    "4": {
-    "fail": 59917,
-    "ok": 1438884
+    "fail": 31509,
+    "ok": 1441439
    },
    "6": {
-    "fail": 706,
-    "ok": 19438
+    "fail": 340,
+    "ok": 19424
    }
   },
   "licbyl": {
@@ -207,12 +207,12 @@
     "ok": 259
    },
    "2": {
-    "fail": 901,
-    "ok": 21454
+    "fail": 892,
+    "ok": 21479
    },
    "3": {
-    "fail": 6299,
-    "ok": 114287
+    "fail": 6193,
+    "ok": 114450
    },
    "6": {
     "fail": 0,
@@ -221,72 +221,162 @@
   },
   "ordin": {
    "5": {
-    "fail": 158020,
-    "ok": 6627253
+    "fail": 157826,
+    "ok": 6630541
    },
    "6": {
-    "fail": 49897,
-    "ok": 1678691
+    "fail": 49880,
+    "ok": 1679592
    }
   },
   "prec": {
    "9": {
-    "fail": 101030,
-    "ok": 441148
+    "fail": 101351,
+    "ok": 443303
    }
   },
   "trty": {
    "1": {
-    "fail": 18001,
-    "ok": 135598
+    "fail": 17923,
+    "ok": 135693
    }
   }
  },
  "sources": {
+  "admbyl": {
+   "catalog": 84980,
+   "files": 0,
+   "valid": 0
+  },
   "admrul": {
-   "catalog": 24367,
-   "files": 24367,
-   "valid": 24367
+   "catalog": 24387,
+   "files": 24387,
+   "valid": 24387
+  },
+  "admrulOldAndNew": {
+   "catalog": 24387,
+   "files": 10147,
+   "valid": 10147
   },
   "decc": {
    "catalog": 35352,
    "files": 35352,
    "valid": 35352
   },
+  "delHst": {
+   "catalog": 14314,
+   "files": 0,
+   "valid": 0
+  },
   "detc": {
    "catalog": 38760,
    "files": 38760,
    "valid": 38760
   },
+  "drlaw": {
+   "catalog": 984,
+   "files": 0,
+   "valid": 0
+  },
+  "eflaw_current": {
+   "catalog": 5643,
+   "files": 5643,
+   "valid": 5643
+  },
+  "eflaw_upcoming": {
+   "catalog": 790,
+   "files": 790,
+   "valid": 790
+  },
+  "elaw": {
+   "catalog": 3299,
+   "files": 3299,
+   "valid": 3299
+  },
   "expc": {
-   "catalog": 8979,
-   "files": 8979,
-   "valid": 8979
+   "catalog": 8998,
+   "files": 8998,
+   "valid": 8998
   },
   "law": {
-   "catalog": 5640,
-   "files": 5640,
-   "valid": 5640
+   "catalog": 5643,
+   "files": 5643,
+   "valid": 5643
   },
   "licbyl": {
-   "catalog": 40085,
+   "catalog": 40103,
+   "files": 0,
+   "valid": 0
+  },
+  "lnkLs": {
+   "catalog": 728,
+   "files": 0,
+   "valid": 0
+  },
+  "lnkOrd": {
+   "catalog": 64883,
+   "files": 0,
+   "valid": 0
+  },
+  "lsAbrv": {
+   "catalog": 2718,
+   "files": 0,
+   "valid": 0
+  },
+  "lsStmd": {
+   "catalog": 5643,
+   "files": 5642,
+   "valid": 5642
+  },
+  "moefCgmExpc": {
+   "catalog": 2340,
+   "files": 0,
+   "valid": 0
+  },
+  "ntsCgmExpc": {
+   "catalog": 136715,
+   "files": 0,
+   "valid": 0
+  },
+  "oldAndNew": {
+   "catalog": 5643,
+   "files": 5643,
+   "valid": 5643
+  },
+  "oneview": {
+   "catalog": 190,
    "files": 0,
    "valid": 0
   },
   "ordin": {
-   "catalog": 162349,
-   "files": 162348,
-   "valid": 162348
+   "catalog": 162432,
+   "files": 162432,
+   "valid": 162432
+  },
+  "ordinbyl": {
+   "catalog": 285238,
+   "files": 0,
+   "valid": 0
   },
   "prec": {
-   "catalog": 175765,
-   "files": 125115,
-   "valid": 125115
+   "catalog": 176472,
+   "files": 125681,
+   "valid": 125681
+  },
+  "thdCmp_cite": {
+   "catalog": 5643,
+   "files": 5640,
+   "valid": 5640
+  },
+  "thdCmp_deleg": {
+   "catalog": 5643,
+   "files": 5634,
+   "valid": 5634
   },
   "trty": {
-   "catalog": 3618,
-   "files": 3618,
-   "valid": 3618
+   "catalog": 3619,
+   "files": 3619,
+   "valid": 3619
   }
  },
  "unknown_tails": {
@@ -358,24 +448,24 @@
   ],
   "law": [
    [
-    "등",
-    2384
-   ],
-   [
-    "보칙",
-    1528
-   ],
-   [
-    "관리",
-    1360
-   ],
-   [
     "사항",
-    883
+    817
    ],
    [
-    "운영",
-    836
+    "[수식]",
+    729
+   ],
+   [
+    "경우",
+    652
+   ],
+   [
+    "제",
+    307
+   ],
+   [
+    "삭제",
+    268
    ]
   ],
   "licbyl": [
@@ -385,7 +475,7 @@
    ],
    [
     "한",
-    90
+    91
    ],
    [
     "끝",
@@ -403,11 +493,11 @@
   "ordin": [
    [
     "삭제",
-    2619
+    2627
    ],
    [
     "경우",
-    1472
+    1469
    ],
    [
     "사항",
@@ -425,23 +515,23 @@
   "prec": [
    [
     "사례",
-    18968
+    19031
    ],
    [
     "지급하라",
-    11474
+    11516
    ],
    [
     "판결",
-    2053
+    2055
    ],
    [
     "이행하라",
-    1429
+    1435
    ],
    [
     "무죄",
-    1359
+    1368
    ]
   ],
   "trty": [

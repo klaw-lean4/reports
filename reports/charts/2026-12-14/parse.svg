@@ -2,49 +2,64 @@
 <rect width="720" height="280" fill="#ffffff"/>
 <text x="16.0" y="24.0" fill="#191919" font-size="15" text-anchor="start" font-weight="600">IR 파싱률 (%)</text>
 <line x1="72" x2="590" y1="240.0" y2="240.0" stroke="#e4e4e4"/>
-<text x="64.0" y="244.0" fill="#666666" font-size="12" text-anchor="end">78.94%</text>
+<text x="64.0" y="244.0" fill="#666666" font-size="12" text-anchor="end">78.83%</text>
 <line x1="72" x2="590" y1="181.3" y2="181.3" stroke="#e4e4e4"/>
-<text x="64.0" y="185.3" fill="#666666" font-size="12" text-anchor="end">85.95%</text>
+<text x="64.0" y="185.3" fill="#666666" font-size="12" text-anchor="end">86.16%</text>
 <line x1="72" x2="590" y1="122.7" y2="122.7" stroke="#e4e4e4"/>
-<text x="64.0" y="126.7" fill="#666666" font-size="12" text-anchor="end">92.97%</text>
+<text x="64.0" y="126.7" fill="#666666" font-size="12" text-anchor="end">93.49%</text>
 <line x1="72" x2="590" y1="64.0" y2="64.0" stroke="#e4e4e4"/>
-<text x="64.0" y="68.0" fill="#666666" font-size="12" text-anchor="end">99.99%</text>
+<text x="64.0" y="68.0" fill="#666666" font-size="12" text-anchor="end">100.82%</text>
 <text x="72.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-12</text>
+<text x="331.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
 <text x="590.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
 <rect x="16" y="36" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="32.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">법령·행정규칙</text>
-<polyline points="72.0,90.8 590.0,87.2" fill="none" stroke="#257de0" stroke-width="2"/>
-<circle cx="72.0" cy="90.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="590.0" cy="87.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="72.0,96.3 331.0,92.9 590.0,84.3" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="72.0" cy="96.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.0" cy="92.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="84.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <rect x="147" y="36" width="10" height="10" rx="2" fill="#f47230"/>
 <text x="163.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">자치법규</text>
-<polyline points="72.0,88.7 590.0,84.3" fill="none" stroke="#f47230" stroke-width="2"/>
-<circle cx="72.0" cy="88.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<circle cx="590.0" cy="84.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="72.0,94.3 331.0,90.1 590.0,90.0" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="72.0" cy="94.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.0" cy="90.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="90.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <rect x="239" y="36" width="10" height="10" rx="2" fill="#00b894"/>
 <text x="255.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">행정심판례</text>
-<circle cx="590.0" cy="198.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<polyline points="331.0,199.6 590.0,199.6" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="331.0" cy="199.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="199.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <rect x="344" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
 <text x="360.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">헌재결정례</text>
-<circle cx="590.0" cy="156.1" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<polyline points="331.0,158.8 590.0,158.8" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="331.0" cy="158.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="158.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
 <rect x="449" y="36" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="465.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">법령해석례</text>
-<circle cx="590.0" cy="219.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<polyline points="331.0,219.5 590.0,219.2" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="331.0" cy="219.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="219.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <rect x="554" y="36" width="10" height="10" rx="2" fill="#f47230"/>
 <text x="570.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">별표·서식 목록</text>
-<circle cx="590.0" cy="106.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="331.0,110.8 590.0,110.2" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="331.0" cy="110.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="110.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <rect x="698" y="36" width="10" height="10" rx="2" fill="#00b894"/>
 <text x="714.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">판례</text>
-<circle cx="590.0" cy="219.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<polyline points="331.0,219.7 590.0,219.5" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="331.0" cy="219.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="219.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <rect x="764" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
 <text x="780.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">조약</text>
-<circle cx="590.0" cy="161.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
-<text x="600.0" y="88.3" fill="#191919" font-size="13" text-anchor="start">97.56%</text>
-<text x="600.0" y="103.3" fill="#191919" font-size="13" text-anchor="start">97.21%</text>
-<text x="600.0" y="118.3" fill="#191919" font-size="13" text-anchor="start">94.96%</text>
-<text x="600.0" y="160.1" fill="#191919" font-size="13" text-anchor="start">88.97%</text>
-<text x="600.0" y="175.1" fill="#191919" font-size="13" text-anchor="start">88.28%</text>
-<text x="600.0" y="202.7" fill="#191919" font-size="13" text-anchor="start">83.87%</text>
-<text x="600.0" y="223.5" fill="#191919" font-size="13" text-anchor="start">81.39%</text>
-<text x="600.0" y="238.5" fill="#191919" font-size="13" text-anchor="start">81.37%</text>
+<polyline points="331.0,164.3 590.0,163.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="331.0" cy="164.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="163.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="88.3" fill="#191919" font-size="13" text-anchor="start">98.28%</text>
+<text x="600.0" y="103.3" fill="#191919" font-size="13" text-anchor="start">97.56%</text>
+<text x="600.0" y="118.3" fill="#191919" font-size="13" text-anchor="start">95.05%</text>
+<text x="600.0" y="162.8" fill="#191919" font-size="13" text-anchor="start">88.98%</text>
+<text x="600.0" y="177.8" fill="#191919" font-size="13" text-anchor="start">88.33%</text>
+<text x="600.0" y="203.6" fill="#191919" font-size="13" text-anchor="start">83.87%</text>
+<text x="600.0" y="223.2" fill="#191919" font-size="13" text-anchor="start">81.42%</text>
+<text x="600.0" y="238.2" fill="#191919" font-size="13" text-anchor="start">81.39%</text>
 </svg>
