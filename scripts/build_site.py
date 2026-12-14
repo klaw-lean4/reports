@@ -213,7 +213,7 @@ def fetch_github_live(day_str: str) -> dict | None:
 
 
 def render_chart_svg(title: str, labels: list[str], min_v: float, max_v: float, fmt_kind: str, series: list[dict]) -> str:
-    W, H, L, R, T, B = 840, 210, 76, 120, 32, 34
+    W, H, L, R, T, B = 860, 224, 78, 126, 36, 36
     plot_w, plot_h = W - L - R, H - T - B
     k = max(1, len(labels) - 1)
     x = lambda i: L + (plot_w * i) / k if len(labels) > 1 else L + plot_w / 2
@@ -235,35 +235,37 @@ def render_chart_svg(title: str, labels: list[str], min_v: float, max_v: float, 
         val = min_v + (max_v - min_v) * i / 3
         py = y(val)
         dash = "" if i == 0 else ' stroke-dasharray="3 4"'
-        parts.append(f'<line x1="{L}" x2="{W - R}" y1="{py:.1f}" y2="{py:.1f}" stroke="rgba(255,255,255,0.08)"{dash}/>')
-        parts.append(f'<text x="{L - 10}" y="{py + 4:.1f}" text-anchor="end" fill="#828d91" font-size="12" font-family="IBM Plex Mono, monospace">{esc(fmt(val))}</text>')
+        parts.append(f'<line x1="{L}" x2="{W - R}" y1="{py:.1f}" y2="{py:.1f}" stroke="var(--sm-chart-grid)"{dash}/>')
+        parts.append(f'<text x="{L - 10}" y="{py + 4:.1f}" text-anchor="end" fill="var(--sm-chart-axis)" font-size="11.5" font-family="IBM Plex Mono, monospace">{esc(fmt(val))}</text>')
 
     for i, lb in enumerate(labels):
-        parts.append(f'<text x="{x(i):.1f}" y="{H - 10}" text-anchor="middle" fill="#828d91" font-size="12" font-family="IBM Plex Mono, monospace">{esc(lb)}</text>')
+        parts.append(f'<text x="{x(i):.1f}" y="{H - 10}" text-anchor="middle" fill="var(--sm-chart-axis)" font-size="11.5" font-family="IBM Plex Mono, monospace">{esc(lb)}</text>')
 
     lx = L
     for s in series:
         c = s["color"]
-        parts.append(f'<rect x="{lx}" y="6" width="10" height="10" rx="2" fill="{c}"/>')
-        parts.append(f'<text x="{lx + 16}" y="15" fill="#d5dcd9" font-size="12" font-family="SUIT Variable, sans-serif">{esc(s["name"])}</text>')
-        lx += 145
+        parts.append(f'<rect x="{lx}" y="8" width="10" height="10" rx="2" fill="{c}"/>')
+        parts.append(f'<text x="{lx + 16}" y="17" fill="var(--sm-chart-label)" font-size="12" font-weight="500" font-family="SUIT Variable, sans-serif">{esc(s["name"])}</text>')
+        lx += 155
 
         pts = [(i, v, x(i), y(v)) for i, v in enumerate(s["values"]) if v is not None]
         if len(pts) > 1:
             line_d = " ".join(f"{'M' if idx == 0 else 'L'}{px:.1f},{py:.1f}" for idx, (_, _, px, py) in enumerate(pts))
             area_d = f"{line_d} L{pts[-1][2]:.1f},{H - B} L{pts[0][2]:.1f},{H - B} Z"
-            parts.append(f'<path d="{area_d}" fill="{c}" fill-opacity="0.09"/>')
-            parts.append(f'<path d="{line_d}" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
+            parts.append(f'<path d="{area_d}" fill="{c}" fill-opacity="0.08"/>')
+            parts.append(f'<path d="{line_d}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
         for i, v in enumerate(s["values"]):
             if v is None:
-                parts.append(f'<circle cx="{x(i):.1f}" cy="{H - B - 14}" r="4.5" fill="none" stroke="#828d91" stroke-width="1.5" stroke-dasharray="2 2"/>')
-                parts.append(f'<text x="{x(i):.1f}" y="{H - B - 26}" text-anchor="middle" fill="#828d91" font-size="12">미집계(null)</text>')
-        for idx, (_, _, px, py) in enumerate(pts):
-            r = 5 if idx == len(pts) - 1 else 3.8
-            parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{c}" stroke="var(--sm-oled)" stroke-width="2"/>')
+                tip_txt = f"{s['name']} · {labels[i]} · 미집계(null)"
+                parts.append(f'<circle class="chart-point" tabindex="0" data-tip="{esc(tip_txt)}" cx="{x(i):.1f}" cy="{H - B - 14}" r="4.5" fill="none" stroke="var(--sm-chart-axis)" stroke-width="1.5" stroke-dasharray="2 2"/>')
+                parts.append(f'<text x="{x(i):.1f}" y="{H - B - 26}" text-anchor="middle" fill="var(--sm-chart-axis)" font-size="11">미집계(null)</text>')
+        for idx, (orig_i, val, px, py) in enumerate(pts):
+            r = 5.2 if idx == len(pts) - 1 else 4.0
+            tip_txt = f"{s['name']} · {labels[orig_i]} · {fmt(val)}"
+            parts.append(f'<circle class="chart-point" tabindex="0" data-tip="{esc(tip_txt)}" cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{c}" stroke="var(--sm-chart-dot-stroke)" stroke-width="2"/>')
         if pts:
             last = pts[-1]
-            parts.append(f'<text x="{last[2] + 12:.1f}" y="{last[3] + 4:.1f}" fill="#f5f7f6" font-size="13" font-weight="700" font-family="SUIT Variable, sans-serif">{esc(fmt(last[1]))}</text>')
+            parts.append(f'<text x="{last[2] + 12:.1f}" y="{last[3] + 4:.1f}" fill="var(--sm-chart-label)" font-size="12.5" font-weight="700" font-family="IBM Plex Mono, monospace">{esc(fmt(last[1]))}</text>')
 
     parts.append("</svg>")
     return "".join(parts)
@@ -296,7 +298,6 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     # Deltas vs previous and baseline
     law_ir = pct(law["parsed"], law["units"])
     law_refs = pct(law["refs_ok"], law["refs"])
-    prev_law = prev_row["corpora"]["law"] if prev_row else None
     first_law = first_row["corpora"]["law"]
     law_ir_diff_first = (law_ir - pct(first_law["parsed"], first_law["units"])) if law_ir and first_law else 0.0
     law_refs_diff_first = (law_refs - pct(first_law["refs_ok"], first_law["refs"])) if law_refs and first_law else 0.0
@@ -338,19 +339,26 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     false_pct = round(100 * no_cnt / (yes_cnt + no_cnt)) if (yes_cnt + no_cnt) else 0
     grade_counts = {g: sum(1 for f in confirmed_live if f["grade"] == g) for g in ("A", "C", "M")}
 
-    # Hierarchy from build.json
+    # Hierarchy from build.json (with level code tags)
     levels = build.get("levels", {})
     hier_core = []
-    for lv_key, label in (("0", "헌법"), ("1", "법률"), ("2", "대통령령"), ("3", "총리령·부령"), ("4", "행정규칙"), ("6", "법령 내 규칙")):
+    for lv_key, tag, label in (
+        ("0", "L0", "헌법"),
+        ("1", "L1", "법률"),
+        ("2", "L2", "대통령령"),
+        ("3", "L3", "총리령·부령"),
+        ("4", "L4", "행정규칙"),
+        ("6", "L6", "법령 내 규칙"),
+    ):
         v = levels.get("law", {}).get(lv_key)
         if v:
             tot = v["ok"] + v["fail"]
-            hier_core.append({"name": label, "units": f"{tot:,}", "pct": pct(v["ok"], tot)})
-    for lv_key, label in (("5", "자치법규 · 조례"), ("6", "자치법규 · 규칙")):
+            hier_core.append({"lv": tag, "name": label, "units": f"{tot:,}", "pct": pct(v["ok"], tot)})
+    for lv_key, tag, label in (("5", "L5", "자치법규 · 조례"), ("6", "L6", "자치법규 · 규칙")):
         v = levels.get("ordin", {}).get(lv_key)
         if v:
             tot = v["ok"] + v["fail"]
-            hier_core.append({"name": label, "units": f"{tot:,}", "pct": pct(v["ok"], tot)})
+            hier_core.append({"lv": tag, "name": label, "units": f"{tot:,}", "pct": pct(v["ok"], tot)})
 
     hier_ext = []
     for c_key, label in (("licbyl", "별표·서식 목록"), ("detc", "헌재결정례"), ("trty", "조약"), ("decc", "행정심판례"), ("expc", "법령해석례"), ("prec", "판례")):
@@ -358,7 +366,7 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
         if lv_map:
             ok = sum(v["ok"] for v in lv_map.values())
             tot = sum(v["ok"] + v["fail"] for v in lv_map.values())
-            hier_ext.append({"name": label, "units": f"{tot:,}", "pct": pct(ok, tot)})
+            hier_ext.append({"lv": "EXT", "name": label, "units": f"{tot:,}", "pct": pct(ok, tot)})
 
     # 27-source catalog summary
     sources = build.get("sources", {})
@@ -373,7 +381,7 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     prev_sec = prev_row.get("build", {}).get("seconds") if prev_row else None
     speed_delta = f"{(b_sec - prev_sec) / 3600:+.1f}시간" if (b_sec and prev_sec) else "기준"
 
-    # Charts
+    # Charts (Editorial Vermilion + Deep Emerald)
     chart_labels = [f"{r['finished'][5:7]}.{r['finished'][8:10]} ({r['commit'][:7]})" for r in rows[-12:]]
     def series_vals(c_key: str, fn):
         return [fn(r["corpora"][c_key]) if c_key in r["corpora"] else None for r in rows[-12:]]
@@ -393,24 +401,24 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
         "ir": render_chart_svg(
             "IR 파싱률 추이", chart_labels,
             min(ir_all_pts) - 0.5, min(100.0, max(ir_all_pts) + 0.3), "pct",
-            [{"name": "법령·행정규칙", "color": "#ff6b24", "values": ir_law},
-             {"name": "자치법규", "color": "#34d399", "values": ir_ord}],
+            [{"name": "법령·행정규칙", "color": "#d9461f", "values": ir_law},
+             {"name": "자치법규", "color": "#0f766e", "values": ir_ord}],
         ),
         "refs": render_chart_svg(
             "유효 인용률 추이", chart_labels,
             min(ref_all_pts) - 0.4, min(100.0, max(ref_all_pts) + 0.3), "pct",
-            [{"name": "법령·행정규칙", "color": "#ff6b24", "values": ref_law},
-             {"name": "자치법규", "color": "#34d399", "values": ref_ord}],
+            [{"name": "법령·행정규칙", "color": "#d9461f", "values": ref_law},
+             {"name": "자치법규", "color": "#0f766e", "values": ref_ord}],
         ),
         "grade_a": render_chart_svg(
             "법령·행정규칙 구조 신호(A)", chart_labels,
             max(0, min(ga_pts) - 600), max(ga_pts) + 600, "cnt",
-            [{"name": "법령·행정규칙 A 신호", "color": "#ff6b24", "values": ga_law}],
+            [{"name": "법령·행정규칙 A 신호", "color": "#d9461f", "values": ga_law}],
         ),
         "speed": render_chart_svg(
             "전체 빌드 시간", chart_labels,
             max(0, min(spd_pts or [3.5]) - 0.8), max(spd_pts or [5.5]) + 0.5, "hrs",
-            [{"name": "소요시간", "color": "#34d399", "values": spd_vals}],
+            [{"name": "소요시간", "color": "#0f766e", "values": spd_vals}],
         ),
     }
 
@@ -536,6 +544,7 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
         "law_ir": p2(law_ir),
         "law_ir_diff_first": f"{law_ir_diff_first:+.2f}%p",
         "law_refs": p2(law_refs),
+        "law_refs_diff_first": f"{law_refs_diff_first:+.2f}%p",
         "law_a_diff_first": f"{law_a_diff_first:+,}건",
         "first_law_ir": p2(pct(first_law["parsed"], first_law["units"])),
         "prev_hrs": f"{prev_sec / 3600:.1f}h" if prev_sec else "—",
@@ -582,7 +591,7 @@ def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: st
   <meta name="description" content="{esc(desc)}">
   {robots}
   <link rel="canonical" href="{esc(canonical)}">
-  <meta name="theme-color" id="themeColorMeta" content="#d5dcd9">
+  <meta name="theme-color" id="themeColorMeta" content="#f8f7f4">
   <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="klaw-lean4 검증 보고서">
@@ -599,49 +608,64 @@ def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: st
   <link rel="icon" href="{root_rel}assets/img/logo.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="klaw-lean4 검증 보고서" href="{BASE_URL}/feed.xml">
   <link rel="sitemap" type="application/xml" href="{BASE_URL}/sitemap.xml">
-  <script>(function(){{try{{var s=localStorage.getItem("klaw-report-theme");var t=(s==="obsidian"||s==="mist")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"obsidian":"mist");document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("themeColorMeta");if(m)m.setAttribute("content",t==="obsidian"?"#0a0f12":"#d5dcd9");}}catch(_){{}}}})();</script>
+  <script>(function(){{try{{var s=localStorage.getItem("klaw-report-theme");var t=(s==="obsidian"||s==="mist")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"obsidian":"mist");document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("themeColorMeta");if(m)m.setAttribute("content",t==="obsidian"?"#0a0b0e":"#f8f7f4");}}catch(_){{}}}})();</script>
   <link rel="stylesheet" href="{root_rel}assets/css/site.css?v={esc(css_v)}">
   {ld_tag}
 </head>"""
 
 
-def header_html(root_rel: str, home_nav: bool) -> str:
+def header_html(root_rel: str, home_nav: bool, latest_date: str = "") -> str:
     prefix = "" if home_nav else f"{root_rel}"
+    report_href = f"{root_rel}reports/{latest_date}/" if latest_date else f"{root_rel}reports/latest/"
+    report_btn = (
+        f'<a href="{esc(report_href)}" class="header-report-link font-code">정식 보고서 ↗</a>'
+        if home_nav
+        else f'<a href="{root_rel or "./"}" class="header-report-link font-code">← 대시보드</a>'
+    )
     return f"""<a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div id="app">
     <div class="ambient-aura" aria-hidden="true"></div>
-    <header class="container top-header">
-      <a href="{root_rel or './'}" class="brand-link">
-        <img src="{root_rel}assets/img/logo.svg" alt="" width="26" height="26">
-        <span>klaw-lean4</span>
-      </a>
-      <nav aria-label="스토리 섹션" class="top-nav">
-        <a href="{prefix}#what">무엇을</a>
-        <a href="{prefix}#how">어떻게</a>
-        <a href="{prefix}#results">결과</a>
-        <a href="{prefix}#growth">성장</a>
-      </nav>
-      <button id="themeToggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false" class="theme-btn">
-        <svg class="theme-show-mist" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-        <svg class="theme-show-obsidian" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <span class="theme-show-mist">다크</span>
-        <span class="theme-show-obsidian">라이트</span>
-      </button>
-    </header>"""
+    <div class="site-header-wrap">
+      <header class="container top-header">
+        <a href="{root_rel or './'}" class="brand-link">
+          <img src="{root_rel}assets/img/logo.svg" alt="" width="24" height="24">
+          <span>klaw-lean4</span>
+          <span class="brand-tag">REPORTS</span>
+        </a>
+        <nav aria-label="스토리 섹션" class="top-nav">
+          <a href="{prefix}#what">범위</a>
+          <a href="{prefix}#how">아키텍처</a>
+          <a href="{prefix}#results">결과·증거</a>
+          <a href="{prefix}#growth">추이</a>
+          <a href="{prefix}#archive">아카이브</a>
+        </nav>
+        <div class="header-actions">
+          {report_btn}
+          <button id="themeToggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false" class="theme-btn">
+            <svg class="theme-show-mist" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="theme-show-obsidian" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="theme-show-mist">다크</span>
+            <span class="theme-show-obsidian">라이트</span>
+          </button>
+        </div>
+      </header>
+      <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+    </div>"""
 
 
 def footer_html(st: dict) -> str:
     return f"""    <footer class="container site-footer">
       <div class="footer-row">
-        <span class="font-code">klaw-lean4 · {esc(st['short_sha'])} · 스냅샷 {esc(st['snap_date'])} · Apache 2.0</span>
+        <span class="font-code">klaw-lean4 · {esc(st['short_sha'])} · 스냅샷 {esc(st['snap_date'])} · 결정적 검증 (LLM 0) · Apache 2.0</span>
         <div class="footer-links">
           <a href="{REPO_URL}" target="_blank" rel="noopener">klaw-lean4</a>
           <a href="{REPORTS_REPO_URL}" target="_blank" rel="noopener">reports</a>
+          <a href="{BASE_URL}/data/metrics.jsonl">metrics.jsonl</a>
           <a href="{BASE_URL}/feed.xml">RSS</a>
         </div>
       </div>
@@ -681,8 +705,9 @@ def render_index(st: dict) -> str:
             color = "var(--sm-ok)" if h["pct"] >= 97 else "var(--sm-ink)"
             fill_cls = "bar-fill-core" if core_style else "bar-fill-ext"
             out.append(
-                f'<div><div class="hier-row"><span class="truncate" style="font-weight:500;">{esc(h["name"])}</span>'
-                f'<span class="font-num" style="flex-shrink:0;"><span class="muted" style="margin-right:8px;">{h["units"]}</span>'
+                f'<div><div class="hier-row"><span class="hier-name-wrap"><span class="lv-tag">{esc(h["lv"])}</span>'
+                f'<span class="truncate" style="font-weight:500;">{esc(h["name"])}</span></span>'
+                f'<span class="font-num" style="flex-shrink:0;"><span class="muted" style="margin-right:8px;font-size:12px;">{h["units"]}</span>'
                 f'<strong style="color:{color};">{h["pct"]:.2f}%</strong></span></div>'
                 f'<div class="bar-track"><div class="bar-fill {fill_cls}" style="width:{h["pct"]:.2f}%;"></div></div></div>'
             )
@@ -691,14 +716,14 @@ def render_index(st: dict) -> str:
     # Act 2 pipeline steps
     audit_txt = f"{st['audit_val']:,}" if st["audit_val"] is not None else "표준 공리"
     pipe_steps = [
-        {"inLabel": "입력 · 과학기술기본법 시행규칙 XML", "inCode": "제9조 ① 영 제49조제3호 라목의 규정에 따라 육성대상으로 지정하는 법인 또는 단체는…",
-         "outLabel": "출력 · 조문 트리 & 왕복 검증", "outCode": f"ArticleTree {{ 조: 9, 항: 1, 인용: [영 제49조 제3호 라목] }}  →  원문 왕복 {st['rt_pct']} 일치"},
-        {"inLabel": "입력 · 링커 인용 해석", "inCode": '과학기술기본법 시행규칙 제9조  →  "영 제49조제3호 라목"',
-         "outLabel": "출력 · 대상 대조 & 구조 신호", "outCode": "대상: 과학기술기본법 시행령 제49조 제3호 → 하위 목(目) 없음 → 구조 신호 A (danglingMok)"},
-        {"inLabel": "입력 · Earley + SPPF 문장 파서", "inCode": '문화유산·미술품 물납 심의 규정 제5조 제1항("요청해야 한다") ↔ 제2항("요청할 수 없다")',
-         "outLabel": "출력 · 규범 IR (모든 읽기 보존)", "outCode": "제1항 의무 ↔ 제2항 권한없음 → 증인 상황 충돌 후보 C (임의 해석 선택 없음)"},
-        {"inLabel": "입력 · 약사법 제21조의2 제2항 (Yaksa.lean)", "inCode": "theorem no_conflict_all_readings : ∀ bs ∈ readings, ∀ v, sat (bs.map (fitClause 1)) v = true → clash A b v = false",
-         "outLabel": "출력 · Lean 4 커널 & 공리 감사", "outCode": f"fit_resolves_all 적용 증명 완료 · #audit_axioms ok: {audit_txt} (표준 공리 3종만 사용, LLM 0)"},
+        {"inLabel": "INPUT · 과학기술기본법 시행규칙 XML", "inCode": "제9조 ① 영 제49조제3호 라목의 규정에 따라 육성대상으로 지정하는 법인 또는 단체는…",
+         "outLabel": "OUTPUT · 조문 트리 & 왕복 검증", "outCode": f"ArticleTree {{ 조: 9, 항: 1, 인용: [영 제49조 제3호 라목] }}  →  원문 왕복 {st['rt_pct']} 일치"},
+        {"inLabel": "INPUT · 링커 인용 해석", "inCode": '과학기술기본법 시행규칙 제9조  →  "영 제49조제3호 라목"',
+         "outLabel": "OUTPUT · 대상 대조 & 구조 신호", "outCode": "대상: 과학기술기본법 시행령 제49조 제3호 → 하위 목(目) 없음 → 구조 신호 A (danglingMok)"},
+        {"inLabel": "INPUT · Earley + SPPF 문장 파서", "inCode": '문화유산·미술품 물납 심의 규정 제5조 제1항("요청해야 한다") ↔ 제2항("요청할 수 없다")',
+         "outLabel": "OUTPUT · 규범 IR (모든 읽기 보존)", "outCode": "제1항 의무 ↔ 제2항 권한없음 → 증인 상황 충돌 후보 C (임의 해석 선택 없음)"},
+        {"inLabel": "INPUT · 약사법 제21조의2 제2항 (Yaksa.lean)", "inCode": "theorem no_conflict_all_readings : ∀ bs ∈ readings, ∀ v, sat (bs.map (fitClause 1)) v = true → clash A b v = false",
+         "outLabel": "OUTPUT · Lean 4 커널 & 공리 감사", "outCode": f"fit_resolves_all 적용 증명 완료 · #audit_axioms ok: {audit_txt} (표준 공리 3종만 사용, LLM 0)"},
     ]
 
     # Act 3 KPIs SSR
@@ -708,13 +733,13 @@ def render_index(st: dict) -> str:
         kpi_cards.append(
             f'<div class="surface-card" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">'
             f'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">'
-            f'<span class="muted" style="font-size:12px;font-weight:500;">{esc(item["label"])}</span>'
+            f'<span class="muted" style="font-size:12px;font-weight:600;">{esc(item["label"])}</span>'
             f'<span class="q-tip" role="button" tabindex="0" aria-label="{esc(item["label"])} 설명" data-tip="{esc(item["tip"])}">?</span></div>'
             f'<div><div class="font-kpi">{esc(item["value"])}</div>'
             f'<div class="font-num" style="font-size:12px;margin-top:6px;color:{c};">{esc(item["delta"])}</div></div></div>'
         )
 
-    # Act 3 Findings SSR
+    # Act 3 Findings SSR (Evidence Dossier)
     finding_rows = []
     for idx, f in enumerate(st["confirmed_live"]):
         g = f["grade"]
@@ -725,20 +750,20 @@ def render_index(st: dict) -> str:
         if f.get("term"):
             summary_s += f" ({f['term']})"
         hidden_cls = "" if idx == 0 else " hidden"
-        exp_lbl = "접기" if idx == 0 else "원문 보기"
+        exp_lbl = "접기" if idx == 0 else "원문 비교"
         finding_rows.append(
             f'<article class="list-item" data-grade="{esc(g)}">'
             f'<button type="button" class="accordion-btn" aria-expanded="{"true" if idx == 0 else "false"}">'
             f'<div class="accordion-head">'
-            f'<span class="grade-badge grade-{esc(g)} font-num">{esc(g)} · {esc(kind_disp)}</span>'
-            f'<span style="font-size:14px;font-weight:600;">{esc(title_s)}</span>'
-            f'<span class="muted truncate" style="font-size:12px;">{esc(summary_s)}</span></div>'
+            f'<span class="grade-badge grade-{esc(g)}">{esc(g)} · {esc(kind_disp)}</span>'
+            f'<span style="font-size:14.5px;font-weight:700;letter-spacing:-0.015em;">{esc(title_s)}</span>'
+            f'<span class="muted truncate font-code" style="font-size:12px;">{esc(summary_s)}</span></div>'
             f'<span class="toggle-label">{exp_lbl}</span></button>'
             f'<div class="finding-body{hidden_cls}" style="margin-top:16px;">'
-            f'<p style="margin:0 0 12px;font-size:14px;">{esc(f["fact"])}</p>'
+            f'<p class="finding-fact">{esc(f["fact"])}</p>'
             f'<div class="grid-2">'
-            f'<blockquote class="quote-box"><div class="quote-cite font-code">{esc(p1["law"])} {esc(p1["art"])}</div><p class="quote-text">“{esc(p1["quote"])}”</p></blockquote>'
-            f'<blockquote class="quote-box"><div class="quote-cite font-code">{esc(p2_place["law"])} {esc(p2_place["art"])}</div><p class="quote-text">“{esc(p2_place["quote"])}”</p></blockquote>'
+            f'<blockquote class="quote-box"><div class="quote-cite font-code"><span>{esc(p1["law"])}</span><span>{esc(p1["art"])}</span></div><p class="quote-text">“{esc(p1["quote"])}”</p></blockquote>'
+            f'<blockquote class="quote-box"><div class="quote-cite font-code"><span>{esc(p2_place["law"])}</span><span>{esc(p2_place["art"])}</span></div><p class="quote-text">“{esc(p2_place["quote"])}”</p></blockquote>'
             f'</div></div></article>'
         )
 
@@ -746,8 +771,8 @@ def render_index(st: dict) -> str:
     build_rows = []
     for idx, b in enumerate(st["build_items"]):
         hidden_cls = "" if idx == 0 else " hidden"
-        exp_lbl = "접기" if idx == 0 else "자세히"
-        badge_html = f'<span style="padding:2px 8px;border-radius:6px;background:var(--sm-ok-bg);color:var(--sm-ok);font-weight:500;">{esc(b["badge"])}</span>' if b["badge"] else ""
+        exp_lbl = "접기" if idx == 0 else "세부 정보"
+        badge_html = f'<span style="padding:2px 7px;border-radius:5px;background:var(--sm-ok-bg);color:var(--sm-ok);font-weight:600;font-size:11px;">{esc(b["badge"])}</span>' if b["badge"] else ""
         pills_html = "".join(f'<span class="pill-chip font-num">{esc(p)}</span>' for p in b["pills"])
         build_rows.append(
             f'<div class="list-item">'
@@ -756,10 +781,10 @@ def render_index(st: dict) -> str:
             f'<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;">'
             f'<span class="font-code" style="font-weight:600;">{esc(b["date"])}</span>'
             f'<span class="font-code muted">{esc(b["sha"])}</span>{badge_html}</div>'
-            f'<div style="font-size:14px;font-weight:600;margin-top:6px;">{esc(b["headline"])}</div>'
+            f'<div style="font-size:14.5px;font-weight:700;margin-top:6px;letter-spacing:-0.015em;">{esc(b["headline"])}</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">{pills_html}</div></div>'
             f'<span class="toggle-label">{exp_lbl}</span></button>'
-            f'<p class="build-detail{hidden_cls} muted" style="margin:12px 0 0;font-size:12px;">{esc(b["detail"])}</p></div>'
+            f'<p class="build-detail{hidden_cls} muted" style="margin:12px 0 0;font-size:12.5px;">{esc(b["detail"])}</p></div>'
         )
 
     # Milestones & Bugs
@@ -785,10 +810,11 @@ def render_index(st: dict) -> str:
 
     arch_lis = []
     for i, d_str in enumerate(st["archive_dates"]):
-        badge = '<span style="padding:2px 8px;border-radius:6px;background:var(--sm-ok-bg);color:var(--sm-ok);font-size:12px;margin-left:8px;">최신</span>' if i == 0 else ""
+        badge = '<span style="padding:2px 7px;border-radius:5px;background:var(--sm-ok-bg);color:var(--sm-ok);font-size:11px;font-weight:600;margin-left:8px;">최신</span>' if i == 0 else ""
         arch_lis.append(
             f'<li><div><a href="reports/{d_str}/" class="font-code" style="font-weight:600;text-decoration:none;">{d_str}</a>{badge}</div>'
-            f'<a href="{REPORTS_REPO_URL}/blob/main/reports/{d_str}.md" target="_blank" rel="noopener" class="muted" style="font-size:12px;">Markdown</a></li>'
+            f'<div style="display:flex;gap:12px;font-size:12px;"><a href="reports/{d_str}/" style="text-decoration:none;font-weight:500;">웹 보고서</a>'
+            f'<a href="{REPORTS_REPO_URL}/blob/main/reports/{d_str}.md" target="_blank" rel="noopener" class="muted" style="text-decoration:none;">Markdown</a></div></li>'
         )
 
     comment_text = esc(st["comment"]) if st["comment"] else (
@@ -806,70 +832,107 @@ def render_index(st: dict) -> str:
 
     return f"""{head_block(title, desc, f"{BASE_URL}/", "website", "", False, ld, css_v=st["css_v"])}
 <body>
-  {header_html("", True)}
+  {header_html("", True, st["latest_date"])}
   <main id="main" class="container main-stack">
 
-    <!-- HERO -->
-    <section aria-labelledby="hero-title" class="section-stack" style="gap:32px;">
-      <div class="hero-row">
-        <div style="display:flex;flex-direction:column;gap:16px;">
-          <div>
-            <span class="status-pill">
-              <span class="live-dot"></span>
-              <span class="font-num">{esc(st['snap_date'].replace('-', '.'))} 스냅샷 · LLM 0</span>
-              <span class="q-tip" role="button" tabindex="0" aria-label="결정적 검증 설명" data-tip="법제처 XML 원문을 결정적 코드와 Lean 4 커널로만 검사합니다. 실행 중 언어 모델 호출은 0회이며, 모든 수치는 매 빌드 자동 기록됩니다.">?</span>
-            </span>
-          </div>
-          <h1 id="hero-title" class="font-hero">대한민국 법령 {st['core_laws']:,}건,<br>컴파일하고 증명했습니다.</h1>
+    <!-- MASTHEAD & HERO -->
+    <section aria-labelledby="hero-title" class="section-stack" style="gap:28px;">
+      <div class="masthead-bar">
+        <div class="masthead-meta">
+          <span style="display:inline-flex;align-items:center;gap:7px;color:var(--sm-ink);font-weight:600;">
+            <span class="live-dot"></span>
+            EDITION {esc(st['latest_date'])}
+          </span>
+          <span class="masthead-sep">/</span>
+          <span>SNAPSHOT {esc(st['snap_date'])}</span>
+          <span class="masthead-sep">/</span>
+          <a href="{REPO_URL}/commit/{esc(st['commit'])}" target="_blank" rel="noopener" style="text-decoration:none;">COMMIT {esc(st['short_sha'])}</a>
         </div>
-        <div class="hero-actions">
-          <a href="#results" class="btn-toss-signal">결과 보기</a>
-          <a href="{REPO_URL}" target="_blank" rel="noopener" class="btn-toss-ghost">GitHub</a>
+        <div style="display:inline-flex;align-items:center;gap:8px;">
+          <span style="color:var(--sm-ok);font-weight:600;">DETERMINISTIC · LLM 0</span>
+          <span class="q-tip" role="button" tabindex="0" aria-label="결정적 검증 설명" data-tip="법제처 XML 원문을 결정적 컴파일러와 Lean 4 커널로만 검사합니다. 실행 중 언어 모델 호출은 0회이며, 동일 입력에서 항상 같은 결과가 나옵니다.">?</span>
         </div>
       </div>
 
-      <div class="story-ribbon">
-        <a href="#what" class="story-step-card">
-          <div style="min-width:0;"><div class="story-step-kicker">무엇을</div><div class="story-step-title truncate">법령·판례 {st['corpora_count_latest']}종 전체</div></div>
-          <span class="story-step-meta font-num">{st['all_units'] // 10000:,}만 문장</span>
+      <div class="hero-row">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <h1 id="hero-title" class="font-hero">대한민국 법령 {st['core_laws']:,}건,<br>컴파일하고 증명했습니다.</h1>
+          <p class="hero-lead">법제처 원문 XML을 결정적 파서로 읽어 규범 IR로 옮기고, 조문 인용·수치·규범 충돌을 Lean 4 커널과 공리 감사로 검증한 정기 현황 보고서입니다.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#results" class="btn-toss-signal">결과 및 증거 보기</a>
+          <a href="reports/{esc(st['latest_date'])}/" class="btn-toss-ghost">정식 보고서 읽기</a>
+          <a href="{REPO_URL}" target="_blank" rel="noopener" class="btn-toss-ghost">GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- 4-COLUMN EXECUTIVE METRIC STRIP -->
+      <div class="exec-strip" aria-label="핵심 요약 지표">
+        <a href="#what" class="exec-cell">
+          <div class="exec-cell-top">
+            <span class="exec-label">전수 검증 법령·자치법규</span>
+            <span class="font-code muted" style="font-size:11px;">01</span>
+          </div>
+          <div class="exec-val">{st['core_laws']:,}<span style="font-size:16px;font-weight:600;margin-left:3px;">건</span></div>
+          <div class="exec-sub font-num">{st['corpora_count_latest']}종 코퍼스 · {st['all_units'] // 10000:,}만 문장 단위</div>
         </a>
-        <a href="#how" class="story-step-card">
-          <div style="min-width:0;"><div class="story-step-kicker">어떻게</div><div class="story-step-title truncate">결정적 파서 · Lean 4</div></div>
-          <span class="story-step-meta font-num">LLM 0 · sorry 0</span>
+        <a href="#results" class="exec-cell">
+          <div class="exec-cell-top">
+            <span class="exec-label">규범 IR 파싱률</span>
+            <span class="font-code ok-text" style="font-size:11px;font-weight:600;">{esc(st['law_ir_diff_first'])}</span>
+          </div>
+          <div class="exec-val">{esc(st['law_ir'])}</div>
+          <div class="exec-sub font-num">법령·행정규칙 기준 · 기준선 대비</div>
         </a>
-        <a href="#results" class="story-step-card">
-          <div style="min-width:0;"><div class="story-step-kicker">결과</div><div class="story-step-title truncate">파싱 {esc(st['law_ir'])} · 사례 {len(st['confirmed_live'])}건</div></div>
-          <span class="story-step-meta font-num ok-text">오탐 {esc(st['law_a_diff_first'])}</span>
+        <a href="#results" class="exec-cell">
+          <div class="exec-cell-top">
+            <span class="exec-label">유효 인용률</span>
+            <span class="font-code ok-text" style="font-size:11px;font-weight:600;">{esc(st['law_refs_diff_first'])}</span>
+          </div>
+          <div class="exec-val">{esc(st['law_refs'])}</div>
+          <div class="exec-sub font-num">원문 왕복 일치 {esc(st['rt_pct'])}</div>
+        </a>
+        <a href="#findingsList" class="exec-cell">
+          <div class="exec-cell-top">
+            <span class="exec-label">원문 대조 확인 사례</span>
+            <span class="font-code signal-text" style="font-size:11px;font-weight:600;">VERIFIED</span>
+          </div>
+          <div class="exec-val">{len(st['confirmed_live'])}<span style="font-size:16px;font-weight:600;margin-left:3px;">건</span></div>
+          <div class="exec-sub font-num">구조 A {st['grade_counts']['A']} · 충돌 C {st['grade_counts']['C']} · 정의 M {st['grade_counts']['M']}</div>
         </a>
       </div>
     </section>
 
     <!-- ACT 1: WHAT -->
-    <section id="what" aria-labelledby="what-title" class="section-stack">
-      <div class="section-title-row">
-        <h2 id="what-title" class="font-section">무엇을 검증하나</h2>
-        <span class="q-tip" role="button" tabindex="0" aria-label="검증 대상 설명" data-tip="헌법·법률·시행령·시행규칙·행정규칙·자치법규(핵심 {st['core_laws']:,}건)와 판례·헌재결정례·행정심판례·법령해석례·조약·별표목록까지 법제처 {st['corpora_count_latest']}개 코퍼스를 전수 검증합니다.">?</span>
+    <section id="what" aria-labelledby="what-title" class="section-stack section-divider">
+      <div>
+        <div class="section-kicker"><span class="section-kicker-num">01</span><span>/ SCOPE &amp; HIERARCHY</span></div>
+        <div class="section-title-row">
+          <h2 id="what-title" class="font-section">무엇을 검증하나</h2>
+          <span class="q-tip" role="button" tabindex="0" aria-label="검증 대상 설명" data-tip="헌법·법률·시행령·시행규칙·행정규칙·자치법규(핵심 {st['core_laws']:,}건)와 판례·헌재결정례·행정심판례·법령해석례·조약·별표목록까지 법제처 {st['corpora_count_latest']}개 코퍼스를 전수 검증합니다.">?</span>
+        </div>
+        <p class="section-lead">헌법부터 자치법규 규칙까지 대한민국 법령의 모든 위계와 판례·결정례를 동일한 결정적 파이프라인에 통과시킵니다.</p>
       </div>
 
       <div class="grid-12">
         <div class="span-4 surface-card card-pad scale-stack">
           <div class="scale-item">
             <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="muted" style="font-size:12px;font-weight:500;">핵심 법령·자치법규</span>
+              <span class="muted" style="font-size:12px;font-weight:600;">핵심 법령·자치법규</span>
               <span class="q-tip" role="button" tabindex="0" aria-label="핵심 법령 설명" data-tip="법령·행정규칙과 자치법규 합계 {st['core_laws']:,}건입니다.">?</span>
             </div>
             <div class="font-kpi">{st['core_laws']:,}건</div>
           </div>
           <div class="scale-item">
             <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="muted" style="font-size:12px;font-weight:500;">전체 문장 단위 ({st['corpora_count_latest']}종)</span>
+              <span class="muted" style="font-size:12px;font-weight:600;">전체 문장 단위 ({st['corpora_count_latest']}종)</span>
               <span class="q-tip" role="button" tabindex="0" aria-label="문장 단위 설명" data-tip="법령·자치법규에 판례·헌재결정례·행정심판례·법령해석례·조약·별표목록을 합산한 규범 분석 단위입니다.">?</span>
             </div>
             <div class="font-kpi">{st['all_units']:,}</div>
           </div>
           <div class="scale-item">
             <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span class="muted" style="font-size:12px;font-weight:500;">원문 왕복 일치</span>
+              <span class="muted" style="font-size:12px;font-weight:600;">원문 왕복 일치</span>
               <span class="q-tip" role="button" tabindex="0" aria-label="원문 왕복 설명" data-tip="파싱한 조문 트리를 다시 글자로 되돌렸을 때 {st['rt_ok']:,}조문이 원문과 {st['rt_pct']} 일치합니다.">?</span>
             </div>
             <div class="font-kpi ok-text">{esc(st['rt_pct'])}</div>
@@ -879,71 +942,107 @@ def render_index(st: dict) -> str:
         <div class="span-8 surface-card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <div style="display:flex;align-items:center;gap:8px;">
-              <h3 style="margin:0;font-size:16px;font-weight:600;">법령 위계별 IR 파싱</h3>
-              <span class="q-tip" role="button" tabindex="0" aria-label="원문 유형 설명" data-tip="법제처 카탈로그 {st['cat_sum']:,}개 항목 중 본문 XML {st['val_sum']:,}건을 확보해 위계별로 분석합니다.">?</span>
+              <h3 style="margin:0;font-size:15.5px;font-weight:700;letter-spacing:-0.015em;">법령 위계별 IR 파싱률</h3>
+              <span class="q-tip" role="button" tabindex="0" aria-label="IR 파싱률 설명" data-tip="문법 파서가 규범 IR로 읽어 낸 문장 비율입니다. 읽지 못한 문장은 억지로 추측하지 않고 형식화 실패로 따로 셉니다.">?</span>
             </div>
-            <span class="muted font-num" style="font-size:12px;">{len(st['hier_core'])}개 핵심 위계</span>
+            <span class="font-code muted" style="font-size:11px;">L0 CONSTITUTION → L6 RULES</span>
           </div>
+
           <div class="hier-grid">{hier_bars_html(st['hier_core'], True)}</div>
-          <div id="hierExtGrid" class="hier-grid hidden">{hier_bars_html(st['hier_ext'], False)}</div>
+          <div id="hierExtGrid" class="hier-grid hidden" style="padding-top:16px;border-top:1px solid var(--sm-border);">{hier_bars_html(st['hier_ext'], False)}</div>
+
           <div class="card-foot">
-            <span>헌법 → 법률 → 시행령 → 규칙 → 조례</span>
-            <button id="extHierBtn" type="button" class="text-btn" style="color:var(--sm-ink);">확장 {len(st['hier_ext'])}종 더 보기</button>
+            <span class="font-num">법제처 원문 카탈로그 {st['cat_sum']:,}건 중 {st['val_sum']:,}건 본문 XML 확보</span>
+            <button id="extHierBtn" type="button" class="text-btn">확장 {len(st['hier_ext'])}종 더 보기</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ACT 2: HOW -->
-    <section id="how" aria-labelledby="how-title" class="section-stack">
-      <div class="section-title-row">
-        <h2 id="how-title" class="font-section">어떻게 검증하나</h2>
-        <span class="q-tip" role="button" tabindex="0" aria-label="파이프라인 설명" data-tip="각 단계를 누르면 실제 대한민국 법령 조문이 파싱·연결·규범 IR·Lean 4 정리를 거쳐 어떻게 검증되는지 바로 확인할 수 있습니다.">?</span>
+    <section id="how" aria-labelledby="how-title" class="section-stack section-divider">
+      <div>
+        <div class="section-kicker"><span class="section-kicker-num">02</span><span>/ ARCHITECTURE</span></div>
+        <div class="section-title-row">
+          <h2 id="how-title" class="font-section">어떻게 검증하나</h2>
+          <span class="q-tip" role="button" tabindex="0" aria-label="파이프라인 설명" data-tip="각 단계를 누르면 실제 대한민국 법령 조문이 파싱·연결·규범 IR·Lean 4 정리를 거쳐 어떻게 검증되는지 바로 확인할 수 있습니다.">?</span>
+        </div>
+        <p class="section-lead">확률적 추론을 배제하고 컴파일러 이론과 형식 증명 커널만으로 재현 가능한 결론을 도출합니다.</p>
       </div>
 
-      <div class="oled-stage" style="display:flex;flex-direction:column;gap:22px;">
-        <div class="grid-pipe" role="tablist" aria-label="검증 파이프라인 4단계">
-          <button type="button" role="tab" aria-selected="true" data-step="0" class="pipe-tab is-active">
-            <div class="pipe-tab-num font-code">01 파싱</div>
-            <div class="pipe-tab-name">조문 트리</div>
-            <div class="pipe-tab-meta font-num">왕복 {esc(st['rt_pct'])}</div>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-step="1" class="pipe-tab">
-            <div class="pipe-tab-num font-code">02 인용 연결</div>
-            <div class="pipe-tab-name">링커·구조</div>
-            <div class="pipe-tab-meta font-num">유효 {esc(st['law_refs'])}</div>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-step="2" class="pipe-tab">
-            <div class="pipe-tab-num font-code">03 규범 IR</div>
-            <div class="pipe-tab-name">읽기 보존</div>
-            <div class="pipe-tab-meta font-num">파싱 {esc(st['law_ir'])}</div>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-step="3" class="pipe-tab">
-            <div class="pipe-tab-num font-code">04 커널 증명</div>
-            <div class="pipe-tab-name">Lean 4 감사</div>
-            <div class="pipe-tab-meta font-num">sorry 0</div>
-          </button>
+      <div class="principle-grid">
+        <div class="principle-card">
+          <span class="principle-num">PRINCIPLE 01</span>
+          <div class="principle-title">실행 중 LLM 0회</div>
+          <p class="principle-desc">원문 파싱, 인용 해석, 규범 IR 생성, 충돌 검사 전 과정이 결정적 코드로 실행됩니다.</p>
         </div>
+        <div class="principle-card">
+          <span class="principle-num">PRINCIPLE 02</span>
+          <div class="principle-title">해석 갈림 보존</div>
+          <p class="principle-desc">문법상 중의적인 조문은 임의로 고르지 않고 모든 읽기를 매개변수로 남겨 검증합니다.</p>
+        </div>
+        <div class="principle-card">
+          <span class="principle-num">PRINCIPLE 03</span>
+          <div class="principle-title">Lean 4 커널 공리 감사</div>
+          <p class="principle-desc">sorry·admit·새 공리를 금지하며 표준 공리 3종만 통과한 정리만 증명 결과로 인정합니다.</p>
+        </div>
+      </div>
 
-        <div id="pipeTrace" class="grid-2">
-          <div class="oled-tile">
-            <div class="font-code" style="font-size:12px;margin-bottom:6px;color:#828d91;">{esc(pipe_steps[0]['inLabel'])}</div>
-            <div class="font-code" style="font-size:12px;line-height:1.6;color:#f5f7f6;">{esc(pipe_steps[0]['inCode'])}</div>
+      <div class="oled-stage">
+        <div class="stage-chrome">
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <span class="stage-dots" aria-hidden="true"><span class="stage-dot"></span><span class="stage-dot"></span><span class="stage-dot"></span></span>
+            <span>klaw-pipeline · interactive trace inspector</span>
           </div>
-          <div class="oled-tile" style="border-color:rgba(255,107,36,0.38);">
-            <div class="font-code" style="font-size:12px;margin-bottom:6px;color:#ff8c42;">{esc(pipe_steps[0]['outLabel'])}</div>
-            <div class="font-code" style="font-size:12px;line-height:1.6;color:#f5f7f6;">{esc(pipe_steps[0]['outCode'])}</div>
+          <span>DETERMINISTIC KERNEL</span>
+        </div>
+        <div class="stage-body">
+          <div class="grid-pipe" role="tablist" aria-label="검증 파이프라인 4단계">
+            <button type="button" role="tab" aria-selected="true" data-step="0" class="pipe-tab is-active">
+              <div class="pipe-tab-num font-code">01 PARSE</div>
+              <div class="pipe-tab-name">조문 트리</div>
+              <div class="pipe-tab-meta font-num">왕복 {esc(st['rt_pct'])}</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-step="1" class="pipe-tab">
+              <div class="pipe-tab-num font-code">02 RESOLVE</div>
+              <div class="pipe-tab-name">링커·구조</div>
+              <div class="pipe-tab-meta font-num">유효 {esc(st['law_refs'])}</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-step="2" class="pipe-tab">
+              <div class="pipe-tab-num font-code">03 SEMANTIC IR</div>
+              <div class="pipe-tab-name">읽기 보존</div>
+              <div class="pipe-tab-meta font-num">파싱 {esc(st['law_ir'])}</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-step="3" class="pipe-tab">
+              <div class="pipe-tab-num font-code">04 KERNEL</div>
+              <div class="pipe-tab-name">Lean 4 감사</div>
+              <div class="pipe-tab-meta font-num">sorry 0</div>
+            </button>
+          </div>
+
+          <div id="pipeTrace" class="grid-2">
+            <div class="oled-tile">
+              <div class="font-code" style="font-size:11px;margin-bottom:8px;color:#8c95a6;">{esc(pipe_steps[0]['inLabel'])}</div>
+              <div class="font-code" style="font-size:12.5px;line-height:1.65;color:#f3f4f6;">{esc(pipe_steps[0]['inCode'])}</div>
+            </div>
+            <div class="oled-tile" style="border-color:rgba(240,100,56,0.42);">
+              <div class="font-code" style="font-size:11px;margin-bottom:8px;color:#ff855e;">{esc(pipe_steps[0]['outLabel'])}</div>
+              <div class="font-code" style="font-size:12.5px;line-height:1.65;color:#f3f4f6;">{esc(pipe_steps[0]['outCode'])}</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 3: RESULTS -->
-    <section id="results" aria-labelledby="results-title" class="section-stack" style="gap:32px;">
+    <!-- ACT 3: RESULTS & EVIDENCE DOSSIER -->
+    <section id="results" aria-labelledby="results-title" class="section-stack section-divider" style="gap:36px;">
       <div class="section-head">
-        <div class="section-title-row">
-          <h2 id="results-title" class="font-section">어떤 결과로 이어졌나</h2>
-          <span class="q-tip" role="button" tabindex="0" aria-label="결과 지표 설명" data-tip="핵심 법령 2종(법령·자치법규)과 확장 전체 {st['corpora_count_latest']}종 결과를 나눠 비교합니다. 세부 표는 오른쪽 버튼으로 펼쳐 봅니다.">?</span>
+        <div>
+          <div class="section-kicker"><span class="section-kicker-num">03</span><span>/ FINDINGS &amp; METRICS</span></div>
+          <div class="section-title-row">
+            <h2 id="results-title" class="font-section">검증 결과와 원문 증거</h2>
+            <span class="q-tip" role="button" tabindex="0" aria-label="결과 지표 설명" data-tip="핵심 법령 2종(법령·자치법규)과 확장 전체 {st['corpora_count_latest']}종 결과를 나눠 비교합니다. 세부 표는 오른쪽 버튼으로 펼쳐 봅니다.">?</span>
+          </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <div class="seg-group" role="tablist" aria-label="결과 범위 선택">
@@ -961,16 +1060,20 @@ def render_index(st: dict) -> str:
       </div>
 
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="section-head">
+        <div class="dossier-toolbar">
           <div class="section-title-row">
-            <h3 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-0.02em;">원문 대조 사례</h3>
+            <h3 style="margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;">원문 대조 확인 사례 (Evidence Dossier)</h3>
             <span class="q-tip" role="button" tabindex="0" aria-label="원문 대조 사례 설명" data-tip="자동 산출 후보 중 사람이 원문 XML과 직접 대조해 조문 문구 일치를 확인한 {len(st['confirmed_live'])}건입니다. 법적 결론이 아닌 사실 기록입니다. 표본 집계: 확인 {st['yes_cnt']}건 · 거짓(오탐) {st['no_cnt']}건({st['false_pct']}%). 무작위 표본이 아니므로 전체 오탐률로 해석하지 않습니다.">?</span>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;" role="tablist" aria-label="등급 필터">
-            <button type="button" data-grade="ALL" class="grade-filter seg-btn is-outline is-active">전체 {len(st['confirmed_live'])}</button>
-            <button type="button" data-grade="A" class="grade-filter seg-btn is-outline">구조 {st['grade_counts']['A']}</button>
-            <button type="button" data-grade="C" class="grade-filter seg-btn is-outline">충돌 {st['grade_counts']['C']}</button>
-            <button type="button" data-grade="M" class="grade-filter seg-btn is-outline">정의 {st['grade_counts']['M']}</button>
+          <div class="dossier-controls">
+            <input id="findingSearch" type="search" class="search-input" placeholder="법령명·조문 검색..." aria-label="원문 대조 사례 검색">
+            <div style="display:flex;flex-wrap:wrap;gap:5px;" role="tablist" aria-label="등급 필터">
+              <button type="button" data-grade="ALL" class="grade-filter seg-btn is-outline is-active">전체 {len(st['confirmed_live'])}</button>
+              <button type="button" data-grade="A" class="grade-filter seg-btn is-outline">구조 A {st['grade_counts']['A']}</button>
+              <button type="button" data-grade="C" class="grade-filter seg-btn is-outline">충돌 C {st['grade_counts']['C']}</button>
+              <button type="button" data-grade="M" class="grade-filter seg-btn is-outline">정의 M {st['grade_counts']['M']}</button>
+            </div>
+            <button id="toggleAllFindings" type="button" class="text-btn" style="margin-left:4px;">모두 펼치기</button>
           </div>
         </div>
         <div id="findingsList" class="surface-card list-card">{''.join(finding_rows)}</div>
@@ -978,35 +1081,38 @@ def render_index(st: dict) -> str:
     </section>
 
     <!-- ACT 4: GROWTH -->
-    <section id="growth" aria-labelledby="growth-title" class="section-stack">
-      <div class="section-title-row">
-        <h2 id="growth-title" class="font-section">어떻게 성장하고 있나</h2>
-        <span class="q-tip" role="button" tabindex="0" aria-label="성장 과정 설명" data-tip="어떤 개선이 어떤 수치 변화로 이어졌는지 빌드별 인과 이력과 마일스톤 진척을 보여줍니다.">?</span>
+    <section id="growth" aria-labelledby="growth-title" class="section-stack section-divider">
+      <div>
+        <div class="section-kicker"><span class="section-kicker-num">04</span><span>/ TRAJECTORY</span></div>
+        <div class="section-title-row">
+          <h2 id="growth-title" class="font-section">빌드 추이와 성장</h2>
+          <span class="q-tip" role="button" tabindex="0" aria-label="성장 과정 설명" data-tip="어떤 개선이 어떤 수치 변화로 이어졌는지 빌드별 인과 이력과 마일스톤 진척을 보여줍니다.">?</span>
+        </div>
       </div>
 
       <div class="grid-3">
         <div class="surface-card" style="padding:20px;">
-          <div class="muted" style="font-size:12px;font-weight:500;">코퍼스 확장</div>
-          <div class="font-kpi" style="font-size:24px;margin:6px 0;">{st['corpora_count_first']}종 → {st['corpora_count_latest']}종</div>
+          <div class="muted" style="font-size:12px;font-weight:600;">코퍼스 확장</div>
+          <div class="font-kpi" style="font-size:24px;margin:8px 0 4px;">{st['corpora_count_first']}종 → {st['corpora_count_latest']}종</div>
           <div class="ok-text font-num" style="font-size:12px;">{st['all_units'] // 10000:,}만 문장 분석</div>
         </div>
         <div class="surface-card" style="padding:20px;">
-          <div class="muted" style="font-size:12px;font-weight:500;">링커·문법 개선</div>
-          <div class="font-kpi" style="font-size:24px;margin:6px 0;">{esc(st['first_law_ir'])} → {esc(st['law_ir'])}</div>
+          <div class="muted" style="font-size:12px;font-weight:600;">링커·문법 개선</div>
+          <div class="font-kpi" style="font-size:24px;margin:8px 0 4px;">{esc(st['first_law_ir'])} → {esc(st['law_ir'])}</div>
           <div class="ok-text font-num" style="font-size:12px;">A 오탐 {esc(st['law_a_diff_first'])}</div>
         </div>
         <div class="surface-card" style="padding:20px;">
-          <div class="muted" style="font-size:12px;font-weight:500;">Rust 파이프라인</div>
-          <div class="font-kpi" style="font-size:24px;margin:6px 0;">{esc(st['prev_hrs'])} → {esc(st['b_hrs_str'])}</div>
+          <div class="muted" style="font-size:12px;font-weight:600;">Rust 파이프라인</div>
+          <div class="font-kpi" style="font-size:24px;margin:8px 0 4px;">{esc(st['prev_hrs'])} → {esc(st['b_hrs_str'])}</div>
           <div class="ok-text font-num" style="font-size:12px;">{esc(st['speed_delta'])} · 메모리 {esc(st['b_mem_str'])}</div>
         </div>
       </div>
 
-      <div class="oled-stage" style="display:flex;flex-direction:column;gap:16px;">
-        <div class="section-head">
+      <div class="chart-panel">
+        <div class="section-head" style="align-items:center;">
           <div class="section-title-row">
-            <span style="font-size:14px;font-weight:600;color:#f5f7f6;">빌드 추이</span>
-            <span class="q-tip" style="color:#828d91;" role="button" tabindex="0" aria-label="빌드 추이 설명" data-tip="data/metrics.jsonl의 실제 빌드 기록을 그립니다. 미측정(null) 지점은 0으로 채우지 않고 빈 원으로 표시합니다.">?</span>
+            <span style="font-size:15px;font-weight:700;">시계열 지표 추이</span>
+            <span class="q-tip" role="button" tabindex="0" aria-label="빌드 추이 설명" data-tip="data/metrics.jsonl의 실제 빌드 기록을 그립니다. 각 데이터 포인트에 마우스를 올리면 정확한 수치와 커밋을 볼 수 있으며, 미측정(null) 지점은 빈 원으로 표시합니다.">?</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;" role="tablist" aria-label="차트 지표">
             <button type="button" data-metric="ir" class="chart-tab is-active">IR 파싱</button>
@@ -1024,24 +1130,24 @@ def render_index(st: dict) -> str:
           <div style="display:flex;flex-direction:column;gap:16px;">
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <div class="section-title-row">
-                <h3 style="margin:0;font-size:16px;font-weight:600;">마일스톤</h3>
+                <h3 style="margin:0;font-size:15.5px;font-weight:700;">마일스톤</h3>
                 <span class="q-tip" role="button" tabindex="0" aria-label="마일스톤 설명" data-tip="klaw-lean4 GitHub 저장소의 마일스톤별 닫힌 이슈 비율입니다.">?</span>
               </div>
-              <span class="font-code muted" style="font-size:12px;">최근 7일</span>
+              <span class="font-code muted" style="font-size:11px;">LAST 7 DAYS</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:12px;">{''.join(ms_html)}</div>
           </div>
 
           <div class="grid-3" style="padding-top:16px;border-top:1px solid var(--sm-border);">
-            <div class="surface-secondary" style="padding:12px;border-radius:12px;">
+            <div class="surface-secondary" style="padding:12px;border-radius:10px;">
               <div class="font-kpi" style="font-size:22px;">{st['gh']['merged_prs'] if st['gh']['merged_prs'] is not None else '—'}</div>
               <div class="muted" style="font-size:12px;margin-top:2px;">병합 PR</div>
             </div>
-            <div class="surface-secondary" style="padding:12px;border-radius:12px;">
+            <div class="surface-secondary" style="padding:12px;border-radius:10px;">
               <div class="font-kpi" style="font-size:22px;">{st['gh']['closed_issues'] if st['gh']['closed_issues'] is not None else '—'}</div>
               <div class="muted" style="font-size:12px;margin-top:2px;">닫힌 이슈</div>
             </div>
-            <div class="surface-secondary" style="padding:12px;border-radius:12px;">
+            <div class="surface-secondary" style="padding:12px;border-radius:10px;">
               <div class="font-kpi signal-text" style="font-size:22px;">{st['gh']['total_bugs']}</div>
               <div class="muted" style="font-size:12px;margin-top:2px;">열린 버그</div>
             </div>
@@ -1051,28 +1157,34 @@ def render_index(st: dict) -> str:
     </section>
 
     <!-- CLOSING: BUGS & ARCHIVE -->
-    <section id="archive" aria-label="열린 버그 및 아카이브" class="grid-2">
-      <div class="surface-card card-pad">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div class="section-title-row">
-            <h3 style="margin:0;font-size:14px;font-weight:600;">열린 버그</h3>
-            <span class="q-tip" role="button" tabindex="0" aria-label="알려진 한계 설명" data-tip="앞단(파서·링커)의 충실도는 증명하지 않고 회귀 테스트·N-버전 교차검증으로 측정합니다. 구조 신호(A)에는 링커 오탐이 섞여 있으며 M은 기계적 후보입니다.">?</span>
-          </div>
-          <span class="font-num" style="font-size:12px;padding:2px 8px;border-radius:6px;background:var(--sm-danger-bg);color:var(--sm-danger);">{st['gh']['total_bugs']}건</span>
-        </div>
-        <ul class="clean-list">{''.join(bug_lis)}</ul>
+    <section id="archive" aria-label="열린 버그 및 아카이브" class="section-stack section-divider">
+      <div>
+        <div class="section-kicker"><span class="section-kicker-num">05</span><span>/ LIMITATIONS &amp; ARCHIVE</span></div>
+        <h2 class="font-section">열린 버그 및 정식 보고서 아카이브</h2>
       </div>
-
-      <div class="surface-card card-pad">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div class="section-title-row">
-            <h3 style="margin:0;font-size:14px;font-weight:600;">지난 보고서</h3>
-            <span class="q-tip" role="button" tabindex="0" aria-label="자동 배포 설명" data-tip="corpus-build 완료 후 klaw-ir-report가 지표를 커밋하면 GitHub Actions가 이 사이트와 OG 카드·Sitemap을 자동 검증·배포합니다.">?</span>
+      <div class="grid-2">
+        <div class="surface-card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="section-title-row">
+              <h3 style="margin:0;font-size:14.5px;font-weight:700;">열린 버그</h3>
+              <span class="q-tip" role="button" tabindex="0" aria-label="알려진 한계 설명" data-tip="앞단(파서·링커)의 충실도는 증명하지 않고 회귀 테스트·N-버전 교차검증으로 측정합니다. 구조 신호(A)에는 링커 오탐이 섞여 있으며 M은 기계적 후보입니다.">?</span>
+            </div>
+            <span class="font-num" style="font-size:12px;padding:2px 8px;border-radius:5px;background:var(--sm-danger-bg);color:var(--sm-danger);font-weight:600;">{st['gh']['total_bugs']}건</span>
           </div>
-          <button id="commentToggle" type="button" class="text-btn">운영자 코멘트</button>
+          <ul class="clean-list">{''.join(bug_lis)}</ul>
         </div>
-        <ul class="clean-list">{''.join(arch_lis)}</ul>
-        <div id="commentBox" class="hidden muted" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--sm-border);font-size:12px;">{comment_text}</div>
+
+        <div class="surface-card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="section-title-row">
+              <h3 style="margin:0;font-size:14.5px;font-weight:700;">날짜별 정식 보고서</h3>
+              <span class="q-tip" role="button" tabindex="0" aria-label="자동 배포 설명" data-tip="corpus-build 완료 후 klaw-ir-report가 지표를 커밋하면 GitHub Actions가 이 사이트와 OG 카드·Sitemap을 자동 검증·배포합니다.">?</span>
+            </div>
+            <button id="commentToggle" type="button" class="text-btn">운영자 코멘트</button>
+          </div>
+          <ul class="clean-list">{''.join(arch_lis)}</ul>
+          <div id="commentBox" class="hidden muted" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--sm-border);font-size:12.5px;line-height:1.6;">{comment_text}</div>
+        </div>
       </div>
     </section>
   </main>
@@ -1094,11 +1206,13 @@ def md_inline(text: str) -> str:
     return s
 
 
-def md_to_html(md: str) -> str:
-    """Minimal, deterministic GFM subset renderer for klaw-lean4 reports/*.md."""
+def md_to_html_with_toc(md: str) -> tuple[str, list[tuple[str, str]]]:
+    """Minimal, deterministic GFM subset renderer with automatic h2 TOC anchors."""
     lines = md.splitlines()
     out: list[str] = []
+    toc: list[tuple[str, str]] = []
     i = 0
+    sec_idx = 0
     footnotes: list[tuple[str, str]] = []
 
     while i < len(lines):
@@ -1114,7 +1228,14 @@ def md_to_html(md: str) -> str:
             continue
         if s.startswith("#"):
             lvl = min(6, len(s) - len(s.lstrip("#")))
-            out.append(f"<h{lvl}>{md_inline(s[lvl:].strip())}</h{lvl}>")
+            heading_txt = s[lvl:].strip()
+            if lvl == 2:
+                sec_idx += 1
+                sec_id = f"sec-{sec_idx}"
+                toc.append((sec_id, heading_txt))
+                out.append(f'<h2 id="{sec_id}">{md_inline(heading_txt)}</h2>')
+            else:
+                out.append(f"<h{lvl}>{md_inline(heading_txt)}</h{lvl}>")
             i += 1
             continue
         img_m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
@@ -1154,11 +1275,14 @@ def md_to_html(md: str) -> str:
 
     if footnotes:
         fn_items = "".join(f'<li id="fn-{esc(k)}"><strong>[{esc(k)}]</strong> {md_inline(v)}</li>' for k, v in footnotes)
-        out.append(f'<section class="footnotes"><h2>출처</h2><ul>{fn_items}</ul></section>')
+        sec_idx += 1
+        fn_sec_id = f"sec-{sec_idx}"
+        toc.append((fn_sec_id, "출처"))
+        out.append(f'<section class="footnotes"><h2 id="{fn_sec_id}">출처</h2><ul>{fn_items}</ul></section>')
 
     body = "\n".join(out)
     body = re.sub(r"\[\^([^\]]+)\]", lambda m: f'<sup><a href="#fn-{esc(m.group(1))}">[{esc(m.group(1))}]</a></sup>', body)
-    return body
+    return body, toc
 
 
 def render_archive_page(md_path: Path, slug: str, st: dict, is_latest: bool) -> str:
@@ -1175,18 +1299,51 @@ def render_archive_page(md_path: Path, slug: str, st: dict, is_latest: bool) -> 
         "inLanguage": "ko-KR",
         "isPartOf": {"@type": "WebSite", "url": f"{BASE_URL}/"},
     }
-    body_html = md_to_html(md_path.read_text(encoding="utf-8"))
+    body_html, toc_items = md_to_html_with_toc(md_path.read_text(encoding="utf-8"))
+    toc_lis = "".join(f'<li><a href="#{esc(sid)}">{esc(lbl)}</a></li>' for sid, lbl in toc_items)
+
+    dates = st["archive_dates"]
+    prev_link = ""
+    next_link = ""
+    if canon_slug in dates:
+        pos = dates.index(canon_slug)
+        if pos + 1 < len(dates):
+            older = dates[pos + 1]
+            prev_link = f'<a href="../{esc(older)}/" class="btn-toss-ghost font-code" style="font-size:12px;">← 이전 보고서 ({esc(older)})</a>'
+        if pos > 0:
+            newer = dates[pos - 1]
+            next_link = f'<a href="../{esc(newer)}/" class="btn-toss-ghost font-code" style="font-size:12px;">다음 보고서 ({esc(newer)}) →</a>'
+
     return f"""{head_block(title, desc, canon, "article", "../../", noindex=is_latest, json_ld=ld, css_v=st["css_v"])}
 <body>
-  {header_html("../../", False)}
-  <main id="main" class="container" style="padding-top:32px;padding-bottom:80px;">
-    <div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;">
-      <a href="../../" style="text-decoration:none;" class="muted">← 대시보드로 돌아가기</a>
-      <a href="{REPORTS_REPO_URL}/blob/main/reports/{esc(canon_slug)}.md" target="_blank" rel="noopener" class="muted">원본 Markdown</a>
+  {header_html("../../", False, st["latest_date"])}
+  <main id="main" class="container report-shell">
+    <div class="report-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="../../" style="text-decoration:none;font-weight:600;">← 대시보드</a>
+        <span class="masthead-sep">/</span>
+        <span class="font-code muted">REPORT {esc(canon_slug)}</span>
+      </div>
+      <div class="report-topbar-actions">
+        <button id="printReportBtn" type="button" class="seg-btn is-outline">인쇄 / PDF 저장</button>
+        <a href="{REPORTS_REPO_URL}/blob/main/reports/{esc(canon_slug)}.md" target="_blank" rel="noopener" class="seg-btn is-outline" style="text-decoration:none;">원본 Markdown ↗</a>
+      </div>
     </div>
-    <article class="surface-card report-prose">
-      {body_html}
-    </article>
+
+    <div class="report-layout">
+      <aside class="report-toc" aria-label="보고서 목차">
+        <div class="toc-title">CONTENTS</div>
+        <ul class="toc-list">{toc_lis}</ul>
+      </aside>
+
+      <article class="surface-card report-prose">
+        {body_html}
+        <nav class="report-nav-footer" aria-label="이전·다음 보고서">
+          <div>{prev_link}</div>
+          <div>{next_link}</div>
+        </nav>
+      </article>
+    </div>
   </main>
   {footer_html(st)}
   <script src="../../assets/js/site.js?v={esc(st['js_v'])}" defer></script>
@@ -1196,20 +1353,25 @@ def render_archive_page(md_path: Path, slug: str, st: dict, is_latest: bool) -> 
 
 
 def generate_og_assets(out_dir: Path, root: Path, st: dict) -> None:
-    """Generate deterministic 1200x630 og.svg and og.png."""
+    """Generate deterministic 1200x630 og.svg and og.png in Editorial Precision style."""
     img_dir = out_dir / "assets/img"
     img_dir.mkdir(parents=True, exist_ok=True)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#0d1113"/>
-  <rect x="44" y="44" width="1112" height="542" rx="24" fill="#14191c" stroke="rgba(255,255,255,0.12)"/>
-  <circle cx="96" cy="96" r="10" fill="#ff6b24"/>
-  <text x="122" y="103" fill="#9aa6aa" font-size="22" font-family="sans-serif">klaw-lean4 · 정기 검증 보고서 · {esc(st['snap_date'])}</text>
-  <text x="90" y="215" fill="#f5f7f6" font-size="56" font-weight="700" font-family="sans-serif">대한민국 법령 {st['core_laws']:,}건,</text>
-  <text x="90" y="290" fill="#f5f7f6" font-size="56" font-weight="700" font-family="sans-serif">컴파일하고 증명했습니다.</text>
-  <text x="90" y="420" fill="#ff8c42" font-size="44" font-weight="700" font-family="sans-serif">IR {esc(st['law_ir'])}</text>
-  <text x="410" y="420" fill="#34d399" font-size="44" font-weight="700" font-family="sans-serif">유효 인용 {esc(st['law_refs'])}</text>
-  <text x="800" y="420" fill="#f5f7f6" font-size="44" font-weight="700" font-family="sans-serif">LLM 0회</text>
-  <text x="90" y="520" fill="#828d91" font-size="20" font-family="monospace">commit {esc(st['short_sha'])} · {st['all_units']:,} units · Apache-2.0</text>
+  <rect width="1200" height="630" fill="#0a0b0e"/>
+  <rect x="44" y="44" width="1112" height="542" rx="18" fill="#111318" stroke="rgba(255,255,255,0.12)"/>
+  <line x1="88" y1="132" x2="1112" y2="132" stroke="rgba(255,255,255,0.09)"/>
+  <line x1="88" y1="364" x2="1112" y2="364" stroke="rgba(255,255,255,0.09)"/>
+  <circle cx="98" cy="92" r="7" fill="#2dd4bf"/>
+  <text x="118" y="99" fill="#939ba8" font-size="20" font-family="monospace">klaw-lean4  ·  EDITION {esc(st['latest_date'])}  ·  DETERMINISTIC (LLM 0)</text>
+  <text x="88" y="222" fill="#f3f4f6" font-size="54" font-weight="800" font-family="sans-serif">대한민국 법령 {st['core_laws']:,}건,</text>
+  <text x="88" y="294" fill="#f3f4f6" font-size="54" font-weight="800" font-family="sans-serif">컴파일하고 증명했습니다.</text>
+  <text x="88" y="416" fill="#939ba8" font-size="18" font-family="monospace">IR PARSING</text>
+  <text x="88" y="468" fill="#f06438" font-size="44" font-weight="700" font-family="sans-serif">{esc(st['law_ir'])}</text>
+  <text x="410" y="416" fill="#939ba8" font-size="18" font-family="monospace">VALID CITATIONS</text>
+  <text x="410" y="468" fill="#2dd4bf" font-size="44" font-weight="700" font-family="sans-serif">{esc(st['law_refs'])}</text>
+  <text x="760" y="416" fill="#939ba8" font-size="18" font-family="monospace">VERIFIED FINDINGS</text>
+  <text x="760" y="468" fill="#f3f4f6" font-size="44" font-weight="700" font-family="sans-serif">{len(st['confirmed_live'])}건</text>
+  <text x="88" y="544" fill="#676f7d" font-size="18" font-family="monospace">snapshot {esc(st['snap_date'])}  ·  commit {esc(st['short_sha'])}  ·  {st['all_units']:,} units  ·  Apache-2.0</text>
 </svg>
 """
     (img_dir / "og.svg").write_text(svg, encoding="utf-8")
@@ -1219,10 +1381,12 @@ def generate_og_assets(out_dir: Path, root: Path, st: dict) -> None:
     except ImportError:
         return
 
-    img = Image.new("RGB", (1200, 630), (13, 17, 19))
+    img = Image.new("RGB", (1200, 630), (10, 11, 14))
     draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle([44, 44, 1156, 586], radius=24, fill=(20, 25, 28), outline=(48, 56, 61), width=2)
-    draw.ellipse([86, 86, 104, 104], fill=(255, 107, 36))
+    draw.rounded_rectangle([44, 44, 1156, 586], radius=18, fill=(17, 19, 24), outline=(42, 46, 56), width=2)
+    draw.line([(88, 132), (1112, 132)], fill=(36, 40, 49), width=1)
+    draw.line([(88, 364), (1112, 364)], fill=(36, 40, 49), width=1)
+    draw.ellipse([90, 84, 104, 98], fill=(45, 212, 191))
 
     font_path = root / "assets/fonts/SUIT-Variable.woff2"
     ttf_buf = None
@@ -1245,20 +1409,25 @@ def generate_og_assets(out_dir: Path, root: Path, st: dict) -> None:
                 return ImageFont.truetype(str(cand), size=size)
         return ImageFont.load_default()
 
-    f_sm = get_font(22)
-    f_lg = get_font(54)
+    f_xs = get_font(18)
+    f_sm = get_font(20)
+    f_lg = get_font(52)
     f_kpi = get_font(42)
-    f_mono = get_font(20)
 
-    draw.text((120, 81), f"klaw-lean4 · 정기 검증 보고서 · {st['snap_date']}", fill=(154, 166, 170), font=f_sm)
-    draw.text((90, 170), f"대한민국 법령 {st['core_laws']:,}건,", fill=(245, 247, 246), font=f_lg)
-    draw.text((90, 245), "컴파일하고 증명했습니다.", fill=(245, 247, 246), font=f_lg)
+    draw.text((118, 79), f"klaw-lean4  ·  EDITION {st['latest_date']}  ·  DETERMINISTIC (LLM 0)", fill=(147, 155, 168), font=f_sm)
+    draw.text((88, 168), f"대한민국 법령 {st['core_laws']:,}건,", fill=(243, 244, 246), font=f_lg)
+    draw.text((88, 242), "컴파일하고 증명했습니다.", fill=(243, 244, 246), font=f_lg)
 
-    draw.text((90, 385), f"IR {st['law_ir']}", fill=(255, 140, 66), font=f_kpi)
-    draw.text((400, 385), f"유효 인용 {st['law_refs']}", fill=(52, 211, 153), font=f_kpi)
-    draw.text((810, 385), "LLM 0회", fill=(245, 247, 246), font=f_kpi)
+    draw.text((88, 392), "IR PARSING", fill=(147, 155, 168), font=f_xs)
+    draw.text((88, 424), f"{st['law_ir']}", fill=(240, 100, 56), font=f_kpi)
 
-    draw.text((90, 505), f"commit {st['short_sha']}  ·  {st['all_units']:,} sentence units  ·  Apache-2.0", fill=(130, 141, 145), font=f_mono)
+    draw.text((410, 392), "VALID CITATIONS", fill=(147, 155, 168), font=f_xs)
+    draw.text((410, 424), f"{st['law_refs']}", fill=(45, 212, 191), font=f_kpi)
+
+    draw.text((760, 392), "VERIFIED FINDINGS", fill=(147, 155, 168), font=f_xs)
+    draw.text((760, 424), f"{len(st['confirmed_live'])}건", fill=(243, 244, 246), font=f_kpi)
+
+    draw.text((88, 526), f"snapshot {st['snap_date']}  ·  commit {st['short_sha']}  ·  {st['all_units']:,} sentence units  ·  Apache-2.0", fill=(103, 111, 125), font=f_xs)
     img.save(img_dir / "og.png", format="PNG", optimize=True)
 
 
@@ -1304,11 +1473,12 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
     # 404
     page_404 = (
         f'{head_block("페이지를 찾을 수 없음 | klaw-lean4", "요청한 보고서 페이지를 찾을 수 없습니다.", f"{BASE_URL}/404.html", "website", "/reports/", True, css_v=st["css_v"])}'
-        f'<body>{header_html("/reports/", False)}'
-        '<main id="main" class="container" style="padding:80px 20px;">'
+        f'<body>{header_html("/reports/", False, st["latest_date"])}'
+        '<main id="main" class="container" style="padding:88px 20px;">'
         '<div class="surface-card card-pad" style="max-width:520px;margin:0 auto;text-align:center;">'
+        '<div class="section-kicker" style="justify-content:center;">404 / NOT FOUND</div>'
         '<h1 class="font-section" style="margin-bottom:12px;">페이지를 찾을 수 없습니다</h1>'
-        '<p class="muted" style="font-size:14px;margin-bottom:20px;">주소가 바뀌었거나 없는 보고서입니다.</p>'
+        '<p class="muted" style="font-size:14px;margin-bottom:22px;">주소가 바뀌었거나 존재하지 않는 보고서입니다.</p>'
         '<a href="/reports/" class="btn-toss-signal">보고서 홈으로</a></div></main>'
         f'{footer_html(st)}<script src="/reports/assets/js/site.js?v={esc(st["js_v"])}" defer></script></body></html>'
     )
