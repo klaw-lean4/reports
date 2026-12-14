@@ -2,25 +2,49 @@
   const dataEl = document.getElementById("site-data");
   const DATA = dataEl ? JSON.parse(dataEl.textContent) : null;
 
-  // Theme Toggle (zero-flash)
+  // Theme Toggle (zero-flash, root html[data-theme])
+  const html = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeLabel");
-  const appEl = document.getElementById("app");
-  if (appEl && themeLabel) {
-    const current = appEl.getAttribute("data-theme") || "mist";
-    themeLabel.textContent = current === "mist" ? "Obsidian" : "Mist";
+  const themeMeta = document.getElementById("themeColorMeta");
+
+  function syncThemeUi(theme) {
+    if (themeMeta) themeMeta.setAttribute("content", theme === "obsidian" ? "#0a0f12" : "#d5dcd9");
+    if (themeBtn) {
+      const isDark = theme === "obsidian";
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
+    }
   }
-  if (themeBtn && appEl) {
-    themeBtn.addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = appEl.getAttribute("data-theme") === "mist" ? "obsidian" : "mist";
-      html.setAttribute("data-theme-switching", "1");
-      appEl.setAttribute("data-theme", next);
+
+  function applyTheme(next, persist) {
+    html.setAttribute("data-theme-switching", "1");
+    html.setAttribute("data-theme", next);
+    syncThemeUi(next);
+    if (persist) {
       try { localStorage.setItem("klaw-report-theme", next); } catch (_) {}
-      void appEl.offsetWidth;
-      requestAnimationFrame(() => html.removeAttribute("data-theme-switching"));
-      if (themeLabel) themeLabel.textContent = next === "mist" ? "Obsidian" : "Mist";
+    }
+    void html.offsetWidth;
+    requestAnimationFrame(() => html.removeAttribute("data-theme-switching"));
+  }
+
+  syncThemeUi(html.getAttribute("data-theme") || "mist");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "obsidian" ? "mist" : "obsidian";
+      applyTheme(next, true);
     });
+  }
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onMq = e => {
+      try {
+        const saved = localStorage.getItem("klaw-report-theme");
+        if (saved === "obsidian" || saved === "mist") return;
+      } catch (_) {}
+      applyTheme(e.matches ? "obsidian" : "mist", false);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onMq);
+    else if (mq.addListener) mq.addListener(onMq);
   }
 
   // Collision-free ? Popover

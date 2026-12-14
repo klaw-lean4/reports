@@ -259,7 +259,7 @@ def render_chart_svg(title: str, labels: list[str], min_v: float, max_v: float, 
                 parts.append(f'<text x="{x(i):.1f}" y="{H - B - 26}" text-anchor="middle" fill="#828d91" font-size="12">미집계(null)</text>')
         for idx, (_, _, px, py) in enumerate(pts):
             r = 5 if idx == len(pts) - 1 else 3.8
-            parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{c}" stroke="#0d1113" stroke-width="2"/>')
+            parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{c}" stroke="var(--sm-oled)" stroke-width="2"/>')
         if pts:
             last = pts[-1]
             parts.append(f'<text x="{last[2] + 12:.1f}" y="{last[3] + 4:.1f}" fill="#f5f7f6" font-size="13" font-weight="700" font-family="SUIT Variable, sans-serif">{esc(fmt(last[1]))}</text>')
@@ -566,7 +566,7 @@ def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: st
     ld_tag = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
     og_img = f"{BASE_URL}/assets/img/og.png"
     return f"""<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="mist">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -574,7 +574,7 @@ def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: st
   <meta name="description" content="{esc(desc)}">
   {robots}
   <link rel="canonical" href="{esc(canonical)}">
-  <meta name="theme-color" content="#d5dcd9">
+  <meta name="theme-color" id="themeColorMeta" content="#d5dcd9">
   <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="klaw-lean4 검증 보고서">
@@ -591,17 +591,16 @@ def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: st
   <link rel="icon" href="{root_rel}assets/img/logo.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="klaw-lean4 검증 보고서" href="{BASE_URL}/feed.xml">
   <link rel="sitemap" type="application/xml" href="{BASE_URL}/sitemap.xml">
+  <script>(function(){{try{{var s=localStorage.getItem("klaw-report-theme");var t=(s==="obsidian"||s==="mist")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"obsidian":"mist");document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("themeColorMeta");if(m)m.setAttribute("content",t==="obsidian"?"#0a0f12":"#d5dcd9");}}catch(_){{}}}})();</script>
   <link rel="stylesheet" href="{root_rel}assets/css/site.css">
   {ld_tag}
-  <script>try{{var t=localStorage.getItem("klaw-report-theme");if(t==="obsidian"||t==="mist")window.__klawTheme=t;}}catch(_){{}}</script>
 </head>"""
 
 
 def header_html(root_rel: str, home_nav: bool) -> str:
     prefix = "" if home_nav else f"{root_rel}"
     return f"""<a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <div id="app" data-theme="mist">
-    <script>if(window.__klawTheme)document.getElementById("app").setAttribute("data-theme",window.__klawTheme);</script>
+  <div id="app">
     <div class="ambient-aura" aria-hidden="true"></div>
     <header class="container top-header">
       <a href="{root_rel or './'}" class="brand-link">
@@ -614,11 +613,16 @@ def header_html(root_rel: str, home_nav: bool) -> str:
         <a href="{prefix}#results">결과</a>
         <a href="{prefix}#growth">성장</a>
       </nav>
-      <button id="themeToggle" type="button" aria-label="테마 전환" class="theme-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button id="themeToggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false" class="theme-btn">
+        <svg class="theme-show-mist" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
         </svg>
-        <span id="themeLabel">Obsidian</span>
+        <svg class="theme-show-obsidian" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span class="theme-show-mist">다크</span>
+        <span class="theme-show-obsidian">라이트</span>
       </button>
     </header>"""
 
@@ -667,13 +671,12 @@ def render_index(st: dict) -> str:
         out = []
         for h in items:
             color = "var(--sm-ok)" if h["pct"] >= 97 else "var(--sm-ink)"
-            bar_bg = "var(--sm-ink)" if core_style else "var(--sm-ink-muted)"
-            op = "0.88" if core_style else "0.45"
+            fill_cls = "bar-fill-core" if core_style else "bar-fill-ext"
             out.append(
                 f'<div><div class="hier-row"><span class="truncate" style="font-weight:500;">{esc(h["name"])}</span>'
                 f'<span class="font-num" style="flex-shrink:0;"><span class="muted" style="margin-right:8px;">{h["units"]}</span>'
                 f'<strong style="color:{color};">{h["pct"]:.2f}%</strong></span></div>'
-                f'<div class="bar-track"><div class="bar-fill" style="width:{h["pct"]:.2f}%;background:{bar_bg};opacity:{op};"></div></div></div>'
+                f'<div class="bar-track"><div class="bar-fill {fill_cls}" style="width:{h["pct"]:.2f}%;"></div></div></div>'
             )
         return "".join(out)
 

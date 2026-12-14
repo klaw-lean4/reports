@@ -36,6 +36,9 @@ def check_site(site: Path) -> None:
 
     idx = (site / "index.html").read_text(encoding="utf-8")
     assert "tailwindcss.min.js" not in idx, "External Tailwind CDN must not be present"
+    assert '<html lang="ko" data-theme="mist">' in idx, "data-theme must be anchored on <html>"
+    assert 'id="app" data-theme=' not in idx, "data-theme must not be scoped only to #app"
+    assert 'id="themeColorMeta"' in idx, "Missing themeColorMeta"
     body_html = idx.split("<body>", 1)[1] if "<body>" in idx else idx
     assert not re.search(r'\btitle="', body_html), "Native HTML title= attribute in body is forbidden"
     for anchor in ('id="what"', 'id="how"', 'id="results"', 'id="growth"'):
@@ -51,6 +54,16 @@ def check_site(site: Path) -> None:
     latest_html = (site / "reports/latest/index.html").read_text(encoding="utf-8")
     assert 'content="noindex, follow"' in latest_html, "latest archive must be noindex, follow"
     assert 'rel="canonical"' in latest_html, "latest archive must have canonical pointing to dated report"
+    assert '<html lang="ko" data-theme="mist">' in latest_html, "archive <html> must carry data-theme"
+    assert 'id="app" data-theme=' not in latest_html, "archive #app must not carry data-theme"
+
+    css = (site / "assets/css/site.css").read_text(encoding="utf-8")
+    assert 'html[data-theme="obsidian"]' in css, "Missing html[data-theme=\"obsidian\"] selector"
+    assert "color-scheme: dark;" in css, "Missing color-scheme: dark; in CSS"
+
+    js = (site / "assets/js/site.js").read_text(encoding="utf-8")
+    assert "document.documentElement" in js, "site.js must toggle data-theme on documentElement"
+    assert 'appEl.setAttribute("data-theme"' not in js, "site.js must not scope theme to #app"
 
     ET.fromstring((site / "sitemap.xml").read_text(encoding="utf-8"))
     ET.fromstring((site / "feed.xml").read_text(encoding="utf-8"))
