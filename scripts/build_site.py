@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import io
 import json
@@ -561,7 +562,14 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     }
 
 
-def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: str, noindex: bool = False, json_ld: dict | None = None) -> str:
+def asset_ver(root: Path, rel: str) -> str:
+    p = root / rel
+    if not p.is_file():
+        return "1"
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:8]
+
+
+def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: str, noindex: bool = False, json_ld: dict | None = None, css_v: str = "1") -> str:
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow">'
     ld_tag = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
     og_img = f"{BASE_URL}/assets/img/og.png"
@@ -592,7 +600,7 @@ def head_block(title: str, desc: str, canonical: str, og_type: str, root_rel: st
   <link rel="alternate" type="application/atom+xml" title="klaw-lean4 검증 보고서" href="{BASE_URL}/feed.xml">
   <link rel="sitemap" type="application/xml" href="{BASE_URL}/sitemap.xml">
   <script>(function(){{try{{var s=localStorage.getItem("klaw-report-theme");var t=(s==="obsidian"||s==="mist")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"obsidian":"mist");document.documentElement.setAttribute("data-theme",t);var m=document.getElementById("themeColorMeta");if(m)m.setAttribute("content",t==="obsidian"?"#0a0f12":"#d5dcd9");}}catch(_){{}}}})();</script>
-  <link rel="stylesheet" href="{root_rel}assets/css/site.css">
+  <link rel="stylesheet" href="{root_rel}assets/css/site.css?v={esc(css_v)}">
   {ld_tag}
 </head>"""
 
@@ -796,7 +804,7 @@ def render_index(st: dict) -> str:
     }
     json_payload = json.dumps(client_data, ensure_ascii=False).replace("</", "<\\/")
 
-    return f"""{head_block(title, desc, f"{BASE_URL}/", "website", "", False, ld)}
+    return f"""{head_block(title, desc, f"{BASE_URL}/", "website", "", False, ld, css_v=st["css_v"])}
 <body>
   {header_html("", True)}
   <main id="main" class="container main-stack">
@@ -1071,7 +1079,7 @@ def render_index(st: dict) -> str:
 
   {footer_html(st)}
   <script id="site-data" type="application/json">{json_payload}</script>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v={esc(st['js_v'])}" defer></script>
 </body>
 </html>
 """
@@ -1168,7 +1176,7 @@ def render_archive_page(md_path: Path, slug: str, st: dict, is_latest: bool) -> 
         "isPartOf": {"@type": "WebSite", "url": f"{BASE_URL}/"},
     }
     body_html = md_to_html(md_path.read_text(encoding="utf-8"))
-    return f"""{head_block(title, desc, canon, "article", "../../", noindex=is_latest, json_ld=ld)}
+    return f"""{head_block(title, desc, canon, "article", "../../", noindex=is_latest, json_ld=ld, css_v=st["css_v"])}
 <body>
   {header_html("../../", False)}
   <main id="main" class="container" style="padding-top:32px;padding-bottom:80px;">
@@ -1181,7 +1189,7 @@ def render_archive_page(md_path: Path, slug: str, st: dict, is_latest: bool) -> 
     </article>
   </main>
   {footer_html(st)}
-  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/site.js?v={esc(st['js_v'])}" defer></script>
 </body>
 </html>
 """
@@ -1263,6 +1271,8 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
     latest_date = sorted(rows, key=lambda r: r["finished"])[-1]["finished"][:10]
     gh_live = fetch_github_live(latest_date) if use_github_api else None
     st = compute_state(root, gh_live)
+    st["css_v"] = asset_ver(root, "assets/css/site.css")
+    st["js_v"] = asset_ver(root, "assets/js/site.js")
 
     # Copy static assets & data
     for sub in ("assets", "data"):
@@ -1293,14 +1303,14 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
 
     # 404
     page_404 = (
-        f'{head_block("페이지를 찾을 수 없음 | klaw-lean4", "요청한 보고서 페이지를 찾을 수 없습니다.", f"{BASE_URL}/404.html", "website", "/reports/", True)}'
+        f'{head_block("페이지를 찾을 수 없음 | klaw-lean4", "요청한 보고서 페이지를 찾을 수 없습니다.", f"{BASE_URL}/404.html", "website", "/reports/", True, css_v=st["css_v"])}'
         f'<body>{header_html("/reports/", False)}'
         '<main id="main" class="container" style="padding:80px 20px;">'
         '<div class="surface-card card-pad" style="max-width:520px;margin:0 auto;text-align:center;">'
         '<h1 class="font-section" style="margin-bottom:12px;">페이지를 찾을 수 없습니다</h1>'
         '<p class="muted" style="font-size:14px;margin-bottom:20px;">주소가 바뀌었거나 없는 보고서입니다.</p>'
         '<a href="/reports/" class="btn-toss-signal">보고서 홈으로</a></div></main>'
-        f'{footer_html(st)}<script src="/reports/assets/js/site.js" defer></script></body></html>'
+        f'{footer_html(st)}<script src="/reports/assets/js/site.js?v={esc(st["js_v"])}" defer></script></body></html>'
     )
     (out_dir / "404.html").write_text(page_404, encoding="utf-8")
 
