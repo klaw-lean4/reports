@@ -1,0 +1,11 @@
+Bundled Web Fonts (SIL Open Font License 1.1)
+
+1. SUIT Variable (SUIT-Variable.woff2)
+   Copyright (c) 2021-2024 Sunntype
+   License: SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
+   Source: https://github.com/sunn-us/SUIT
+
+2. IBM Plex Mono (ibm-plex-mono-400.woff2, 500, 600)
+   Copyright (c) 2017 IBM Corp.
+   License: SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
+   Source: https://github.com/IBM/plex

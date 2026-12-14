@@ -1,0 +1,242 @@
+(() => {
+  const dataEl = document.getElementById("site-data");
+  const DATA = dataEl ? JSON.parse(dataEl.textContent) : null;
+
+  // Theme Toggle (zero-flash)
+  const themeBtn = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
+  const appEl = document.getElementById("app");
+  if (appEl && themeLabel) {
+    const current = appEl.getAttribute("data-theme") || "mist";
+    themeLabel.textContent = current === "mist" ? "Obsidian" : "Mist";
+  }
+  if (themeBtn && appEl) {
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = appEl.getAttribute("data-theme") === "mist" ? "obsidian" : "mist";
+      html.setAttribute("data-theme-switching", "1");
+      appEl.setAttribute("data-theme", next);
+      try { localStorage.setItem("klaw-report-theme", next); } catch (_) {}
+      void appEl.offsetWidth;
+      requestAnimationFrame(() => html.removeAttribute("data-theme-switching"));
+      if (themeLabel) themeLabel.textContent = next === "mist" ? "Obsidian" : "Mist";
+    });
+  }
+
+  // Collision-free ? Popover
+  const tipEl = document.getElementById("globalTooltip");
+  let pinned = null;
+  function showTip(trigger) {
+    if (!tipEl) return;
+    const text = trigger.getAttribute("data-tip");
+    if (!text) return;
+    tipEl.textContent = text;
+    tipEl.setAttribute("data-open", "true");
+    tipEl.setAttribute("aria-hidden", "false");
+    trigger.setAttribute("aria-expanded", "true");
+    const r = trigger.getBoundingClientRect();
+    const tw = tipEl.offsetWidth || 260;
+    const th = tipEl.offsetHeight || 80;
+    const left = Math.max(16, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 16));
+    let top = r.top - th - 10;
+    if (top < 12) top = r.bottom + 10;
+    tipEl.style.left = left + "px";
+    tipEl.style.top = top + "px";
+  }
+  function hideTip() {
+    if (!tipEl) return;
+    tipEl.setAttribute("data-open", "false");
+    tipEl.setAttribute("aria-hidden", "true");
+    if (pinned) {
+      pinned.setAttribute("aria-expanded", "false");
+      pinned = null;
+    }
+    document.querySelectorAll('.q-tip[aria-expanded="true"]').forEach(el => el.setAttribute("aria-expanded", "false"));
+  }
+  document.addEventListener("mouseover", e => { const t = e.target.closest(".q-tip"); if (t) showTip(t); });
+  document.addEventListener("mouseout", e => { const t = e.target.closest(".q-tip"); if (t && pinned !== t) hideTip(); });
+  document.addEventListener("focusin", e => { const t = e.target.closest(".q-tip"); if (t) showTip(t); });
+  document.addEventListener("focusout", e => { const t = e.target.closest(".q-tip"); if (t && pinned !== t) hideTip(); });
+  document.addEventListener("click", e => {
+    const t = e.target.closest(".q-tip");
+    if (t) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (pinned === t) hideTip();
+      else { hideTip(); pinned = t; showTip(t); }
+      return;
+    }
+    if (pinned) hideTip();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") hideTip();
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("q-tip")) {
+      e.preventDefault();
+      const t = document.activeElement;
+      if (pinned === t) hideTip();
+      else { hideTip(); pinned = t; showTip(t); }
+    }
+  });
+  window.addEventListener("scroll", () => { if (pinned) hideTip(); }, { passive: true });
+
+  // Accordion bindings (Findings & Build History)
+  function bindAccordions(container, bodySel, openLabel, closedLabel) {
+    if (!container) return;
+    container.querySelectorAll(".accordion-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const body = btn.parentElement.querySelector(bodySel);
+        if (!body) return;
+        const open = body.classList.toggle("hidden") === false;
+        btn.setAttribute("aria-expanded", String(open));
+        const lbl = btn.querySelector(".toggle-label");
+        if (lbl) lbl.textContent = open ? openLabel : closedLabel;
+      });
+    });
+  }
+  bindAccordions(document.getElementById("findingsList"), ".finding-body", "접기", "원문 보기");
+  bindAccordions(document.getElementById("buildList"), ".build-detail", "접기", "자세히");
+
+  const commentBtn = document.getElementById("commentToggle");
+  const commentBox = document.getElementById("commentBox");
+  if (commentBtn && commentBox) {
+    commentBtn.addEventListener("click", () => commentBox.classList.toggle("hidden"));
+  }
+
+  if (!DATA) return;
+
+  // Act 1: Hierarchy Extended Toggle
+  const extBtn = document.getElementById("extHierBtn");
+  const extGrid = document.getElementById("hierExtGrid");
+  if (extBtn && extGrid) {
+    extBtn.addEventListener("click", () => {
+      const open = extGrid.classList.toggle("hidden") === false;
+      extBtn.textContent = open ? "핵심 8개만 보기" : `확장 ${DATA.hierExtCount}종 더 보기`;
+    });
+  }
+
+  // Act 2: 4-Step Pipeline Tabs
+  const pipeTrace = document.getElementById("pipeTrace");
+  document.querySelectorAll(".pipe-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pipe-tab").forEach(b => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      const s = DATA.pipeSteps[Number(btn.dataset.step)];
+      if (s && pipeTrace) {
+        pipeTrace.innerHTML = "";
+        const mkBox = (label, code, hot) => {
+          const d = document.createElement("div");
+          d.className = "oled-tile";
+          if (hot) d.style.borderColor = "rgba(255,107,36,0.38)";
+          const l = document.createElement("div");
+          l.className = "font-code";
+          l.style.cssText = `font-size:12px;margin-bottom:6px;color:${hot ? "#ff8c42" : "#828d91"}`;
+          l.textContent = label;
+          const c = document.createElement("div");
+          c.className = "font-code";
+          c.style.cssText = "font-size:12px;line-height:1.6;color:#f5f7f6";
+          c.textContent = code;
+          d.append(l, c);
+          return d;
+        };
+        pipeTrace.append(mkBox(s.inLabel, s.inCode, false), mkBox(s.outLabel, s.outCode, true));
+      }
+    });
+  });
+
+  // Act 3: Scope Toggle (Core vs All)
+  const kpiGrid = document.getElementById("kpiGrid");
+  document.querySelectorAll(".scope-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".scope-tab").forEach(b => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      const list = DATA.kpis[btn.dataset.scope] || [];
+      if (kpiGrid) {
+        kpiGrid.innerHTML = "";
+        list.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "surface-card card-pad";
+          card.style.cssText = "display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;";
+          const head = document.createElement("div");
+          head.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;";
+          const lbl = document.createElement("span");
+          lbl.style.cssText = "font-size:12px;font-weight:500;color:var(--sm-ink-muted);";
+          lbl.textContent = item.label;
+          const q = document.createElement("span");
+          q.className = "q-tip";
+          q.setAttribute("role", "button");
+          q.setAttribute("tabindex", "0");
+          q.setAttribute("aria-label", item.label + " 설명");
+          q.setAttribute("data-tip", item.tip);
+          q.textContent = "?";
+          head.append(lbl, q);
+          const body = document.createElement("div");
+          const val = document.createElement("div");
+          val.className = "font-kpi";
+          val.textContent = item.value;
+          const d = document.createElement("div");
+          d.className = "font-num";
+          d.style.cssText = `font-size:12px;margin-top:6px;color:${item.ok ? "var(--sm-ok)" : "var(--sm-ink-muted)"};`;
+          d.textContent = item.delta;
+          body.append(val, d);
+          card.append(head, body);
+          kpiGrid.append(card);
+        });
+      }
+    });
+  });
+
+  // Act 3: Detail Drawers (Corpora / Signals)
+  let activeDrawer = null;
+  const drawerEl = document.getElementById("detailDrawer");
+  document.querySelectorAll(".drawer-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.drawer;
+      document.querySelectorAll(".drawer-btn").forEach(b => b.classList.remove("is-active"));
+      if (activeDrawer === kind) {
+        activeDrawer = null;
+        if (drawerEl) drawerEl.classList.add("hidden");
+        return;
+      }
+      activeDrawer = kind;
+      btn.classList.add("is-active");
+      if (drawerEl) {
+        drawerEl.innerHTML = DATA.drawers[kind] || "";
+        drawerEl.classList.remove("hidden");
+      }
+    });
+  });
+
+  // Act 3: Findings Filter
+  document.querySelectorAll(".grade-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".grade-filter").forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const want = btn.dataset.grade;
+      document.querySelectorAll("#findingsList .list-item").forEach(row => {
+        const match = want === "ALL" || row.dataset.grade === want;
+        row.classList.toggle("hidden", !match);
+      });
+    });
+  });
+
+  // Act 4: Growth Chart Tabs
+  const chartWrap = document.getElementById("chartWrap");
+  document.querySelectorAll(".chart-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".chart-tab").forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const key = btn.dataset.metric;
+      if (chartWrap && DATA.charts[key]) {
+        chartWrap.innerHTML = DATA.charts[key];
+      }
+    });
+  });
+})();

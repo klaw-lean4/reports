@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Verification gate for klaw-lean4/reports static site build."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import struct
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+def check_site(site: Path) -> None:
+    required = [
+        "index.html",
+        "404.html",
+        "sitemap.xml",
+        "robots.txt",
+        "feed.xml",
+        "llms.txt",
+        ".nojekyll",
+        "assets/css/site.css",
+        "assets/js/site.js",
+        "assets/img/logo.svg",
+        "assets/img/og.svg",
+        "assets/img/og.png",
+        "assets/fonts/SUIT-Variable.woff2",
+        "data/metrics.jsonl",
+        "reports/latest/index.html",
+        "reports/latest.html",
+    ]
+    for rel in required:
+        p = site / rel
+        assert p.is_file() and p.stat().st_size > 0 or rel == ".nojekyll", f"Missing or empty: {rel}"
+
+    idx = (site / "index.html").read_text(encoding="utf-8")
+    assert "tailwindcss.min.js" not in idx, "External Tailwind CDN must not be present"
+    body_html = idx.split("<body>", 1)[1] if "<body>" in idx else idx
+    assert not re.search(r'\btitle="', body_html), "Native HTML title= attribute in body is forbidden"
+    for anchor in ('id="what"', 'id="how"', 'id="results"', 'id="growth"'):
+        assert anchor in idx, f"Missing story anchor {anchor}"
+    for meta_tag in ('rel="canonical"', 'property="og:image"', 'name="twitter:card"', 'application/ld+json'):
+        assert meta_tag in idx, f"Missing SEO tag: {meta_tag}"
+
+    ld_m = re.search(r'<script type="application/ld\+json">(.*?)</script>', idx, re.S)
+    assert ld_m, "Missing JSON-LD script"
+    ld = json.loads(ld_m.group(1))
+    assert "@graph" in ld, "JSON-LD must contain @graph"
+
+    latest_html = (site / "reports/latest/index.html").read_text(encoding="utf-8")
+    assert 'content="noindex, follow"' in latest_html, "latest archive must be noindex, follow"
+    assert 'rel="canonical"' in latest_html, "latest archive must have canonical pointing to dated report"
+
+    ET.fromstring((site / "sitemap.xml").read_text(encoding="utf-8"))
+    ET.fromstring((site / "feed.xml").read_text(encoding="utf-8"))
+
+    png_bytes = (site / "assets/img/og.png").read_bytes()
+    assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n", "og.png is not a valid PNG"
+    w, h = struct.unpack(">II", png_bytes[16:24])
+    assert (w, h) == (1200, 630), f"og.png dimensions {w}x{h} != 1200x630"
+
+    print(f"SITE CHECK OK ({site})")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", type=Path, default=Path("_site"))
+    a = ap.parse_args()
+    check_site(a.site)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
