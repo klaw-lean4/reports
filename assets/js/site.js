@@ -8,7 +8,7 @@
   const themeMeta = document.getElementById("themeColorMeta");
 
   function syncThemeUi(theme) {
-    if (themeMeta) themeMeta.setAttribute("content", theme === "obsidian" ? "#0a0f12" : "#d5dcd9");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "obsidian" ? "#0a0b0e" : "#f8f7f4");
     if (themeBtn) {
       const isDark = theme === "obsidian";
       themeBtn.setAttribute("aria-pressed", String(isDark));
@@ -47,7 +47,41 @@
     else if (mq.addListener) mq.addListener(onMq);
   }
 
-  // Collision-free ? Popover
+  // Reading Progress Bar & Scroll Spy
+  const progressBar = document.getElementById("readProgress");
+  const navLinks = Array.from(document.querySelectorAll(".top-nav a[href^='#']"));
+  const tocLinks = Array.from(document.querySelectorAll(".toc-list a[href^='#']"));
+
+  function updateScrollState() {
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + "%";
+    }
+    const updateSpy = (links, cls) => {
+      if (!links.length) return;
+      let current = links[0];
+      const y = window.scrollY + 130;
+      for (const a of links) {
+        const target = document.getElementById(a.getAttribute("href").slice(1));
+        if (target && target.offsetTop <= y) current = a;
+      }
+      links.forEach(a => a.classList.toggle(cls, a === current));
+    };
+    updateSpy(navLinks, "is-current");
+    updateSpy(tocLinks, "is-active");
+  }
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState, { passive: true });
+  updateScrollState();
+
+  // Print Report Button (Archive page)
+  const printBtn = document.getElementById("printReportBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => window.print());
+  }
+
+  // Collision-free ? Popover & Chart Point Tooltip
   const tipEl = document.getElementById("globalTooltip");
   let pinned = null;
   function showTip(trigger) {
@@ -57,10 +91,10 @@
     tipEl.textContent = text;
     tipEl.setAttribute("data-open", "true");
     tipEl.setAttribute("aria-hidden", "false");
-    trigger.setAttribute("aria-expanded", "true");
+    if (trigger.classList.contains("q-tip")) trigger.setAttribute("aria-expanded", "true");
     const r = trigger.getBoundingClientRect();
     const tw = tipEl.offsetWidth || 260;
-    const th = tipEl.offsetHeight || 80;
+    const th = tipEl.offsetHeight || 72;
     const left = Math.max(16, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 16));
     let top = r.top - th - 10;
     if (top < 12) top = r.bottom + 10;
@@ -77,10 +111,22 @@
     }
     document.querySelectorAll('.q-tip[aria-expanded="true"]').forEach(el => el.setAttribute("aria-expanded", "false"));
   }
-  document.addEventListener("mouseover", e => { const t = e.target.closest(".q-tip"); if (t) showTip(t); });
-  document.addEventListener("mouseout", e => { const t = e.target.closest(".q-tip"); if (t && pinned !== t) hideTip(); });
-  document.addEventListener("focusin", e => { const t = e.target.closest(".q-tip"); if (t) showTip(t); });
-  document.addEventListener("focusout", e => { const t = e.target.closest(".q-tip"); if (t && pinned !== t) hideTip(); });
+  document.addEventListener("mouseover", e => {
+    const t = e.target.closest(".q-tip, .chart-point");
+    if (t) showTip(t);
+  });
+  document.addEventListener("mouseout", e => {
+    const t = e.target.closest(".q-tip, .chart-point");
+    if (t && pinned !== t) hideTip();
+  });
+  document.addEventListener("focusin", e => {
+    const t = e.target.closest(".q-tip, .chart-point");
+    if (t) showTip(t);
+  });
+  document.addEventListener("focusout", e => {
+    const t = e.target.closest(".q-tip, .chart-point");
+    if (t && pinned !== t) hideTip();
+  });
   document.addEventListener("click", e => {
     const t = e.target.closest(".q-tip");
     if (t) {
@@ -104,21 +150,42 @@
   window.addEventListener("scroll", () => { if (pinned) hideTip(); }, { passive: true });
 
   // Accordion bindings (Findings & Build History)
+  function setAccordionState(btn, bodySel, open, openLabel, closedLabel) {
+    const body = btn.parentElement.querySelector(bodySel);
+    if (!body) return;
+    body.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+    const lbl = btn.querySelector(".toggle-label");
+    if (lbl) lbl.textContent = open ? openLabel : closedLabel;
+  }
+
   function bindAccordions(container, bodySel, openLabel, closedLabel) {
     if (!container) return;
     container.querySelectorAll(".accordion-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const body = btn.parentElement.querySelector(bodySel);
         if (!body) return;
-        const open = body.classList.toggle("hidden") === false;
-        btn.setAttribute("aria-expanded", String(open));
-        const lbl = btn.querySelector(".toggle-label");
-        if (lbl) lbl.textContent = open ? openLabel : closedLabel;
+        const nextOpen = body.classList.contains("hidden");
+        setAccordionState(btn, bodySel, nextOpen, openLabel, closedLabel);
       });
     });
   }
-  bindAccordions(document.getElementById("findingsList"), ".finding-body", "접기", "원문 보기");
-  bindAccordions(document.getElementById("buildList"), ".build-detail", "접기", "자세히");
+  const findingsList = document.getElementById("findingsList");
+  bindAccordions(findingsList, ".finding-body", "접기", "원문 비교");
+  bindAccordions(document.getElementById("buildList"), ".build-detail", "접기", "세부 정보");
+
+  // Expand/Collapse All Findings
+  const toggleAllBtn = document.getElementById("toggleAllFindings");
+  if (toggleAllBtn && findingsList) {
+    let allOpen = false;
+    toggleAllBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      findingsList.querySelectorAll(".accordion-btn").forEach(btn => {
+        setAccordionState(btn, ".finding-body", allOpen, "접기", "원문 비교");
+      });
+      toggleAllBtn.textContent = allOpen ? "모두 접기" : "모두 펼치기";
+    });
+  }
 
   const commentBtn = document.getElementById("commentToggle");
   const commentBox = document.getElementById("commentBox");
@@ -154,14 +221,14 @@
         const mkBox = (label, code, hot) => {
           const d = document.createElement("div");
           d.className = "oled-tile";
-          if (hot) d.style.borderColor = "rgba(255,107,36,0.38)";
+          if (hot) d.style.borderColor = "rgba(240,100,56,0.42)";
           const l = document.createElement("div");
           l.className = "font-code";
-          l.style.cssText = `font-size:12px;margin-bottom:6px;color:${hot ? "#ff8c42" : "#828d91"}`;
+          l.style.cssText = `font-size:11px;margin-bottom:8px;color:${hot ? "#ff855e" : "#8c95a6"}`;
           l.textContent = label;
           const c = document.createElement("div");
           c.className = "font-code";
-          c.style.cssText = "font-size:12px;line-height:1.6;color:#f5f7f6";
+          c.style.cssText = "font-size:12.5px;line-height:1.65;color:#f3f4f6";
           c.textContent = code;
           d.append(l, c);
           return d;
@@ -186,12 +253,12 @@
         kpiGrid.innerHTML = "";
         list.forEach(item => {
           const card = document.createElement("div");
-          card.className = "surface-card card-pad";
+          card.className = "surface-card";
           card.style.cssText = "display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;";
           const head = document.createElement("div");
           head.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;";
           const lbl = document.createElement("span");
-          lbl.style.cssText = "font-size:12px;font-weight:500;color:var(--sm-ink-muted);";
+          lbl.style.cssText = "font-size:12px;font-weight:600;color:var(--sm-ink-muted);";
           lbl.textContent = item.label;
           const q = document.createElement("span");
           q.className = "q-tip";
@@ -238,18 +305,29 @@
     });
   });
 
-  // Act 3: Findings Filter
+  // Act 3: Findings Filter (Grade + Keyword Search)
+  let activeGrade = "ALL";
+  const searchInput = document.getElementById("findingSearch");
+  function applyFindingFilter() {
+    if (!findingsList) return;
+    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    findingsList.querySelectorAll(".list-item").forEach(row => {
+      const gradeOk = activeGrade === "ALL" || row.dataset.grade === activeGrade;
+      const textOk = !q || row.textContent.toLowerCase().includes(q);
+      row.classList.toggle("hidden", !(gradeOk && textOk));
+    });
+  }
   document.querySelectorAll(".grade-filter").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".grade-filter").forEach(b => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      const want = btn.dataset.grade;
-      document.querySelectorAll("#findingsList .list-item").forEach(row => {
-        const match = want === "ALL" || row.dataset.grade === want;
-        row.classList.toggle("hidden", !match);
-      });
+      activeGrade = btn.dataset.grade;
+      applyFindingFilter();
     });
   });
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFindingFilter);
+  }
 
   // Act 4: Growth Chart Tabs
   const chartWrap = document.getElementById("chartWrap");

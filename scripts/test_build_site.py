@@ -43,6 +43,8 @@ def check_site(site: Path) -> None:
     assert not re.search(r'\btitle="', body_html), "Native HTML title= attribute in body is forbidden"
     for anchor in ('id="what"', 'id="how"', 'id="results"', 'id="growth"'):
         assert anchor in idx, f"Missing story anchor {anchor}"
+    for ui_id in ('id="readProgress"', 'id="findingSearch"', 'id="toggleAllFindings"', 'class="exec-strip"', 'class="chart-point"'):
+        assert ui_id in idx, f"Missing redesigned UI element: {ui_id}"
     for meta_tag in ('rel="canonical"', 'property="og:image"', 'name="twitter:card"', 'application/ld+json'):
         assert meta_tag in idx, f"Missing SEO tag: {meta_tag}"
 
@@ -56,6 +58,8 @@ def check_site(site: Path) -> None:
     assert 'rel="canonical"' in latest_html, "latest archive must have canonical pointing to dated report"
     assert '<html lang="ko" data-theme="mist">' in latest_html, "archive <html> must carry data-theme"
     assert 'id="app" data-theme=' not in latest_html, "archive #app must not carry data-theme"
+    assert 'class="report-toc"' in latest_html and 'id="sec-1"' in latest_html, "archive report must include generated TOC"
+    assert 'id="printReportBtn"' in latest_html, "archive report must include print/PDF button"
 
     css = (site / "assets/css/site.css").read_text(encoding="utf-8")
     assert 'html[data-theme="obsidian"]' in css, "Missing html[data-theme=\"obsidian\"] selector"
