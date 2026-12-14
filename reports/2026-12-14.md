@@ -12,7 +12,7 @@
 | IR 파싱률 | 96.67% | +0.23%p · 앞 빌드(2026-12-14) | [^m] |
 | 원문 대조가 끝난 발견 | 10 | +10 · 기간 시작(2026-12-08) | [^f] |
 | 공리 감사를 통과한 Lean 선언 | 모름 | 비교할 값 없음 · 앞 빌드(2026-12-14) | [^m] |
-| 열린 버그 이슈 | 3 | +3 · 기간 시작(2026-12-08) | [^g] |
+| 열린 버그 이슈 | 2 | +2 · 기간 시작(2026-12-08) | [^g] |
 
 유효 인용률은 인용한 조·항·호가 실제로 있는 비율이고, IR 파싱률은 문장을 규범 형식으로 읽은 비율입니다. 공리 감사 선언 수는 빌드 실행마다 센 수의 합이라 고유한 선언의 수보다 큽니다.
 
@@ -291,10 +291,9 @@
 | 이슈 | 제목 | 마일스톤 | 라벨 |
 |---|---|---|---|
 | [#214](https://github.com/klaw-lean4/klaw-lean4/issues/214) | 부칙이 정한 효력 기한이 지난 조항을 현행 규범으로 읽음 (근로기준법 제53조제3항 등) | 판정 정밀도와 집계 | bug, status: in-progress |
-| [#362](https://github.com/klaw-lean4/klaw-lean4/issues/362) | Rust 구동기가 빌드 줄 몫(KLAW_GRANT)을 따르지 않아 --jobs 그대로 메모리를 씀 | 없음 | area: infra, bug |
-| [#363](https://github.com/klaw-lean4/klaw-lean4/issues/363) | kbuild 가 오래된 Rust 실행 파일을 확인 없이 쓰고, 어느 구동기로 돌았는지 남지 않음 | 없음 | area: infra, bug |
+| [#363](https://github.com/klaw-lean4/klaw-lean4/issues/363) | kbuild 가 오래된 Rust 실행 파일을 확인 없이 쓰고, 어느 구동기로 돌았는지 남지 않음 | 없음 | area: infra, bug, status: in-progress |
 
-전체 3건 가운데 앞의 3건입니다. 릴리스를 막는 것, 마일스톤이 있는 것 순서입니다.[^g]
+전체 2건 가운데 앞의 2건입니다. 릴리스를 막는 것, 마일스톤이 있는 것 순서입니다.[^g]
 
 ### 알려진 한계
 
@@ -310,18 +309,27 @@ klaw-lean4 README의 글입니다.[^l]
 
 ## 6. 진행 상황
 
+- **전체 빌드 실패**: 2026-12-14 12:58, 커밋 [`cefbca4`](https://github.com/klaw-lean4/klaw-lean4/commit/cefbca476de02f901cc842ae8a7ce002a047e973). 지표는 앞 빌드의 값입니다.[^x]
+
 ### 마일스톤
 
 | 마일스톤 | 닫힌 이슈 | 열린 이슈 | 진척 |
 |---|---:|---:|---:|
-| check.sh·빌드 신뢰성 | 35 | 1 | 97% |
+| check.sh·빌드 신뢰성 | 36 | 0 | 100% |
 | 오탐 정리: 구조·정의·과태료 | 21 | 0 | 100% |
 | 운영: 이슈·라벨 체계 | 21 | 0 | 100% |
 | 저장소 공개 마무리 | 5 | 0 | 100% |
-| 판정 정밀도와 집계 | 40 | 4 | 91% |
+| 판정 정밀도와 집계 | 43 | 1 | 98% |
 
-### 머지된 PR 163건
+### 머지된 PR 170건
 
+- [#374](https://github.com/klaw-lean4/klaw-lean4/pull/374) fix(ksemcheck): sem_caches_rust 에 잔존한 _knp.load_disk_cache·미사용 수집 블록 정리 (#373)
+- [#372](https://github.com/klaw-lean4/klaw-lean4/pull/372) fix(klaw-build): Rust 구동기가 KLAW_GRANT 몫에 맞춰 작업자 수와 병렬도를 제한하도록 수정 (#362)
+- [#351](https://github.com/klaw-lean4/klaw-lean4/pull/351) feat: 국세법령정보시스템 판례 본문 수집기 추가 (전역 속도 제한 기본 3 req/s)
+- [#358](https://github.com/klaw-lean4/klaw-lean4/pull/358) feat: 조약 국회비준동의여부 추출 및 위계 읽기 Lean 이론 추가 (#190)
+- [#357](https://github.com/klaw-lean4/klaw-lean4/pull/357) feat(local-reserve): 법률의 조례 위임 조 표 추출 및 자치법규 법률유보 대조 (#249)
+- [#356](https://github.com/klaw-lean4/klaw-lean4/pull/356) fix: 명사구(knp) 캐시를 출력 밖 공유 SQLite 저장소(형태소·문법 두 층)로 전환 (#244)
+- [#352](https://github.com/klaw-lean4/klaw-lean4/pull/352) feat: 근로시간 상한·연장 합성 및 대상 포함 Lean 검사 (#213)
 - [#371](https://github.com/klaw-lean4/klaw-lean4/pull/371) feat(rust): 국가법령정보센터 지식베이스 용어 수집·게이트(klaw-kb) 및 ksem-front 실패 재시도 연동 (#368)
 - [#347](https://github.com/klaw-lean4/klaw-lean4/pull/347) feat: 헌재 결정례 주문 기반 대조 및 하위법령 파생 조사 (#208, #209)
 - [#355](https://github.com/klaw-lean4/klaw-lean4/pull/355) feat: 과징금 산정 사슬(법률→시행령 별표→고시) Lean 검사 및 Rust 동치 연동 (#224)
@@ -335,18 +343,18 @@ klaw-lean4 README의 글입니다.[^l]
 - [#367](https://github.com/klaw-lean4/klaw-lean4/pull/367) feat(rust): CI·거버넌스·보안 훅 도구 klaw-tools 크레이트 신설 (#366)
 - [#360](https://github.com/klaw-lean4/klaw-lean4/pull/360) feat(remote): 원격 빌드 워커 임대·CAS·조각 위임·입력 고정·자원 매칭 구현 (#276-#281)
 - [#359](https://github.com/klaw-lean4/klaw-lean4/pull/359) feat: klaw-queue 같은 일 합치기(--key), 끝 대기(--wait), 알림(--notify) 추가 (#243)
-- [#341](https://github.com/klaw-lean4/klaw-lean4/pull/341) docs(rigor): 해소 우선순위 설명을 resolved() 구현과 일치시킴 (#229)
-- [#340](https://github.com/klaw-lean4/klaw-lean4/pull/340) fix(hooks): 민감 정보 훅 자체 시험 수정 및 CI ops 연결 (#306)
-- [#354](https://github.com/klaw-lean4/klaw-lean4/pull/354) ops: lake 실행 PATH 폴백과 runner 유닛 elan drop-in (#353)
-- [#339](https://github.com/klaw-lean4/klaw-lean4/pull/339) docs: 에이전트 절차서 및 PR 양식을 Rust 기본 파이프라인 기준으로 통일 (#338)
-- [#337](https://github.com/klaw-lean4/klaw-lean4/pull/337) rust: 열린 Rust 파이프라인·공유 파싱 캐시·다단계 병렬화 PR 통합 (#180, #328, #331)
-- [#335](https://github.com/klaw-lean4/klaw-lean4/pull/335) ops: Rust OS-Wide 동적 시스템 큐(klaw-queue-rs) 구현 및 Discord 관제 현황판 고도화 (#334)
-- [#327](https://github.com/klaw-lean4/klaw-lean4/pull/327) 법령 DB: PostgreSQL 원본 스키마·적재기·백업 검증 및 Elasticsearch(nori) 동기화 (#147)
 
-나머지 143건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
+나머지 150건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/pulls?q=is%3Aclosed)에 있습니다.
 
-### 닫힌 이슈 167건
+### 닫힌 이슈 174건
 
+- [#373](https://github.com/klaw-lean4/klaw-lean4/issues/373) fix: ksemcheck.sem_caches_rust 에 제거된 _knp.load_disk_cache 호출 잔존 (#356 회귀)
+- [#362](https://github.com/klaw-lean4/klaw-lean4/issues/362) Rust 구동기가 빌드 줄 몫(KLAW_GRANT)을 따르지 않아 --jobs 그대로 메모리를 씀
+- [#349](https://github.com/klaw-lean4/klaw-lean4/issues/349) feat: 국세법령정보시스템 판례 본문 수집기 추가 (전역 속도 제한 기본 3 req/s)
+- [#190](https://github.com/klaw-lean4/klaw-lean4/issues/190) 조약 조문을 문장 문법과 규범 검사에 넣기 (#188 후속)
+- [#249](https://github.com/klaw-lean4/klaw-lean4/issues/249) 조례 법률유보: 법률의 '조례로 정한다' 위임 조를 근거로 대조하기 (#212 후속)
+- [#244](https://github.com/klaw-lean4/klaw-lean4/issues/244) 명사구 층(knp) 캐시가 출력마다 따로라서 콜드로 다시 계산하고, 캐시 전체를 메모리에 쥠
+- [#213](https://github.com/klaw-lean4/klaw-lean4/issues/213) 근로시간 상한(1일·1주·1년당 시간)을 수치 검사가 읽지 못함: 상한·연장 합성과 적용 대상 포함을 Lean으로
 - [#368](https://github.com/klaw-lean4/klaw-lean4/issues/368) feat(rust): 국가법령정보센터 법령정보 지식베이스 기반 파싱 실패 용어·문장 변환 (klaw-kb + ksem-front)
 - [#209](https://github.com/klaw-lean4/klaw-lean4/issues/209) 법령 파서가 &lt;조문참고자료&gt;의 조 단위 개정·이동 표지를 버림
 - [#208](https://github.com/klaw-lean4/klaw-lean4/issues/208) 헌재 대조가 주문을 읽지 못함: 결정요지·사건 개요로 판단하고 「」 없는 법령명을 놓침
@@ -360,15 +368,8 @@ klaw-lean4 README의 글입니다.[^l]
 - [#239](https://github.com/klaw-lean4/klaw-lean4/issues/239) 이름이 같은 다른 지자체 자치법규로 인용이 읽는 순서에 따라 풀림
 - [#207](https://github.com/klaw-lean4/klaw-lean4/issues/207) 링커: '제X조제1항 본문ㆍ제3항'의 제3항이 앞 조가 아니라 자기 조로 감 (danglingPara 132건)
 - [#343](https://github.com/klaw-lean4/klaw-lean4/issues/343) 문장층: '타인의 주거나'의 명사 '주거'가 '주다'의 활용으로 읽혀 나열에서 빠짐
-- [#233](https://github.com/klaw-lean4/klaw-lean4/issues/233) 대통령선거일: 공직선거법 제34조의 날짜 규칙이 헌법 제68조 ①의 70~40일 구간에 늘 드는지 Lean으로
-- [#318](https://github.com/klaw-lean4/klaw-lean4/issues/318) 파싱: 행정규칙 등의 장·절 표제(제N편/장/절/관)가 앞 조문·항에 합쳐져 unknownPredicate 실패로 잡히는 문제
-- [#281](https://github.com/klaw-lean4/klaw-lean4/issues/281) 원격 빌드 워커: 멀리 떨어진 PC에 조각 빌드를 나눠 맡기기 (상위)
-- [#280](https://github.com/klaw-lean4/klaw-lean4/issues/280) 원격 빌드 워커: 자원 매칭과 현황판 워커 상태
-- [#279](https://github.com/klaw-lean4/klaw-lean4/issues/279) 원격 빌드 워커: 입력 고정·버전 검증·스냅샷 동기화
-- [#278](https://github.com/klaw-lean4/klaw-lean4/issues/278) 원격 빌드 워커: kbuild 문장층 조각을 독립 작업으로, 합치기 시한 뒤 직접 실행
-- [#277](https://github.com/klaw-lean4/klaw-lean4/issues/277) 원격 빌드 워커: 결과 업로드·내용 해시 저장소·버퍼
 
-나머지 147건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
+나머지 154건은 [GitHub](https://github.com/klaw-lean4/klaw-lean4/issues?q=is%3Aclosed)에 있습니다.
 
 이 절의 수는 GitHub 기록에서 셌습니다.[^g]
 
@@ -383,5 +384,6 @@ klaw-lean4 README의 글입니다.[^l]
 [^m]: 이 보고서 레포의 `data/metrics.jsonl`, 마지막 줄의 커밋 [`d0d91e5`](https://github.com/klaw-lean4/klaw-lean4/commit/d0d91e5090ae6f9e5c7e2b208de9cd19b69a332c)
 [^b]: 이 보고서 레포의 `data/build.json`, 커밋 [`d0d91e5`](https://github.com/klaw-lean4/klaw-lean4/commit/d0d91e5090ae6f9e5c7e2b208de9cd19b69a332c)
 [^f]: klaw-lean4의 [`docs/ir-report/findings.jsonl`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/docs/ir-report/findings.jsonl). 마지막 빌드와 맞춰 본 결과는 이 보고서 레포의 `data/findings.jsonl`
-[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-14 10:08
+[^g]: [klaw-lean4/klaw-lean4](https://github.com/klaw-lean4/klaw-lean4) 의 이슈와 PR, 읽은 때 2026-12-14 12:58
 [^l]: klaw-lean4의 [`README.md`](https://github.com/klaw-lean4/klaw-lean4/blob/develop/README.md) "한계" 절과 코퍼스 표 아래 주의
+[^x]: 이 보고서 레포의 `data/failures.jsonl`
