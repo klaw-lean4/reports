@@ -1,560 +1,429 @@
 {
- "commit": "d0d91e5090ae6f9e5c7e2b208de9cd19b69a332c",
- "fail_reason": {
-  "decc": {
-   "grammar": 1919,
-   "tooLong": 3602,
-   "unknownPredicate": 8929
+  "commit": "ad033767a3f47de5a1b096451df4d31c9bcbe599",
+  "fail_reason": {
+    "decc": {
+      "grammar": 47,
+      "tooLong": 539,
+      "unknownPredicate": 253
+    },
+    "detc": {
+      "grammar": 96,
+      "tooLong": 218,
+      "unknownPredicate": 320
+    },
+    "expc": {
+      "grammar": 17,
+      "tooLong": 2,
+      "unknownPredicate": 21
+    },
+    "law": {
+      "grammar": 1620,
+      "itemGrammar": 329,
+      "tooLong": 2635,
+      "unknownPredicate": 7495
+    },
+    "licbyl": {
+      "grammar": 160,
+      "tooLong": 58,
+      "unknownPredicate": 4488
+    },
+    "ordin": {
+      "grammar": 5371,
+      "itemGrammar": 704,
+      "tooLong": 2368,
+      "unknownPredicate": 39281
+    },
+    "prec": {
+      "grammar": 599,
+      "tooLong": 3706,
+      "unknownPredicate": 8256
+    },
+    "trty": {
+      "grammar": 976,
+      "itemGrammar": 119,
+      "tooLong": 492,
+      "unknownPredicate": 4285
+    }
   },
-  "detc": {
-   "grammar": 5081,
-   "tooLong": 3045,
-   "unknownPredicate": 1597
+  "faults": {
+    "decc": {
+      "M/citeOrder": 1,
+      "M/invalidDate": 5,
+      "M/repeatedWord": 1
+    },
+    "detc": {
+      "M/citeOrder": 3,
+      "M/invalidDate": 1
+    },
+    "expc": {
+      "M/citeOrder": 1
+    },
+    "law": {
+      "A/addendumDangling": 234,
+      "A/danglingAnnex": 1389,
+      "A/danglingArticle": 3272,
+      "A/danglingItem": 2481,
+      "A/danglingMok": 2183,
+      "A/danglingPara": 2862,
+      "A/deletedArticle": 1145,
+      "A/deletedPara": 255,
+      "A/duplicateArticle": 339,
+      "M/citeOrder": 88,
+      "M/danglingAnnex": 2,
+      "M/danglingArticle": 18,
+      "M/danglingItem": 21,
+      "M/danglingMok": 12,
+      "M/danglingPara": 23,
+      "M/delegationUnreceived": 1604,
+      "M/deletedArticle": 20,
+      "M/deletedPara": 10,
+      "M/effectiveDate": 6,
+      "M/invalidDate": 6,
+      "M/itemJump": 870,
+      "M/junyongCycle": 1,
+      "M/paraJump": 1114,
+      "M/provisionExpired": 41,
+      "M/repeatedWord": 13,
+      "M/unconstitutionalAmendedAfter": 136,
+      "M/unconstitutionalInForce": 25
+    },
+    "licbyl": {
+      "A/danglingArticle": 12306,
+      "A/danglingItem": 46,
+      "A/danglingMok": 2,
+      "A/danglingPara": 57,
+      "A/deletedArticle": 86,
+      "A/deletedPara": 13,
+      "M/citeOrder": 1,
+      "M/danglingArticle": 111,
+      "M/danglingItem": 2,
+      "M/danglingPara": 1,
+      "M/deletedArticle": 4,
+      "M/deletedPara": 2,
+      "M/repeatedWord": 2
+    },
+    "ordin": {
+      "A/danglingAnnex": 119221,
+      "A/danglingArticle": 5024,
+      "A/danglingItem": 6092,
+      "A/danglingMok": 2432,
+      "A/danglingPara": 6120,
+      "A/deletedArticle": 3018,
+      "A/deletedPara": 350,
+      "A/duplicateArticle": 569,
+      "M/citeOrder": 150,
+      "M/danglingAnnex": 1321,
+      "M/danglingArticle": 44,
+      "M/danglingItem": 81,
+      "M/danglingMok": 33,
+      "M/danglingPara": 63,
+      "M/deletedArticle": 406,
+      "M/deletedPara": 31,
+      "M/duplicateArticle": 6,
+      "M/effectiveDate": 2488,
+      "M/invalidDate": 48,
+      "M/itemJump": 15721,
+      "M/junyongCycle": 1,
+      "M/paraJump": 3790,
+      "M/provisionExpired": 37,
+      "M/repeatedWord": 22
+    },
+    "prec": {
+      "A/danglingArticle": 1,
+      "A/deletedArticle": 4,
+      "M/citeOrder": 24,
+      "M/invalidDate": 7,
+      "M/repeatedWord": 2
+    },
+    "trty": {
+      "M/citeOrder": 3,
+      "M/invalidDate": 2,
+      "M/paraJump": 736,
+      "M/repeatedWord": 2
+    }
   },
-  "expc": {
-   "grammar": 1864,
-   "tooLong": 99,
-   "unknownPredicate": 136
+  "findings_in_build": {
+    "danglingArticle:001233:제29조": true,
+    "danglingArticle:001233:제37조": true,
+    "danglingItem:003136:제2조": false,
+    "danglingMok:009219:제9조": true,
+    "danglingPara:008237:제5조": true,
+    "danglingPara:32868:제20조의4": true,
+    "권한충돌:85501:제5조": true,
+    "정의불일치:2000984:제2조:공직자": true,
+    "정의불일치:2028155:제2조:급수공사": true,
+    "정의불일치:2030399:제2조:마을대표자": true,
+    "정의불일치:2083810:제2조:CS강사": true,
+    "정의불일치:45829:제11조:재심의": true,
+    "정의불일치:54332:제2조:의무기록": true
   },
-  "law": {
-   "grammar": 21138,
-   "itemGrammar": 4359,
-   "tooLong": 7026,
-   "unknownPredicate": 13206
+  "levels": {
+    "decc": {
+      "9": {
+        "fail": 839,
+        "ok": 91308
+      }
+    },
+    "detc": {
+      "9": {
+        "fail": 634,
+        "ok": 103993
+      }
+    },
+    "expc": {
+      "9": {
+        "fail": 40,
+        "ok": 11785
+      }
+    },
+    "law": {
+      "0": {
+        "fail": 1,
+        "ok": 403
+      },
+      "1": {
+        "fail": 1115,
+        "ok": 454453
+      },
+      "2": {
+        "fail": 638,
+        "ok": 403455
+      },
+      "3": {
+        "fail": 453,
+        "ok": 294908
+      },
+      "4": {
+        "fail": 9796,
+        "ok": 1468024
+      },
+      "6": {
+        "fail": 76,
+        "ok": 19734
+      }
+    },
+    "licbyl": {
+      "1": {
+        "fail": 6,
+        "ok": 276
+      },
+      "2": {
+        "fail": 497,
+        "ok": 22099
+      },
+      "3": {
+        "fail": 4024,
+        "ok": 106375
+      },
+      "4": {
+        "fail": 26,
+        "ok": 3010
+      },
+      "6": {
+        "fail": 153,
+        "ok": 8198
+      }
+    },
+    "ordin": {
+      "5": {
+        "fail": 36585,
+        "ok": 6700452
+      },
+      "6": {
+        "fail": 11139,
+        "ok": 1700591
+      }
+    },
+    "prec": {
+      "9": {
+        "fail": 12561,
+        "ok": 604560
+      }
+    },
+    "trty": {
+      "1": {
+        "fail": 5872,
+        "ok": 164824
+      }
+    }
   },
-  "licbyl": {
-   "grammar": 2150,
-   "tooLong": 217,
-   "unknownPredicate": 4735
-  },
-  "ordin": {
-   "grammar": 50350,
-   "itemGrammar": 7246,
-   "tooLong": 9265,
-   "unknownPredicate": 140845
-  },
-  "prec": {
-   "grammar": 26290,
-   "tooLong": 24903,
-   "unknownPredicate": 50158
-  },
-  "trty": {
-   "grammar": 8202,
-   "itemGrammar": 3283,
-   "tooLong": 872,
-   "unknownPredicate": 5566
+  "sources": {},
+  "unknown_tails": {
+    "decc": [
+      [
+        "노동부장관",
+        45
+      ],
+      [
+        "재결사례",
+        21
+      ],
+      [
+        "사례",
+        10
+      ],
+      [
+        "판단",
+        7
+      ],
+      [
+        "감경",
+        6
+      ]
+    ],
+    "detc": [
+      [
+        "라",
+        39
+      ],
+      [
+        "므로",
+        13
+      ],
+      [
+        "반대의견",
+        13
+      ],
+      [
+        "합헌의견",
+        13
+      ],
+      [
+        "행위",
+        13
+      ]
+    ],
+    "expc": [
+      [
+        "경우",
+        9
+      ],
+      [
+        "경우,",
+        8
+      ],
+      [
+        "것이다．",
+        1
+      ],
+      [
+        "것인데,",
+        1
+      ],
+      [
+        "없고,",
+        1
+      ]
+    ],
+    "law": [
+      [
+        "[수식]",
+        677
+      ],
+      [
+        "라",
+        479
+      ],
+      [
+        "사항",
+        366
+      ],
+      [
+        "삭제",
+        267
+      ],
+      [
+        "경우",
+        219
+      ]
+    ],
+    "licbyl": [
+      [
+        "한",
+        87
+      ],
+      [
+        "끝",
+        63
+      ],
+      [
+        "것",
+        49
+      ],
+      [
+        "있",
+        46
+      ],
+      [
+        "며",
+        44
+      ]
+    ],
+    "ordin": [
+      [
+        "삭제",
+        1546
+      ],
+      [
+        "제",
+        1511
+      ],
+      [
+        "경우",
+        558
+      ],
+      [
+        "이동]",
+        440
+      ],
+      [
+        "사항",
+        362
+      ]
+    ],
+    "prec": [
+      [
+        "판결",
+        1283
+      ],
+      [
+        "가집행선고",
+        820
+      ],
+      [
+        "항소취지",
+        757
+      ],
+      [
+        "선고",
+        553
+      ],
+      [
+        "청구취지",
+        398
+      ]
+    ],
+    "trty": [
+      [
+        "목적상,",
+        160
+      ],
+      [
+        "경우",
+        132
+      ],
+      [
+        "규정",
+        118
+      ],
+      [
+        "한,",
+        87
+      ],
+      [
+        "라",
+        82
+      ]
+    ]
   }
- },
- "faults": {
-  "decc": {
-   "M/citeOrder": 1,
-   "M/invalidDate": 5,
-   "M/repeatedWord": 1
-  },
-  "detc": {
-   "M/citeOrder": 3,
-   "M/invalidDate": 1
-  },
-  "expc": {
-   "M/citeOrder": 1
-  },
-  "law": {
-   "A/addendumDangling": 234,
-   "A/danglingAnnex": 1380,
-   "A/danglingArticle": 3289,
-   "A/danglingItem": 2478,
-   "A/danglingMok": 2180,
-   "A/danglingPara": 2872,
-   "A/deletedArticle": 1149,
-   "A/deletedPara": 255,
-   "A/duplicateArticle": 344,
-   "M/caseCiteMissing": 5,
-   "M/citeOrder": 88,
-   "M/danglingAnnex": 2,
-   "M/danglingArticle": 18,
-   "M/danglingItem": 21,
-   "M/danglingMok": 13,
-   "M/danglingPara": 24,
-   "M/delegationUnreceived": 1604,
-   "M/deletedArticle": 20,
-   "M/deletedPara": 10,
-   "M/effectiveDate": 6,
-   "M/invalidDate": 6,
-   "M/itemJump": 873,
-   "M/junyongCycle": 1,
-   "M/paraJump": 1111,
-   "M/provisionExpired": 41,
-   "M/repeatedWord": 13,
-   "M/treatyCiteMissing": 3,
-   "M/unconstitutionalAmendedAfter": 117,
-   "M/unconstitutionalInForce": 24
-  },
-  "licbyl": {
-   "A/danglingArticle": 75,
-   "A/danglingItem": 52,
-   "A/danglingMok": 2,
-   "A/danglingPara": 91,
-   "A/deletedArticle": 97,
-   "A/deletedPara": 15,
-   "M/citeOrder": 1,
-   "M/danglingArticle": 2,
-   "M/danglingItem": 2,
-   "M/danglingPara": 4,
-   "M/deletedArticle": 4,
-   "M/deletedPara": 2,
-   "M/repeatedWord": 2
-  },
-  "ordin": {
-   "A/danglingAnnex": 119221,
-   "A/danglingArticle": 5024,
-   "A/danglingItem": 6092,
-   "A/danglingMok": 2432,
-   "A/danglingPara": 6120,
-   "A/deletedArticle": 3018,
-   "A/deletedPara": 350,
-   "A/duplicateArticle": 569,
-   "M/citeOrder": 150,
-   "M/danglingAnnex": 1321,
-   "M/danglingArticle": 44,
-   "M/danglingItem": 81,
-   "M/danglingMok": 33,
-   "M/danglingPara": 63,
-   "M/deletedArticle": 406,
-   "M/deletedPara": 31,
-   "M/duplicateArticle": 6,
-   "M/effectiveDate": 2488,
-   "M/invalidDate": 48,
-   "M/itemJump": 15721,
-   "M/junyongCycle": 1,
-   "M/paraJump": 3790,
-   "M/provisionExpired": 37,
-   "M/repeatedWord": 22
-  },
-  "prec": {
-   "M/citeOrder": 24,
-   "M/danglingArticle": 1,
-   "M/invalidDate": 7,
-   "M/repeatedWord": 2
-  },
-  "trty": {
-   "M/citeOrder": 2,
-   "M/repeatedWord": 2
-  }
- },
- "findings_in_build": {
-  "danglingArticle:001233:제29조": true,
-  "danglingArticle:001233:제37조": true,
-  "danglingItem:003136:제2조": false,
-  "danglingMok:009219:제9조": true,
-  "danglingPara:008237:제5조": true,
-  "danglingPara:32868:제20조의4": true,
-  "권한충돌:85501:제5조": true,
-  "정의불일치:2000984:제2조:공직자": true,
-  "정의불일치:2028155:제2조:급수공사": true,
-  "정의불일치:2030399:제2조:마을대표자": true,
-  "정의불일치:2083810:제2조:CS강사": true,
-  "정의불일치:45829:제11조:재심의": true,
-  "정의불일치:54332:제2조:의무기록": true
- },
- "levels": {
-  "decc": {
-   "9": {
-    "fail": 14450,
-    "ok": 75139
-   }
-  },
-  "detc": {
-   "9": {
-    "fail": 9723,
-    "ok": 78470
-   }
-  },
-  "expc": {
-   "9": {
-    "fail": 2099,
-    "ok": 9199
-   }
-  },
-  "law": {
-   "0": {
-    "fail": 7,
-    "ok": 393
-   },
-   "1": {
-    "fail": 7669,
-    "ok": 449379
-   },
-   "2": {
-    "fail": 3787,
-    "ok": 403300
-   },
-   "3": {
-    "fail": 2417,
-    "ok": 296886
-   },
-   "4": {
-    "fail": 31509,
-    "ok": 1441439
-   },
-   "6": {
-    "fail": 340,
-    "ok": 19424
-   }
-  },
-  "licbyl": {
-   "1": {
-    "fail": 17,
-    "ok": 259
-   },
-   "2": {
-    "fail": 892,
-    "ok": 21479
-   },
-   "3": {
-    "fail": 6193,
-    "ok": 114450
-   },
-   "6": {
-    "fail": 0,
-    "ok": 77
-   }
-  },
-  "ordin": {
-   "5": {
-    "fail": 157826,
-    "ok": 6630541
-   },
-   "6": {
-    "fail": 49880,
-    "ok": 1679592
-   }
-  },
-  "prec": {
-   "9": {
-    "fail": 101351,
-    "ok": 443303
-   }
-  },
-  "trty": {
-   "1": {
-    "fail": 17923,
-    "ok": 135693
-   }
-  }
- },
- "sources": {
-  "admbyl": {
-   "catalog": 84980,
-   "files": 0,
-   "valid": 0
-  },
-  "admrul": {
-   "catalog": 24387,
-   "files": 24387,
-   "valid": 24387
-  },
-  "admrulOldAndNew": {
-   "catalog": 24387,
-   "files": 10147,
-   "valid": 10147
-  },
-  "decc": {
-   "catalog": 35352,
-   "files": 35352,
-   "valid": 35352
-  },
-  "delHst": {
-   "catalog": 14314,
-   "files": 0,
-   "valid": 0
-  },
-  "detc": {
-   "catalog": 38760,
-   "files": 38760,
-   "valid": 38760
-  },
-  "drlaw": {
-   "catalog": 984,
-   "files": 0,
-   "valid": 0
-  },
-  "eflaw_current": {
-   "catalog": 5643,
-   "files": 5643,
-   "valid": 5643
-  },
-  "eflaw_upcoming": {
-   "catalog": 790,
-   "files": 790,
-   "valid": 790
-  },
-  "elaw": {
-   "catalog": 3299,
-   "files": 3299,
-   "valid": 3299
-  },
-  "expc": {
-   "catalog": 8998,
-   "files": 8998,
-   "valid": 8998
-  },
-  "law": {
-   "catalog": 5643,
-   "files": 5643,
-   "valid": 5643
-  },
-  "licbyl": {
-   "catalog": 40103,
-   "files": 0,
-   "valid": 0
-  },
-  "lnkLs": {
-   "catalog": 728,
-   "files": 0,
-   "valid": 0
-  },
-  "lnkOrd": {
-   "catalog": 64883,
-   "files": 0,
-   "valid": 0
-  },
-  "lsAbrv": {
-   "catalog": 2718,
-   "files": 0,
-   "valid": 0
-  },
-  "lsStmd": {
-   "catalog": 5643,
-   "files": 5642,
-   "valid": 5642
-  },
-  "moefCgmExpc": {
-   "catalog": 2340,
-   "files": 0,
-   "valid": 0
-  },
-  "ntsCgmExpc": {
-   "catalog": 136715,
-   "files": 0,
-   "valid": 0
-  },
-  "oldAndNew": {
-   "catalog": 5643,
-   "files": 5643,
-   "valid": 5643
-  },
-  "oneview": {
-   "catalog": 190,
-   "files": 0,
-   "valid": 0
-  },
-  "ordin": {
-   "catalog": 162432,
-   "files": 162432,
-   "valid": 162432
-  },
-  "ordinbyl": {
-   "catalog": 285238,
-   "files": 0,
-   "valid": 0
-  },
-  "prec": {
-   "catalog": 176472,
-   "files": 125681,
-   "valid": 125681
-  },
-  "thdCmp_cite": {
-   "catalog": 5643,
-   "files": 5640,
-   "valid": 5640
-  },
-  "thdCmp_deleg": {
-   "catalog": 5643,
-   "files": 5634,
-   "valid": 5634
-  },
-  "trty": {
-   "catalog": 3619,
-   "files": 3619,
-   "valid": 3619
-  }
- },
- "unknown_tails": {
-  "decc": [
-   [
-    "기각",
-    2072
-   ],
-   [
-    "인용",
-    717
-   ],
-   [
-    "각하",
-    646
-   ],
-   [
-    "일부인용",
-    369
-   ],
-   [
-    "취소청구",
-    287
-   ]
-  ],
-  "detc": [
-   [
-    "반대의견",
-    204
-   ],
-   [
-    "있지만",
-    118
-   ],
-   [
-    "검사",
-    60
-   ],
-   [
-    "것이지만",
-    52
-   ],
-   [
-    "않으나",
-    31
-   ]
-  ],
-  "expc": [
-   [
-    "경우",
-    9
-   ],
-   [
-    "경우,",
-    8
-   ],
-   [
-    "받았으나",
-    8
-   ],
-   [
-    "하였으나",
-    8
-   ],
-   [
-    "말함",
-    7
-   ]
-  ],
-  "law": [
-   [
-    "사항",
-    817
-   ],
-   [
-    "[수식]",
-    729
-   ],
-   [
-    "경우",
-    652
-   ],
-   [
-    "제",
-    307
-   ],
-   [
-    "삭제",
-    268
-   ]
-  ],
-  "licbyl": [
-   [
-    "것",
-    125
-   ],
-   [
-    "한",
-    91
-   ],
-   [
-    "끝",
-    63
-   ],
-   [
-    "며",
-    46
-   ],
-   [
-    "있",
-    46
-   ]
-  ],
-  "ordin": [
-   [
-    "삭제",
-    2627
-   ],
-   [
-    "경우",
-    1469
-   ],
-   [
-    "사항",
-    1314
-   ],
-   [
-    "사람",
-    708
-   ],
-   [
-    "이동]",
-    653
-   ]
-  ],
-  "prec": [
-   [
-    "사례",
-    19031
-   ],
-   [
-    "지급하라",
-    11516
-   ],
-   [
-    "판결",
-    2055
-   ],
-   [
-    "이행하라",
-    1435
-   ],
-   [
-    "무죄",
-    1368
-   ]
-  ],
-  "trty": [
-   [
-    "목적상,",
-    235
-   ],
-   [
-    "경우",
-    167
-   ],
-   [
-    "규정",
-    159
-   ],
-   [
-    "것",
-    126
-   ],
-   [
-    "최종규정",
-    85
-   ]
-  ]
- }
 }
