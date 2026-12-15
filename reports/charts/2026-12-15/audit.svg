@@ -10,42 +10,59 @@
 <line x1="72" x2="590" y1="64.0" y2="64.0" stroke="#e4e4e4"/>
 <text x="64.0" y="68.0" fill="#666666" font-size="12" text-anchor="end">1,547,725</text>
 <text x="72.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-12</text>
-<text x="201.5" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
-<text x="331.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
-<text x="460.5" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-15</text>
+<text x="175.6" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
+<text x="279.2" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
+<text x="382.8" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-15</text>
+<text x="486.4" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-15</text>
 <text x="590.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-15</text>
 <rect x="16" y="36" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="32.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">법령·행정규칙</text>
+<polyline points="486.4,199.1 590.0,199.0" fill="none" stroke="#257de0" stroke-width="2"/>
 <circle cx="72.0" cy="200.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="590.0" cy="199.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="486.4" cy="199.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="199.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <rect x="147" y="36" width="10" height="10" rx="2" fill="#f47230"/>
 <text x="163.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">법령해석례</text>
+<polyline points="486.4,237.9 590.0,237.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="486.4" cy="237.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <circle cx="590.0" cy="237.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <rect x="252" y="36" width="10" height="10" rx="2" fill="#00b894"/>
 <text x="268.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">별표·서식 목록</text>
+<polyline points="486.4,236.9 590.0,236.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="486.4" cy="236.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <circle cx="590.0" cy="236.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <rect x="396" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
 <text x="412.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">자치법규</text>
+<polyline points="486.4,88.6 590.0,88.6" fill="none" stroke="#f2a600" stroke-width="2"/>
 <circle cx="72.0" cy="86.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="486.4" cy="88.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
 <circle cx="590.0" cy="88.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
 <rect x="488" y="36" width="10" height="10" rx="2" fill="#257de0"/>
 <text x="504.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">조약</text>
+<polyline points="486.4,239.2 590.0,239.2" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="486.4" cy="239.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="590.0" cy="239.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <rect x="554" y="36" width="10" height="10" rx="2" fill="#f47230"/>
 <text x="570.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">판례</text>
-<circle cx="590.0" cy="222.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="486.4,222.5 590.0,220.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="486.4" cy="222.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="220.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <rect x="620" y="36" width="10" height="10" rx="2" fill="#00b894"/>
 <text x="636.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">행정심판례</text>
+<polyline points="486.4,235.4 590.0,235.4" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="486.4" cy="235.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <circle cx="590.0" cy="235.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
 <rect x="725" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
 <text x="741.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">헌재결정례</text>
+<polyline points="486.4,235.1 590.0,235.1" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="486.4" cy="235.1" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
 <circle cx="590.0" cy="235.1" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
-<text x="600.0" y="92.6" fill="#191919" font-size="13" text-anchor="start">1,331,687</text>
-<text x="600.0" y="203.1" fill="#191919" font-size="13" text-anchor="start">360,052</text>
-<text x="600.0" y="226.5" fill="#191919" font-size="13" text-anchor="start">154,268</text>
-<text x="600.0" y="241.5" fill="#191919" font-size="13" text-anchor="start">43,425</text>
-<text x="600.0" y="256.5" fill="#191919" font-size="13" text-anchor="start">40,533</text>
-<text x="600.0" y="271.5" fill="#191919" font-size="13" text-anchor="start">26,973</text>
-<text x="600.0" y="286.5" fill="#191919" font-size="13" text-anchor="start">18,338</text>
-<text x="600.0" y="301.5" fill="#191919" font-size="13" text-anchor="start">7,291</text>
+<text x="600.0" y="92.6" fill="#191919" font-size="13" text-anchor="start">1,331,716</text>
+<text x="600.0" y="203.0" fill="#191919" font-size="13" text-anchor="start">360,251</text>
+<text x="600.0" y="224.8" fill="#191919" font-size="13" text-anchor="start">169,068</text>
+<text x="600.0" y="239.8" fill="#191919" font-size="13" text-anchor="start">43,425</text>
+<text x="600.0" y="254.8" fill="#191919" font-size="13" text-anchor="start">40,533</text>
+<text x="600.0" y="269.8" fill="#191919" font-size="13" text-anchor="start">26,975</text>
+<text x="600.0" y="284.8" fill="#191919" font-size="13" text-anchor="start">18,338</text>
+<text x="600.0" y="299.8" fill="#191919" font-size="13" text-anchor="start">7,291</text>
 </svg>

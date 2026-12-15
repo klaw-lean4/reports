@@ -1,5 +1,5 @@
 {
-  "commit": "ad033767a3f47de5a1b096451df4d31c9bcbe599",
+  "commit": "cbc8c101f1e2d280beb09fd5cf492d7f85b208db",
   "fail_reason": {
     "decc": {
       "grammar": 47,
@@ -34,9 +34,9 @@
       "unknownPredicate": 39281
     },
     "prec": {
-      "grammar": 599,
-      "tooLong": 3706,
-      "unknownPredicate": 8256
+      "grammar": 615,
+      "tooLong": 3718,
+      "unknownPredicate": 9543
     },
     "trty": {
       "grammar": 976,
@@ -130,10 +130,11 @@
     },
     "prec": {
       "A/danglingArticle": 1,
-      "A/deletedArticle": 4,
+      "A/danglingPara": 1,
+      "A/deletedArticle": 5,
       "M/citeOrder": 24,
       "M/invalidDate": 7,
-      "M/repeatedWord": 2
+      "M/repeatedWord": 3
     },
     "trty": {
       "M/citeOrder": 3,
@@ -236,8 +237,8 @@
     },
     "prec": {
       "9": {
-        "fail": 12561,
-        "ok": 604560
+        "fail": 13876,
+        "ok": 624125
       }
     },
     "trty": {
@@ -384,7 +385,7 @@
     "prec": [
       [
         "판결",
-        1283
+        1337
       ],
       [
         "가집행선고",
@@ -395,12 +396,12 @@
         757
       ],
       [
-        "선고",
-        553
+        "어려움",
+        589
       ],
       [
-        "청구취지",
-        398
+        "선고",
+        556
       ]
     ],
     "trty": [
