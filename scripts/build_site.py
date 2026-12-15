@@ -509,12 +509,27 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
         if i == len(rows) - 1 and i > 0:
             p_m = rows[i - 1]["corpora"]["law"]
             d_ir = pct(l_m["parsed"], l_m["units"]) - pct(p_m["parsed"], p_m["units"])
-            d_a = l_m["grade_a"] - p_m["grade_a"]
+            prev_a = next(
+                (rows[j]["corpora"]["law"].get("grade_a") for j in range(i - 1, -1, -1)
+                 if rows[j]["corpora"]["law"].get("grade_a") is not None),
+                None,
+            )
+            a_pill = (
+                f"A 신호 {l_m['grade_a'] - prev_a:+,}"
+                if l_m.get("grade_a") is not None and prev_a is not None
+                else "A 신호 미집계"
+            )
             headline = f"IR {l_ir} · 빌드 {time_s}"
-            pills = [f"법령 IR {d_ir:+.2f}%p", f"A 신호 {d_a:+,}", time_s]
+            pills = [f"법령 IR {d_ir:+.2f}%p", a_pill, time_s]
         elif len(r["corpora"]) > len(first_row["corpora"]) and i > 0:
             headline = f"코퍼스 {len(first_row['corpora'])}종 → {len(r['corpora'])}종 확장"
-            pills = [f"+{len(r['corpora']) - len(first_row['corpora'])}개 원문 유형", f"A 신호 {l_m['grade_a'] - first_row['corpora']['law']['grade_a']:+,}"]
+            first_a = first_row["corpora"]["law"].get("grade_a")
+            a_pill = (
+                f"A 신호 {l_m['grade_a'] - first_a:+,}"
+                if l_m.get("grade_a") is not None and first_a is not None
+                else "A 신호 미집계"
+            )
+            pills = [f"+{len(r['corpora']) - len(first_row['corpora'])}개 원문 유형", a_pill]
         else:
             headline = "기준선 · 원문 왕복 100%"
             aud = sum(m["audit_declarations"] for m in r["corpora"].values() if m.get("audit_declarations") is not None)
