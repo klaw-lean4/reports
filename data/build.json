@@ -1,63 +1,462 @@
 {
-  "commit": "cbc8c101f1e2d280beb09fd5cf492d7f85b208db",
+  "commit": "ae810a72c1516b68f9f303a6d36d6bb46aaa9b27",
   "fail_reason": {
+    "acr": {
+      "grammar": 2,
+      "tooLong": 2,
+      "unknownPredicate": 43
+    },
+    "acrSpecialDecc": {
+      "unknownPredicate": 1
+    },
+    "adapSpecialDecc": {
+      "unknownPredicate": 202
+    },
+    "admbyl": {
+      "grammar": 1126,
+      "semantics": 4,
+      "tooLong": 694,
+      "unknownPredicate": 4749
+    },
+    "admrulOldAndNew": {},
+    "baiPvcs": {
+      "tooLong": 85,
+      "unknownPredicate": 65
+    },
+    "dapaCgmExpc": {
+      "grammar": 1,
+      "tooLong": 8,
+      "unknownPredicate": 133
+    },
     "decc": {
-      "grammar": 47,
+      "grammar": 44,
       "tooLong": 539,
       "unknownPredicate": 253
     },
+    "delHst": {},
     "detc": {
-      "grammar": 96,
+      "grammar": 79,
       "tooLong": 218,
       "unknownPredicate": 320
     },
+    "dlytrm": {},
+    "dlytrmRlt": {},
+    "drlaw": {},
+    "ecc": {},
+    "eflaw_current": {
+      "boundaryMismatch": 1,
+      "grammar": 711,
+      "itemGrammar": 200,
+      "tooLong": 210,
+      "unknownPredicate": 722
+    },
+    "eflaw_history": {},
+    "eflaw_upcoming": {
+      "boundaryMismatch": 1,
+      "grammar": 250,
+      "itemGrammar": 55,
+      "tooLong": 87,
+      "unknownPredicate": 288
+    },
+    "eiac": {},
+    "elaw": {},
     "expc": {
       "grammar": 17,
       "tooLong": 2,
       "unknownPredicate": 21
     },
+    "fsc": {
+      "tooLong": 6,
+      "unknownPredicate": 536
+    },
+    "ftc": {
+      "grammar": 17,
+      "tooLong": 63,
+      "unknownPredicate": 9450
+    },
+    "iaciac": {
+      "grammar": 2,
+      "tooLong": 4,
+      "unknownPredicate": 30
+    },
+    "kcc": {
+      "grammar": 25,
+      "tooLong": 3,
+      "unknownPredicate": 2112
+    },
+    "kcgCgmExpc": {
+      "unknownPredicate": 8
+    },
+    "kcsCgmExpc": {
+      "grammar": 6,
+      "tooLong": 25,
+      "unknownPredicate": 334
+    },
+    "kdcaCgmExpc": {
+      "unknownPredicate": 2
+    },
+    "kfsCgmExpc": {
+      "grammar": 8,
+      "tooLong": 37,
+      "unknownPredicate": 298
+    },
+    "khsCgmExpc": {
+      "grammar": 6,
+      "tooLong": 16,
+      "unknownPredicate": 164
+    },
+    "kipoCgmExpc": {
+      "grammar": 16,
+      "tooLong": 35,
+      "unknownPredicate": 216
+    },
+    "kmaCgmExpc": {
+      "grammar": 1,
+      "tooLong": 1,
+      "unknownPredicate": 70
+    },
+    "kmstSpecialDecc": {
+      "grammar": 16,
+      "tooLong": 1,
+      "unknownPredicate": 22
+    },
+    "kostatCgmExpc": {
+      "unknownPredicate": 1
+    },
     "law": {
-      "grammar": 1620,
-      "itemGrammar": 329,
+      "boundaryMismatch": 1,
+      "grammar": 1679,
+      "itemGrammar": 354,
       "tooLong": 2635,
-      "unknownPredicate": 7495
+      "unknownPredicate": 7494
     },
     "licbyl": {
-      "grammar": 160,
+      "grammar": 156,
       "tooLong": 58,
       "unknownPredicate": 4488
     },
+    "lnkLs": {},
+    "lnkOrd": {},
+    "lsAbrv": {},
+    "lsDelegated": {},
+    "lsRlt": {},
+    "lsStmd": {},
+    "lstrm": {},
+    "lstrmAI": {},
+    "lstrmRlt": {},
+    "lstrmRltJo": {},
+    "mafraCgmExpc": {
+      "grammar": 1,
+      "tooLong": 9,
+      "unknownPredicate": 178
+    },
+    "mcstCgmExpc": {
+      "tooLong": 1,
+      "unknownPredicate": 10
+    },
+    "meCgmExpc": {
+      "grammar": 16,
+      "tooLong": 11,
+      "unknownPredicate": 92
+    },
+    "mfdsCgmExpc": {
+      "grammar": 37,
+      "tooLong": 97,
+      "unknownPredicate": 1633
+    },
+    "mmaCgmExpc": {
+      "grammar": 1,
+      "unknownPredicate": 92
+    },
+    "mndCgmExpc": {
+      "grammar": 3,
+      "tooLong": 7,
+      "unknownPredicate": 118
+    },
+    "moeCgmExpc": {
+      "tooLong": 1,
+      "unknownPredicate": 41
+    },
+    "moefCgmExpc": {},
+    "moelCgmExpc": {
+      "grammar": 97,
+      "tooLong": 695,
+      "unknownPredicate": 1440
+    },
+    "mofCgmExpc": {
+      "grammar": 4,
+      "tooLong": 17,
+      "unknownPredicate": 1054
+    },
+    "mofaCgmExpc": {
+      "grammar": 1,
+      "tooLong": 1,
+      "unknownPredicate": 30
+    },
+    "mogefCgmExpc": {
+      "grammar": 1,
+      "tooLong": 5,
+      "unknownPredicate": 83
+    },
+    "mohwCgmExpc": {
+      "grammar": 12,
+      "tooLong": 12,
+      "unknownPredicate": 213
+    },
+    "moisCgmExpc": {
+      "grammar": 11,
+      "tooLong": 31,
+      "unknownPredicate": 279
+    },
+    "mojCgmExpc": {
+      "grammar": 3,
+      "tooLong": 8,
+      "unknownPredicate": 35
+    },
+    "molegCgmExpc": {
+      "unknownPredicate": 8
+    },
+    "molitCgmExpc": {
+      "grammar": 34,
+      "tooLong": 80,
+      "unknownPredicate": 2314
+    },
+    "motieCgmExpc": {
+      "grammar": 9,
+      "tooLong": 8,
+      "unknownPredicate": 203
+    },
+    "mouCgmExpc": {
+      "unknownPredicate": 16
+    },
+    "mpmCgmExpc": {
+      "grammar": 1,
+      "tooLong": 3,
+      "unknownPredicate": 125
+    },
+    "mpvaCgmExpc": {
+      "grammar": 5,
+      "tooLong": 27,
+      "unknownPredicate": 181
+    },
+    "msitCgmExpc": {
+      "grammar": 4,
+      "tooLong": 16,
+      "unknownPredicate": 95
+    },
+    "mssCgmExpc": {},
+    "naaccCgmExpc": {
+      "unknownPredicate": 5
+    },
+    "nfaCgmExpc": {
+      "grammar": 11,
+      "tooLong": 1,
+      "unknownPredicate": 114
+    },
+    "nhrck": {
+      "grammar": 10,
+      "tooLong": 91,
+      "unknownPredicate": 2845
+    },
+    "nlrc": {
+      "grammar": 73,
+      "tooLong": 2370,
+      "unknownPredicate": 3107
+    },
+    "npaCgmExpc": {
+      "grammar": 7,
+      "tooLong": 19,
+      "unknownPredicate": 499
+    },
+    "ntsCgmExpc": {},
+    "oclt": {},
+    "okaCgmExpc": {
+      "unknownPredicate": 1
+    },
+    "oldAndNew": {},
+    "oneview": {},
     "ordin": {
-      "grammar": 5371,
-      "itemGrammar": 704,
+      "grammar": 5485,
+      "itemGrammar": 712,
+      "semantics": 1,
       "tooLong": 2368,
       "unknownPredicate": 39281
     },
-    "prec": {
-      "grammar": 615,
-      "tooLong": 3718,
-      "unknownPredicate": 9543
+    "ordinbyl": {
+      "grammar": 29,
+      "tooLong": 29,
+      "unknownPredicate": 354
     },
+    "pi": {
+      "grammar": 455,
+      "itemGrammar": 83,
+      "tooLong": 516,
+      "unknownPredicate": 1168
+    },
+    "ppc": {
+      "grammar": 14,
+      "tooLong": 2,
+      "unknownPredicate": 2685
+    },
+    "ppsCgmExpc": {
+      "grammar": 3,
+      "tooLong": 9,
+      "unknownPredicate": 94
+    },
+    "prec": {
+      "grammar": 543,
+      "tooLong": 3718,
+      "unknownPredicate": 9540
+    },
+    "public": {
+      "grammar": 432,
+      "itemGrammar": 36,
+      "tooLong": 212,
+      "unknownPredicate": 2920
+    },
+    "rdaCgmExpc": {
+      "tooLong": 1,
+      "unknownPredicate": 29
+    },
+    "school": {
+      "grammar": 541,
+      "itemGrammar": 38,
+      "tooLong": 120,
+      "unknownPredicate": 2733
+    },
+    "sfc": {
+      "tooLong": 5,
+      "unknownPredicate": 750
+    },
+    "thdCmp_cite": {},
+    "thdCmp_deleg": {},
     "trty": {
-      "grammar": 976,
-      "itemGrammar": 119,
+      "grammar": 914,
+      "itemGrammar": 122,
       "tooLong": 492,
       "unknownPredicate": 4285
+    },
+    "ttSpecialDecc": {
+      "grammar": 200,
+      "tooLong": 694,
+      "unknownPredicate": 25335
     }
   },
   "faults": {
+    "acr": {},
+    "acrSpecialDecc": {},
+    "adapSpecialDecc": {},
+    "admbyl": {
+      "A/danglingArticle": 27132,
+      "A/danglingItem": 88,
+      "A/danglingMok": 5,
+      "A/danglingPara": 121,
+      "A/deletedArticle": 46,
+      "A/deletedPara": 41,
+      "M/citeOrder": 5,
+      "M/danglingArticle": 11,
+      "M/danglingItem": 1,
+      "M/danglingPara": 1,
+      "M/deletedArticle": 4,
+      "M/repeatedWord": 7
+    },
+    "admrulOldAndNew": {
+      "M/citeOrder": 13,
+      "M/invalidDate": 4,
+      "M/repeatedWord": 21
+    },
+    "baiPvcs": {},
+    "dapaCgmExpc": {
+      "A/danglingMok": 4
+    },
     "decc": {
       "M/citeOrder": 1,
       "M/invalidDate": 5,
       "M/repeatedWord": 1
     },
+    "delHst": {},
     "detc": {
       "M/citeOrder": 3,
       "M/invalidDate": 1
     },
+    "dlytrm": {},
+    "dlytrmRlt": {},
+    "drlaw": {},
+    "ecc": {},
+    "eflaw_current": {
+      "A/addendumDangling": 298,
+      "A/danglingAnnex": 46,
+      "A/danglingArticle": 1651,
+      "A/danglingItem": 1131,
+      "A/danglingMok": 95,
+      "A/danglingPara": 847,
+      "A/deletedArticle": 679,
+      "A/deletedPara": 160,
+      "M/citeOrder": 64,
+      "M/danglingArticle": 5,
+      "M/danglingItem": 4,
+      "M/danglingPara": 4,
+      "M/deletedArticle": 8,
+      "M/deletedPara": 9,
+      "M/effectiveDate": 195,
+      "M/invalidDate": 5,
+      "M/itemJump": 9,
+      "M/paraJump": 17,
+      "M/provisionExpired": 24,
+      "M/repeatedWord": 2
+    },
+    "eflaw_history": {
+      "A/addendumDangling": 2180,
+      "A/danglingAnnex": 8359,
+      "A/duplicateArticle": 584,
+      "M/addendumDateClash": 2,
+      "M/citeOrder": 3034,
+      "M/delegationUnreceived": 81044,
+      "M/effectiveDate": 5111,
+      "M/invalidDate": 221,
+      "M/itemJump": 4040,
+      "M/paraJump": 3476,
+      "M/provisionExpired": 1565,
+      "M/repeatedWord": 126,
+      "M/validityExpired": 59
+    },
+    "eflaw_upcoming": {
+      "A/addendumDangling": 5,
+      "A/danglingAnnex": 12,
+      "A/danglingArticle": 543,
+      "A/danglingItem": 262,
+      "A/danglingMok": 21,
+      "A/danglingPara": 418,
+      "A/deletedArticle": 242,
+      "A/deletedPara": 57,
+      "M/citeOrder": 12,
+      "M/effectiveDate": 178,
+      "M/invalidDate": 2,
+      "M/itemJump": 1,
+      "M/paraJump": 3
+    },
+    "eiac": {},
+    "elaw": {},
     "expc": {
       "M/citeOrder": 1
     },
+    "fsc": {},
+    "ftc": {},
+    "iaciac": {},
+    "kcc": {},
+    "kcgCgmExpc": {},
+    "kcsCgmExpc": {},
+    "kdcaCgmExpc": {},
+    "kfsCgmExpc": {
+      "M/citeOrder": 6
+    },
+    "khsCgmExpc": {
+      "A/danglingItem": 1
+    },
+    "kipoCgmExpc": {},
+    "kmaCgmExpc": {},
+    "kmstSpecialDecc": {},
+    "kostatCgmExpc": {},
     "law": {
       "A/addendumDangling": 234,
       "A/danglingAnnex": 1389,
@@ -102,6 +501,88 @@
       "M/deletedPara": 2,
       "M/repeatedWord": 2
     },
+    "lnkLs": {},
+    "lnkOrd": {},
+    "lsAbrv": {},
+    "lsDelegated": {},
+    "lsRlt": {},
+    "lsStmd": {},
+    "lstrm": {
+      "M/citeOrder": 6,
+      "M/repeatedWord": 1
+    },
+    "lstrmAI": {},
+    "lstrmRlt": {},
+    "lstrmRltJo": {
+      "M/citeOrder": 174,
+      "M/invalidDate": 64
+    },
+    "mafraCgmExpc": {
+      "M/citeOrder": 4
+    },
+    "mcstCgmExpc": {},
+    "meCgmExpc": {},
+    "mfdsCgmExpc": {
+      "A/danglingArticle": 2,
+      "A/danglingPara": 1,
+      "M/citeOrder": 41
+    },
+    "mmaCgmExpc": {},
+    "mndCgmExpc": {},
+    "moeCgmExpc": {
+      "A/danglingPara": 1
+    },
+    "moefCgmExpc": {},
+    "moelCgmExpc": {
+      "M/citeOrder": 16
+    },
+    "mofCgmExpc": {
+      "A/deletedArticle": 4
+    },
+    "mofaCgmExpc": {},
+    "mogefCgmExpc": {
+      "M/citeOrder": 1
+    },
+    "mohwCgmExpc": {
+      "M/citeOrder": 2
+    },
+    "moisCgmExpc": {
+      "A/danglingArticle": 1,
+      "M/citeOrder": 2
+    },
+    "mojCgmExpc": {
+      "M/citeOrder": 1
+    },
+    "molegCgmExpc": {},
+    "molitCgmExpc": {
+      "A/danglingArticle": 1,
+      "A/danglingItem": 1,
+      "A/danglingMok": 2,
+      "A/deletedPara": 2,
+      "M/citeOrder": 3
+    },
+    "motieCgmExpc": {},
+    "mouCgmExpc": {},
+    "mpmCgmExpc": {},
+    "mpvaCgmExpc": {},
+    "msitCgmExpc": {},
+    "mssCgmExpc": {},
+    "naaccCgmExpc": {},
+    "nfaCgmExpc": {},
+    "nhrck": {},
+    "nlrc": {
+      "M/citeOrder": 9,
+      "M/invalidDate": 4,
+      "M/repeatedWord": 1
+    },
+    "npaCgmExpc": {},
+    "ntsCgmExpc": {},
+    "oclt": {},
+    "okaCgmExpc": {},
+    "oldAndNew": {
+      "M/repeatedWord": 2
+    },
+    "oneview": {},
     "ordin": {
       "A/danglingAnnex": 119221,
       "A/danglingArticle": 5024,
@@ -128,6 +609,36 @@
       "M/provisionExpired": 37,
       "M/repeatedWord": 22
     },
+    "ordinbyl": {
+      "A/danglingArticle": 28273,
+      "A/danglingPara": 9,
+      "M/citeOrder": 20,
+      "M/danglingArticle": 430,
+      "M/deletedArticle": 1,
+      "M/invalidDate": 1,
+      "M/repeatedWord": 13
+    },
+    "pi": {
+      "A/danglingAnnex": 421,
+      "A/danglingArticle": 662,
+      "A/danglingItem": 332,
+      "A/danglingMok": 358,
+      "A/danglingPara": 570,
+      "A/deletedArticle": 76,
+      "A/deletedPara": 40,
+      "A/duplicateArticle": 1,
+      "M/citeOrder": 14,
+      "M/deletedArticle": 1,
+      "M/effectiveDate": 74,
+      "M/invalidDate": 4,
+      "M/itemJump": 160,
+      "M/paraJump": 259,
+      "M/repeatedWord": 7
+    },
+    "ppc": {
+      "M/citeOrder": 6
+    },
+    "ppsCgmExpc": {},
     "prec": {
       "A/danglingArticle": 1,
       "A/danglingPara": 1,
@@ -136,11 +647,61 @@
       "M/invalidDate": 7,
       "M/repeatedWord": 3
     },
+    "public": {
+      "A/danglingAnnex": 647,
+      "A/danglingArticle": 795,
+      "A/danglingItem": 728,
+      "A/danglingMok": 33,
+      "A/danglingPara": 1685,
+      "A/deletedArticle": 64,
+      "A/deletedPara": 20,
+      "A/duplicateArticle": 38,
+      "M/citeOrder": 3,
+      "M/danglingArticle": 1,
+      "M/danglingPara": 2,
+      "M/deletedArticle": 2,
+      "M/effectiveDate": 19,
+      "M/itemJump": 846,
+      "M/paraJump": 1266,
+      "M/repeatedWord": 1
+    },
+    "rdaCgmExpc": {},
+    "school": {
+      "A/danglingAnnex": 876,
+      "A/danglingArticle": 510,
+      "A/danglingItem": 206,
+      "A/danglingMok": 74,
+      "A/danglingPara": 302,
+      "A/deletedArticle": 69,
+      "A/deletedPara": 13,
+      "A/duplicateArticle": 10,
+      "M/citeOrder": 3,
+      "M/danglingPara": 4,
+      "M/effectiveDate": 281,
+      "M/itemJump": 589,
+      "M/paraJump": 472,
+      "M/repeatedWord": 1
+    },
+    "sfc": {},
+    "thdCmp_cite": {
+      "M/citeOrder": 8
+    },
+    "thdCmp_deleg": {
+      "M/citeOrder": 5
+    },
     "trty": {
       "M/citeOrder": 3,
       "M/invalidDate": 2,
       "M/paraJump": 736,
       "M/repeatedWord": 2
+    },
+    "ttSpecialDecc": {
+      "A/danglingItem": 1,
+      "A/danglingMok": 1,
+      "A/danglingPara": 1,
+      "M/citeOrder": 1,
+      "M/invalidDate": 8,
+      "M/repeatedWord": 4
     }
   },
   "findings_in_build": {
@@ -159,48 +720,221 @@
     "정의불일치:54332:제2조:의무기록": true
   },
   "levels": {
+    "acr": {
+      "9": {
+        "fail": 47,
+        "ok": 1668
+      }
+    },
+    "acrSpecialDecc": {
+      "9": {
+        "fail": 1,
+        "ok": 265
+      }
+    },
+    "adapSpecialDecc": {
+      "9": {
+        "fail": 202,
+        "ok": 242
+      }
+    },
+    "admbyl": {
+      "4": {
+        "fail": 6573,
+        "ok": 416630
+      }
+    },
+    "admrulOldAndNew": {},
+    "baiPvcs": {
+      "9": {
+        "fail": 150,
+        "ok": 433
+      }
+    },
+    "dapaCgmExpc": {
+      "9": {
+        "fail": 142,
+        "ok": 5280
+      }
+    },
     "decc": {
       "9": {
-        "fail": 839,
-        "ok": 91308
+        "fail": 836,
+        "ok": 91304
       }
     },
+    "delHst": {},
     "detc": {
       "9": {
-        "fail": 634,
-        "ok": 103993
+        "fail": 617,
+        "ok": 104010
       }
     },
+    "dlytrm": {},
+    "dlytrmRlt": {},
+    "drlaw": {},
+    "ecc": {
+      "9": {
+        "fail": 0,
+        "ok": 1026
+      }
+    },
+    "eflaw_current": {
+      "0": {
+        "fail": 0,
+        "ok": 404
+      },
+      "1": {
+        "fail": 686,
+        "ok": 452794
+      },
+      "2": {
+        "fail": 673,
+        "ok": 405596
+      },
+      "3": {
+        "fail": 484,
+        "ok": 297442
+      },
+      "4": {
+        "fail": 1,
+        "ok": 69
+      },
+      "6": {
+        "fail": 0,
+        "ok": 1169
+      }
+    },
+    "eflaw_history": {},
+    "eflaw_upcoming": {
+      "1": {
+        "fail": 336,
+        "ok": 194320
+      },
+      "2": {
+        "fail": 245,
+        "ok": 48825
+      },
+      "3": {
+        "fail": 100,
+        "ok": 38782
+      }
+    },
+    "eiac": {
+      "9": {
+        "fail": 0,
+        "ok": 273
+      }
+    },
+    "elaw": {},
     "expc": {
       "9": {
         "fail": 40,
         "ok": 11785
       }
     },
+    "fsc": {
+      "9": {
+        "fail": 542,
+        "ok": 253
+      }
+    },
+    "ftc": {
+      "9": {
+        "fail": 9530,
+        "ok": 30401
+      }
+    },
+    "iaciac": {
+      "9": {
+        "fail": 36,
+        "ok": 2827
+      }
+    },
+    "kcc": {
+      "9": {
+        "fail": 2140,
+        "ok": 6094
+      }
+    },
+    "kcgCgmExpc": {
+      "9": {
+        "fail": 8,
+        "ok": 58
+      }
+    },
+    "kcsCgmExpc": {
+      "9": {
+        "fail": 365,
+        "ok": 3593
+      }
+    },
+    "kdcaCgmExpc": {
+      "9": {
+        "fail": 2,
+        "ok": 13
+      }
+    },
+    "kfsCgmExpc": {
+      "9": {
+        "fail": 343,
+        "ok": 5562
+      }
+    },
+    "khsCgmExpc": {
+      "9": {
+        "fail": 186,
+        "ok": 4894
+      }
+    },
+    "kipoCgmExpc": {
+      "9": {
+        "fail": 267,
+        "ok": 3823
+      }
+    },
+    "kmaCgmExpc": {
+      "9": {
+        "fail": 72,
+        "ok": 719
+      }
+    },
+    "kmstSpecialDecc": {
+      "9": {
+        "fail": 39,
+        "ok": 37240
+      }
+    },
+    "kostatCgmExpc": {
+      "9": {
+        "fail": 1,
+        "ok": 28
+      }
+    },
     "law": {
       "0": {
-        "fail": 1,
-        "ok": 403
+        "fail": 0,
+        "ok": 404
       },
       "1": {
-        "fail": 1115,
-        "ok": 454453
+        "fail": 1133,
+        "ok": 454435
       },
       "2": {
-        "fail": 638,
-        "ok": 403455
+        "fail": 674,
+        "ok": 403419
       },
       "3": {
-        "fail": 453,
-        "ok": 294908
+        "fail": 476,
+        "ok": 294885
       },
       "4": {
-        "fail": 9796,
-        "ok": 1468024
+        "fail": 9809,
+        "ok": 1468011
       },
       "6": {
-        "fail": 76,
-        "ok": 19734
+        "fail": 71,
+        "ok": 19739
       }
     },
     "licbyl": {
@@ -209,47 +943,400 @@
         "ok": 276
       },
       "2": {
-        "fail": 497,
-        "ok": 22099
+        "fail": 496,
+        "ok": 22100
       },
       "3": {
-        "fail": 4024,
-        "ok": 106375
-      },
-      "4": {
-        "fail": 26,
-        "ok": 3010
+        "fail": 4200,
+        "ok": 117508
       },
       "6": {
-        "fail": 153,
-        "ok": 8198
+        "fail": 0,
+        "ok": 78
       }
     },
+    "lnkLs": {},
+    "lnkOrd": {},
+    "lsAbrv": {},
+    "lsDelegated": {},
+    "lsRlt": {},
+    "lsStmd": {},
+    "lstrm": {},
+    "lstrmAI": {},
+    "lstrmRlt": {},
+    "lstrmRltJo": {},
+    "mafraCgmExpc": {
+      "9": {
+        "fail": 188,
+        "ok": 1121
+      }
+    },
+    "mcstCgmExpc": {
+      "9": {
+        "fail": 11,
+        "ok": 139
+      }
+    },
+    "meCgmExpc": {
+      "9": {
+        "fail": 119,
+        "ok": 4438
+      }
+    },
+    "mfdsCgmExpc": {
+      "9": {
+        "fail": 1767,
+        "ok": 23276
+      }
+    },
+    "mmaCgmExpc": {
+      "9": {
+        "fail": 93,
+        "ok": 570
+      }
+    },
+    "mndCgmExpc": {
+      "9": {
+        "fail": 128,
+        "ok": 1997
+      }
+    },
+    "moeCgmExpc": {
+      "9": {
+        "fail": 42,
+        "ok": 1050
+      }
+    },
+    "moefCgmExpc": {},
+    "moelCgmExpc": {
+      "9": {
+        "fail": 2232,
+        "ok": 34367
+      }
+    },
+    "mofCgmExpc": {
+      "9": {
+        "fail": 1075,
+        "ok": 4840
+      }
+    },
+    "mofaCgmExpc": {
+      "9": {
+        "fail": 32,
+        "ok": 588
+      }
+    },
+    "mogefCgmExpc": {
+      "9": {
+        "fail": 89,
+        "ok": 227
+      }
+    },
+    "mohwCgmExpc": {
+      "9": {
+        "fail": 237,
+        "ok": 5567
+      }
+    },
+    "moisCgmExpc": {
+      "9": {
+        "fail": 321,
+        "ok": 7607
+      }
+    },
+    "mojCgmExpc": {
+      "9": {
+        "fail": 46,
+        "ok": 2560
+      }
+    },
+    "molegCgmExpc": {
+      "9": {
+        "fail": 8,
+        "ok": 267
+      }
+    },
+    "molitCgmExpc": {
+      "9": {
+        "fail": 2428,
+        "ok": 25147
+      }
+    },
+    "motieCgmExpc": {
+      "9": {
+        "fail": 220,
+        "ok": 2734
+      }
+    },
+    "mouCgmExpc": {
+      "9": {
+        "fail": 16,
+        "ok": 681
+      }
+    },
+    "mpmCgmExpc": {
+      "9": {
+        "fail": 129,
+        "ok": 621
+      }
+    },
+    "mpvaCgmExpc": {
+      "9": {
+        "fail": 213,
+        "ok": 3037
+      }
+    },
+    "msitCgmExpc": {
+      "9": {
+        "fail": 115,
+        "ok": 1817
+      }
+    },
+    "mssCgmExpc": {
+      "9": {
+        "fail": 0,
+        "ok": 46
+      }
+    },
+    "naaccCgmExpc": {
+      "9": {
+        "fail": 5,
+        "ok": 122
+      }
+    },
+    "nfaCgmExpc": {
+      "9": {
+        "fail": 126,
+        "ok": 2540
+      }
+    },
+    "nhrck": {
+      "9": {
+        "fail": 2946,
+        "ok": 17002
+      }
+    },
+    "nlrc": {
+      "9": {
+        "fail": 5550,
+        "ok": 169517
+      }
+    },
+    "npaCgmExpc": {
+      "9": {
+        "fail": 525,
+        "ok": 4548
+      }
+    },
+    "ntsCgmExpc": {},
+    "oclt": {
+      "9": {
+        "fail": 0,
+        "ok": 69
+      }
+    },
+    "okaCgmExpc": {
+      "9": {
+        "fail": 1,
+        "ok": 38
+      }
+    },
+    "oldAndNew": {},
+    "oneview": {},
     "ordin": {
       "5": {
-        "fail": 36585,
-        "ok": 6700452
+        "fail": 36673,
+        "ok": 6700364
       },
       "6": {
-        "fail": 11139,
-        "ok": 1700591
+        "fail": 11174,
+        "ok": 1700556
+      }
+    },
+    "ordinbyl": {
+      "5": {
+        "fail": 48,
+        "ok": 3194
+      },
+      "6": {
+        "fail": 364,
+        "ok": 18555
+      }
+    },
+    "pi": {
+      "4": {
+        "fail": 2222,
+        "ok": 563004
+      }
+    },
+    "ppc": {
+      "9": {
+        "fail": 2701,
+        "ok": 13248
+      }
+    },
+    "ppsCgmExpc": {
+      "9": {
+        "fail": 106,
+        "ok": 13527
       }
     },
     "prec": {
       "9": {
-        "fail": 13876,
-        "ok": 624125
+        "fail": 13801,
+        "ok": 624200
       }
     },
+    "public": {
+      "4": {
+        "fail": 3600,
+        "ok": 426858
+      }
+    },
+    "rdaCgmExpc": {
+      "9": {
+        "fail": 30,
+        "ok": 592
+      }
+    },
+    "school": {
+      "4": {
+        "fail": 3432,
+        "ok": 400968
+      }
+    },
+    "sfc": {
+      "9": {
+        "fail": 755,
+        "ok": 177
+      }
+    },
+    "thdCmp_cite": {},
+    "thdCmp_deleg": {},
     "trty": {
       "1": {
-        "fail": 5872,
-        "ok": 164824
+        "fail": 5813,
+        "ok": 164883
+      }
+    },
+    "ttSpecialDecc": {
+      "9": {
+        "fail": 26229,
+        "ok": 336038
       }
     }
   },
   "sources": {},
   "unknown_tails": {
+    "acr": [
+      [
+        "설치",
+        3
+      ],
+      [
+        "행위",
+        2
+      ],
+      [
+        "것을,",
+        1
+      ],
+      [
+        "관계기관에게,",
+        1
+      ],
+      [
+        "기준",
+        1
+      ]
+    ],
+    "acrSpecialDecc": [
+      [
+        "사례",
+        1
+      ]
+    ],
+    "adapSpecialDecc": [
+      [
+        "결정",
+        200
+      ],
+      [
+        "취소",
+        1
+      ],
+      [
+        "판단",
+        1
+      ]
+    ],
+    "admbyl": [
+      [
+        "[방제기술자]",
+        115
+      ],
+      [
+        "한다.?",
+        97
+      ],
+      [
+        "문구",
+        77
+      ],
+      [
+        "같다)",
+        73
+      ],
+      [
+        "끝",
+        73
+      ]
+    ],
+    "admrulOldAndNew": [],
+    "baiPvcs": [
+      [
+        "필요",
+        28
+      ],
+      [
+        "가능",
+        8
+      ],
+      [
+        "바람",
+        5
+      ],
+      [
+        "판단",
+        4
+      ],
+      [
+        "사료",
+        3
+      ]
+    ],
+    "dapaCgmExpc": [
+      [
+        "안녕하십니까?",
+        35
+      ],
+      [
+        "추가",
+        6
+      ],
+      [
+        "하도급",
+        6
+      ],
+      [
+        "가능",
+        4
+      ],
+      [
+        "사용",
+        4
+      ]
+    ],
     "decc": [
       [
         "노동부장관",
@@ -272,6 +1359,7 @@
         6
       ]
     ],
+    "delHst": [],
     "detc": [
       [
         "라",
@@ -294,6 +1382,57 @@
         13
       ]
     ],
+    "dlytrm": [],
+    "dlytrmRlt": [],
+    "drlaw": [],
+    "ecc": [],
+    "eflaw_current": [
+      [
+        "[수식]",
+        558
+      ],
+      [
+        "삭제",
+        36
+      ],
+      [
+        "라",
+        6
+      ],
+      [
+        "수",
+        5
+      ],
+      [
+        "부과계수",
+        4
+      ]
+    ],
+    "eflaw_history": [],
+    "eflaw_upcoming": [
+      [
+        "[수식]",
+        242
+      ],
+      [
+        "삭제",
+        8
+      ],
+      [
+        "수",
+        4
+      ],
+      [
+        "금액/⟦E0⟧]",
+        2
+      ],
+      [
+        "금액×기본세율",
+        2
+      ]
+    ],
+    "eiac": [],
+    "elaw": [],
     "expc": [
       [
         "경우",
@@ -313,6 +1452,248 @@
       ],
       [
         "없고,",
+        1
+      ]
+    ],
+    "fsc": [
+      [
+        "부과",
+        229
+      ],
+      [
+        "조치",
+        74
+      ],
+      [
+        "면제",
+        30
+      ],
+      [
+        "감경",
+        24
+      ],
+      [
+        "의결",
+        14
+      ]
+    ],
+    "ftc": [
+      [
+        "우체국",
+        2622
+      ],
+      [
+        "이내",
+        2599
+      ],
+      [
+        "행위",
+        719
+      ],
+      [
+        "계약조건",
+        156
+      ],
+      [
+        "2,000,000원",
+        128
+      ]
+    ],
+    "iaciac": [
+      [
+        "사례",
+        28
+      ],
+      [
+        "있음)",
+        2
+      ]
+    ],
+    "kcc": [
+      [
+        "이내",
+        675
+      ],
+      [
+        "대리점",
+        650
+      ],
+      [
+        "10,000,000원",
+        69
+      ],
+      [
+        "5,000,000원",
+        52
+      ],
+      [
+        "15,000,000원",
+        34
+      ]
+    ],
+    "kcgCgmExpc": [
+      [
+        "자",
+        4
+      ],
+      [
+        "생물정화제제",
+        1
+      ],
+      [
+        "수상레저사업",
+        1
+      ],
+      [
+        "증서발급",
+        1
+      ],
+      [
+        "필요>",
+        1
+      ]
+    ],
+    "kcsCgmExpc": [
+      [
+        "끝",
+        127
+      ],
+      [
+        "아님",
+        18
+      ],
+      [
+        "가능",
+        16
+      ],
+      [
+        "바람",
+        7
+      ],
+      [
+        "해당",
+        6
+      ]
+    ],
+    "kdcaCgmExpc": [
+      [
+        "참고",
+        2
+      ]
+    ],
+    "kfsCgmExpc": [
+      [
+        "산림청",
+        152
+      ],
+      [
+        "끝",
+        17
+      ],
+      [
+        "라",
+        10
+      ],
+      [
+        "바람",
+        9
+      ],
+      [
+        "알려드림",
+        9
+      ]
+    ],
+    "khsCgmExpc": [
+      [
+        "촬영",
+        14
+      ],
+      [
+        "감사한다,",
+        8
+      ],
+      [
+        "사항",
+        8
+      ],
+      [
+        "심사",
+        8
+      ],
+      [
+        "것",
+        5
+      ]
+    ],
+    "kipoCgmExpc": [
+      [
+        "경우",
+        15
+      ],
+      [
+        "가능",
+        9
+      ],
+      [
+        "출원",
+        9
+      ],
+      [
+        "특허출원",
+        9
+      ],
+      [
+        "1통",
+        8
+      ]
+    ],
+    "kmaCgmExpc": [
+      [
+        "등",
+        8
+      ],
+      [
+        "선택",
+        4
+      ],
+      [
+        "연구",
+        4
+      ],
+      [
+        "국가태풍센터",
+        3
+      ],
+      [
+        "접속",
+        3
+      ]
+    ],
+    "kmstSpecialDecc": [
+      [
+        "견책한다,",
+        2
+      ],
+      [
+        "정지한",
+        2
+      ],
+      [
+        "정지한다,",
+        2
+      ],
+      [
+        "권고한다,",
+        1
+      ],
+      [
+        "권고한다.,",
+        1
+      ]
+    ],
+    "kostatCgmExpc": [
+      [
+        "끝",
         1
       ]
     ],
@@ -360,6 +1741,584 @@
         44
       ]
     ],
+    "lnkLs": [],
+    "lnkOrd": [],
+    "lsAbrv": [],
+    "lsDelegated": [],
+    "lsRlt": [],
+    "lsStmd": [],
+    "lstrm": [],
+    "lstrmAI": [],
+    "lstrmRlt": [],
+    "lstrmRltJo": [],
+    "mafraCgmExpc": [
+      [
+        "가능",
+        43
+      ],
+      [
+        "불가",
+        5
+      ],
+      [
+        "불가능",
+        5
+      ],
+      [
+        "자",
+        5
+      ],
+      [
+        "경우",
+        4
+      ]
+    ],
+    "mcstCgmExpc": [
+      [
+        "아님",
+        2
+      ],
+      [
+        "관광개발과-1704호",
+        1
+      ],
+      [
+        "관광개발과-91호('19.1.8",
+        1
+      ],
+      [
+        "관광산업정책과-3967호",
+        1
+      ],
+      [
+        "바람",
+        1
+      ]
+    ],
+    "meCgmExpc": [
+      [
+        "아님",
+        19
+      ],
+      [
+        "바람",
+        16
+      ],
+      [
+        "끝",
+        13
+      ],
+      [
+        "등",
+        4
+      ],
+      [
+        "Oa:실측산소농도〕",
+        2
+      ]
+    ],
+    "mfdsCgmExpc": [
+      [
+        "경우",
+        69
+      ],
+      [
+        "것",
+        41
+      ],
+      [
+        "끝",
+        41
+      ],
+      [
+        "제품",
+        27
+      ],
+      [
+        "가능",
+        23
+      ]
+    ],
+    "mmaCgmExpc": [
+      [
+        "가능",
+        9
+      ],
+      [
+        "경우",
+        9
+      ],
+      [
+        "사람",
+        9
+      ],
+      [
+        "제출",
+        3
+      ],
+      [
+        "가족관계증명서",
+        2
+      ]
+    ],
+    "mndCgmExpc": [
+      [
+        "끝",
+        75
+      ],
+      [
+        "아님",
+        10
+      ],
+      [
+        "어려움",
+        10
+      ],
+      [
+        "바람",
+        4
+      ],
+      [
+        "참조]",
+        3
+      ]
+    ],
+    "moeCgmExpc": [
+      [
+        "사이트",
+        14
+      ],
+      [
+        "경우",
+        4
+      ],
+      [
+        "교육급여바우처https://e-voucher.kosaf.go.kr/",
+        2
+      ],
+      [
+        "등",
+        2
+      ],
+      [
+        "<출처>교육저작권지원센터https://copyright.keris.or.kr",
+        1
+      ]
+    ],
+    "moefCgmExpc": [],
+    "moelCgmExpc": [
+      [
+        "바람",
+        310
+      ],
+      [
+        "봄",
+        118
+      ],
+      [
+        "알려드림",
+        95
+      ],
+      [
+        "아님",
+        93
+      ],
+      [
+        "어려움",
+        59
+      ]
+    ],
+    "mofCgmExpc": [
+      [
+        "경우",
+        46
+      ],
+      [
+        "어업",
+        27
+      ],
+      [
+        "1부",
+        26
+      ],
+      [
+        "서류",
+        25
+      ],
+      [
+        "사업",
+        23
+      ]
+    ],
+    "mofaCgmExpc": [
+      [
+        "끝",
+        6
+      ],
+      [
+        "예약증",
+        3
+      ],
+      [
+        "주십시오",
+        2
+      ],
+      [
+        "가능한다.)",
+        1
+      ],
+      [
+        "경우",
+        1
+      ]
+    ],
+    "mogefCgmExpc": [
+      [
+        "신청",
+        4
+      ],
+      [
+        "지원",
+        4
+      ],
+      [
+        "사람",
+        3
+      ],
+      [
+        "경우",
+        2
+      ],
+      [
+        "끝",
+        2
+      ]
+    ],
+    "mohwCgmExpc": [
+      [
+        "끝",
+        23
+      ],
+      [
+        "아님",
+        12
+      ],
+      [
+        "가능",
+        10
+      ],
+      [
+        "적용",
+        9
+      ],
+      [
+        "며",
+        8
+      ]
+    ],
+    "moisCgmExpc": [
+      [
+        "행자부",
+        54
+      ],
+      [
+        "아님",
+        33
+      ],
+      [
+        "타당",
+        29
+      ],
+      [
+        "어려움",
+        20
+      ],
+      [
+        "사람",
+        8
+      ]
+    ],
+    "mojCgmExpc": [
+      [
+        "경우",
+        10
+      ],
+      [
+        "사람",
+        8
+      ],
+      [
+        "끝",
+        5
+      ],
+      [
+        "정부",
+        3
+      ],
+      [
+        "대하여",
+        1
+      ]
+    ],
+    "molegCgmExpc": [
+      [
+        "끝",
+        5
+      ],
+      [
+        "계산",
+        1
+      ],
+      [
+        "반하는지",
+        1
+      ],
+      [
+        "클릭",
+        1
+      ]
+    ],
+    "molitCgmExpc": [
+      [
+        "되십시오",
+        309
+      ],
+      [
+        "경우",
+        170
+      ],
+      [
+        "끝",
+        157
+      ],
+      [
+        "하루되십시요",
+        50
+      ],
+      [
+        "것",
+        41
+      ]
+    ],
+    "motieCgmExpc": [
+      [
+        "바람",
+        74
+      ],
+      [
+        "알려드림",
+        22
+      ],
+      [
+        "아님",
+        16
+      ],
+      [
+        "끝",
+        10
+      ],
+      [
+        "경우",
+        9
+      ]
+    ],
+    "mouCgmExpc": [
+      [
+        "끝",
+        3
+      ],
+      [
+        "관계자",
+        2
+      ],
+      [
+        "감사한다!",
+        1
+      ],
+      [
+        "사항",
+        1
+      ],
+      [
+        "서류",
+        1
+      ]
+    ],
+    "mpmCgmExpc": [
+      [
+        "복무과",
+        13
+      ],
+      [
+        "인사혁신기획과",
+        11
+      ],
+      [
+        "성과급여과",
+        8
+      ],
+      [
+        "인재개발과",
+        8
+      ],
+      [
+        "균형인사과",
+        6
+      ]
+    ],
+    "mpvaCgmExpc": [
+      [
+        "1부",
+        16
+      ],
+      [
+        "지원",
+        9
+      ],
+      [
+        "등",
+        8
+      ],
+      [
+        "경우",
+        7
+      ],
+      [
+        "배우자",
+        4
+      ]
+    ],
+    "msitCgmExpc": [
+      [
+        "경우",
+        16
+      ],
+      [
+        "등",
+        6
+      ],
+      [
+        "비영리법인",
+        2
+      ],
+      [
+        "산87-9",
+        2
+      ],
+      [
+        "산95-2",
+        2
+      ]
+    ],
+    "mssCgmExpc": [],
+    "naaccCgmExpc": [
+      [
+        "구성",
+        1
+      ],
+      [
+        "반영",
+        1
+      ]
+    ],
+    "nfaCgmExpc": [
+      [
+        "화재안전기술기준",
+        59
+      ],
+      [
+        "화재안전성능?기술기준",
+        17
+      ],
+      [
+        "경우",
+        2
+      ],
+      [
+        "라",
+        2
+      ],
+      [
+        "화재안전기준",
+        2
+      ]
+    ],
+    "nhrck": [
+      [
+        "권고",
+        651
+      ],
+      [
+        "것,",
+        334
+      ],
+      [
+        "판단",
+        248
+      ],
+      [
+        "바람",
+        135
+      ],
+      [
+        "여부",
+        69
+      ]
+    ],
+    "nlrc": [
+      [
+        "어려움",
+        2381
+      ],
+      [
+        "아님",
+        155
+      ],
+      [
+        "참조",
+        79
+      ],
+      [
+        "여부",
+        43
+      ],
+      [
+        "기각",
+        36
+      ]
+    ],
+    "npaCgmExpc": [
+      [
+        "경우",
+        23
+      ],
+      [
+        "사본",
+        18
+      ],
+      [
+        "가능",
+        15
+      ],
+      [
+        "때",
+        9
+      ],
+      [
+        "신분증",
+        9
+      ]
+    ],
+    "ntsCgmExpc": [],
+    "oclt": [],
+    "okaCgmExpc": [
+      [
+        "끝",
+        1
+      ]
+    ],
+    "oldAndNew": [],
+    "oneview": [],
     "ordin": [
       [
         "삭제",
@@ -380,6 +2339,94 @@
       [
         "사항",
         362
+      ]
+    ],
+    "ordinbyl": [
+      [
+        "부동의",
+        35
+      ],
+      [
+        "직위",
+        28
+      ],
+      [
+        "같다)",
+        15
+      ],
+      [
+        "관계",
+        14
+      ],
+      [
+        "발주내용",
+        14
+      ]
+    ],
+    "pi": [
+      [
+        "라",
+        51
+      ],
+      [
+        "사항",
+        43
+      ],
+      [
+        "경우",
+        39
+      ],
+      [
+        "제",
+        30
+      ],
+      [
+        "자",
+        22
+      ]
+    ],
+    "ppc": [
+      [
+        "대리점",
+        819
+      ],
+      [
+        "이내",
+        790
+      ],
+      [
+        "3,000,000원",
+        99
+      ],
+      [
+        "3,600,000원",
+        97
+      ],
+      [
+        "원",
+        86
+      ]
+    ],
+    "ppsCgmExpc": [
+      [
+        "끝",
+        65
+      ],
+      [
+        "경우",
+        7
+      ],
+      [
+        "가능한지?",
+        2
+      ],
+      [
+        "단가",
+        2
+      ],
+      [
+        "하는지?",
+        2
       ]
     ],
     "prec": [
@@ -404,6 +2451,96 @@
         556
       ]
     ],
+    "public": [
+      [
+        "일부개정>",
+        140
+      ],
+      [
+        "경우",
+        97
+      ],
+      [
+        "라",
+        81
+      ],
+      [
+        "정렬>",
+        57
+      ],
+      [
+        "자",
+        53
+      ]
+    ],
+    "rdaCgmExpc": [
+      [
+        "상승",
+        2
+      ],
+      [
+        "요령",
+        2
+      ],
+      [
+        "2021년",
+        1
+      ],
+      [
+        "공급",
+        1
+      ],
+      [
+        "단점",
+        1
+      ]
+    ],
+    "school": [
+      [
+        "삭제",
+        198
+      ],
+      [
+        "사항",
+        146
+      ],
+      [
+        "경우",
+        55
+      ],
+      [
+        "제",
+        47
+      ],
+      [
+        "자",
+        42
+      ]
+    ],
+    "sfc": [
+      [
+        "부과",
+        175
+      ],
+      [
+        "통보",
+        70
+      ],
+      [
+        "주의",
+        46
+      ],
+      [
+        "과징금",
+        33
+      ],
+      [
+        "고발",
+        28
+      ]
+    ],
+    "thdCmp_cite": [],
+    "thdCmp_deleg": [],
     "trty": [
       [
         "목적상,",
@@ -424,6 +2561,28 @@
       [
         "라",
         82
+      ]
+    ],
+    "ttSpecialDecc": [
+      [
+        "어려움",
+        12140
+      ],
+      [
+        "타당",
+        1517
+      ],
+      [
+        "아님",
+        1089
+      ],
+      [
+        "적법",
+        811
+      ],
+      [
+        "경정하고,",
+        683
       ]
     ]
   }
