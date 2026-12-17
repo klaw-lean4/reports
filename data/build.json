@@ -1,43 +1,31 @@
 {
-  "commit": "ae810a72c1516b68f9f303a6d36d6bb46aaa9b27",
+  "commit": "15f7e246313495790f3eb99f12f2ce3a846c2518",
   "fail_reason": {
     "acr": {
-      "grammar": 2,
-      "tooLong": 2,
-      "unknownPredicate": 43
+      "grammar": 1
     },
-    "acrSpecialDecc": {
-      "unknownPredicate": 1
-    },
-    "adapSpecialDecc": {
-      "unknownPredicate": 202
-    },
+    "acrSpecialDecc": {},
+    "adapSpecialDecc": {},
     "admbyl": {
-      "grammar": 1126,
+      "grammar": 345,
       "semantics": 4,
-      "tooLong": 694,
-      "unknownPredicate": 4749
+      "tooLong": 53,
+      "unknownPredicate": 102
     },
     "admrulOldAndNew": {},
-    "baiPvcs": {
-      "tooLong": 85,
-      "unknownPredicate": 65
-    },
+    "baiPvcs": {},
     "dapaCgmExpc": {
-      "grammar": 1,
-      "tooLong": 8,
-      "unknownPredicate": 133
+      "tooLong": 3
     },
     "decc": {
-      "grammar": 44,
-      "tooLong": 539,
-      "unknownPredicate": 253
+      "grammar": 21,
+      "tooLong": 4,
+      "unknownPredicate": 1
     },
     "delHst": {},
     "detc": {
-      "grammar": 79,
-      "tooLong": 218,
-      "unknownPredicate": 320
+      "grammar": 21,
+      "unknownPredicate": 13
     },
     "dlytrm": {},
     "dlytrmRlt": {},
@@ -45,95 +33,63 @@
     "ecc": {},
     "eflaw_current": {
       "boundaryMismatch": 1,
-      "grammar": 711,
-      "itemGrammar": 200,
-      "tooLong": 210,
-      "unknownPredicate": 722
+      "grammar": 192,
+      "itemGrammar": 83,
+      "tooLong": 167
     },
     "eflaw_history": {},
     "eflaw_upcoming": {
-      "boundaryMismatch": 1,
-      "grammar": 250,
-      "itemGrammar": 55,
-      "tooLong": 87,
-      "unknownPredicate": 288
+      "boundaryMismatch": 2,
+      "grammar": 152,
+      "itemGrammar": 67,
+      "tooLong": 290
     },
     "eiac": {},
     "elaw": {},
     "expc": {
-      "grammar": 17,
-      "tooLong": 2,
-      "unknownPredicate": 21
+      "grammar": 7
     },
-    "fsc": {
-      "tooLong": 6,
-      "unknownPredicate": 536
-    },
+    "fsc": {},
     "ftc": {
-      "grammar": 17,
-      "tooLong": 63,
-      "unknownPredicate": 9450
-    },
-    "iaciac": {
-      "grammar": 2,
+      "grammar": 11,
       "tooLong": 4,
-      "unknownPredicate": 30
-    },
-    "kcc": {
-      "grammar": 25,
-      "tooLong": 3,
-      "unknownPredicate": 2112
-    },
-    "kcgCgmExpc": {
-      "unknownPredicate": 8
-    },
-    "kcsCgmExpc": {
-      "grammar": 6,
-      "tooLong": 25,
-      "unknownPredicate": 334
-    },
-    "kdcaCgmExpc": {
-      "unknownPredicate": 2
-    },
-    "kfsCgmExpc": {
-      "grammar": 8,
-      "tooLong": 37,
-      "unknownPredicate": 298
-    },
-    "khsCgmExpc": {
-      "grammar": 6,
-      "tooLong": 16,
-      "unknownPredicate": 164
-    },
-    "kipoCgmExpc": {
-      "grammar": 16,
-      "tooLong": 35,
-      "unknownPredicate": 216
-    },
-    "kmaCgmExpc": {
-      "grammar": 1,
-      "tooLong": 1,
-      "unknownPredicate": 70
-    },
-    "kmstSpecialDecc": {
-      "grammar": 16,
-      "tooLong": 1,
-      "unknownPredicate": 22
-    },
-    "kostatCgmExpc": {
       "unknownPredicate": 1
     },
+    "iaciac": {},
+    "kcc": {},
+    "kcgCgmExpc": {},
+    "kcsCgmExpc": {
+      "grammar": 3
+    },
+    "kdcaCgmExpc": {},
+    "kfsCgmExpc": {
+      "grammar": 5
+    },
+    "khsCgmExpc": {
+      "grammar": 2,
+      "unknownPredicate": 1
+    },
+    "kipoCgmExpc": {
+      "grammar": 10,
+      "tooLong": 1,
+      "unknownPredicate": 1
+    },
+    "kmaCgmExpc": {},
+    "kmstSpecialDecc": {
+      "grammar": 1
+    },
+    "kostatCgmExpc": {},
     "law": {
       "boundaryMismatch": 1,
-      "grammar": 1679,
-      "itemGrammar": 354,
-      "tooLong": 2635,
-      "unknownPredicate": 7494
+      "grammar": 419,
+      "itemGrammar": 123,
+      "tooLong": 2535,
+      "unknownPredicate": 40
     },
     "licbyl": {
-      "grammar": 156,
-      "tooLong": 58,
-      "unknownPredicate": 4488
+      "grammar": 69,
+      "tooLong": 17,
+      "unknownPredicate": 207
     },
     "lnkLs": {},
     "lnkOrd": {},
@@ -146,200 +102,147 @@
     "lstrmRlt": {},
     "lstrmRltJo": {},
     "mafraCgmExpc": {
-      "grammar": 1,
-      "tooLong": 9,
-      "unknownPredicate": 178
+      "grammar": 1
     },
-    "mcstCgmExpc": {
-      "tooLong": 1,
-      "unknownPredicate": 10
-    },
+    "mcstCgmExpc": {},
     "meCgmExpc": {
-      "grammar": 16,
-      "tooLong": 11,
-      "unknownPredicate": 92
+      "grammar": 10,
+      "unknownPredicate": 1
     },
     "mfdsCgmExpc": {
-      "grammar": 37,
-      "tooLong": 97,
-      "unknownPredicate": 1633
+      "grammar": 22
     },
-    "mmaCgmExpc": {
-      "grammar": 1,
-      "unknownPredicate": 92
-    },
+    "mmaCgmExpc": {},
     "mndCgmExpc": {
-      "grammar": 3,
-      "tooLong": 7,
-      "unknownPredicate": 118
+      "grammar": 1
     },
-    "moeCgmExpc": {
-      "tooLong": 1,
-      "unknownPredicate": 41
-    },
+    "moeCgmExpc": {},
     "moefCgmExpc": {},
     "moelCgmExpc": {
-      "grammar": 97,
-      "tooLong": 695,
-      "unknownPredicate": 1440
+      "grammar": 27,
+      "tooLong": 4,
+      "unknownPredicate": 7
     },
     "mofCgmExpc": {
-      "grammar": 4,
-      "tooLong": 17,
-      "unknownPredicate": 1054
+      "grammar": 2,
+      "unknownPredicate": 2
     },
     "mofaCgmExpc": {
       "grammar": 1,
-      "tooLong": 1,
-      "unknownPredicate": 30
+      "tooLong": 1
     },
-    "mogefCgmExpc": {
-      "grammar": 1,
-      "tooLong": 5,
-      "unknownPredicate": 83
-    },
+    "mogefCgmExpc": {},
     "mohwCgmExpc": {
-      "grammar": 12,
-      "tooLong": 12,
-      "unknownPredicate": 213
-    },
-    "moisCgmExpc": {
-      "grammar": 11,
-      "tooLong": 31,
-      "unknownPredicate": 279
-    },
-    "mojCgmExpc": {
-      "grammar": 3,
-      "tooLong": 8,
-      "unknownPredicate": 35
-    },
-    "molegCgmExpc": {
+      "grammar": 6,
       "unknownPredicate": 8
     },
+    "moisCgmExpc": {
+      "grammar": 6
+    },
+    "mojCgmExpc": {
+      "grammar": 1
+    },
+    "molegCgmExpc": {},
     "molitCgmExpc": {
-      "grammar": 34,
-      "tooLong": 80,
-      "unknownPredicate": 2314
+      "grammar": 16,
+      "tooLong": 1,
+      "unknownPredicate": 19
     },
     "motieCgmExpc": {
-      "grammar": 9,
-      "tooLong": 8,
-      "unknownPredicate": 203
+      "grammar": 1
     },
-    "mouCgmExpc": {
-      "unknownPredicate": 16
-    },
+    "mouCgmExpc": {},
     "mpmCgmExpc": {
-      "grammar": 1,
-      "tooLong": 3,
-      "unknownPredicate": 125
+      "grammar": 1
     },
     "mpvaCgmExpc": {
-      "grammar": 5,
-      "tooLong": 27,
-      "unknownPredicate": 181
+      "grammar": 4,
+      "tooLong": 13,
+      "unknownPredicate": 10
     },
     "msitCgmExpc": {
-      "grammar": 4,
-      "tooLong": 16,
-      "unknownPredicate": 95
+      "grammar": 3,
+      "tooLong": 2
     },
     "mssCgmExpc": {},
-    "naaccCgmExpc": {
-      "unknownPredicate": 5
-    },
+    "naaccCgmExpc": {},
     "nfaCgmExpc": {
-      "grammar": 11,
-      "tooLong": 1,
-      "unknownPredicate": 114
+      "grammar": 4,
+      "unknownPredicate": 2
     },
     "nhrck": {
-      "grammar": 10,
-      "tooLong": 91,
-      "unknownPredicate": 2845
+      "grammar": 2,
+      "unknownPredicate": 2
     },
     "nlrc": {
-      "grammar": 73,
-      "tooLong": 2370,
-      "unknownPredicate": 3107
+      "grammar": 22,
+      "tooLong": 4,
+      "unknownPredicate": 2
     },
     "npaCgmExpc": {
-      "grammar": 7,
-      "tooLong": 19,
-      "unknownPredicate": 499
+      "grammar": 3,
+      "tooLong": 3
     },
     "ntsCgmExpc": {},
     "oclt": {},
-    "okaCgmExpc": {
-      "unknownPredicate": 1
-    },
+    "okaCgmExpc": {},
     "oldAndNew": {},
     "oneview": {},
     "ordin": {
-      "grammar": 5485,
-      "itemGrammar": 712,
+      "grammar": 1235,
+      "itemGrammar": 258,
       "semantics": 1,
-      "tooLong": 2368,
-      "unknownPredicate": 39281
+      "tooLong": 2333,
+      "unknownPredicate": 126
     },
     "ordinbyl": {
-      "grammar": 29,
-      "tooLong": 29,
-      "unknownPredicate": 354
+      "grammar": 12,
+      "tooLong": 11,
+      "unknownPredicate": 6
     },
     "pi": {
-      "grammar": 455,
-      "itemGrammar": 83,
-      "tooLong": 516,
-      "unknownPredicate": 1168
+      "grammar": 89,
+      "itemGrammar": 26,
+      "tooLong": 508,
+      "unknownPredicate": 7
     },
-    "ppc": {
-      "grammar": 14,
-      "tooLong": 2,
-      "unknownPredicate": 2685
-    },
+    "ppc": {},
     "ppsCgmExpc": {
-      "grammar": 3,
-      "tooLong": 9,
-      "unknownPredicate": 94
+      "grammar": 2,
+      "tooLong": 1,
+      "unknownPredicate": 1
     },
     "prec": {
-      "grammar": 543,
-      "tooLong": 3718,
-      "unknownPredicate": 9540
+      "grammar": 166,
+      "tooLong": 19,
+      "unknownPredicate": 7
     },
     "public": {
-      "grammar": 432,
-      "itemGrammar": 36,
-      "tooLong": 212,
-      "unknownPredicate": 2920
+      "grammar": 133,
+      "itemGrammar": 19,
+      "tooLong": 202,
+      "unknownPredicate": 15
     },
-    "rdaCgmExpc": {
-      "tooLong": 1,
-      "unknownPredicate": 29
-    },
+    "rdaCgmExpc": {},
     "school": {
-      "grammar": 541,
-      "itemGrammar": 38,
-      "tooLong": 120,
-      "unknownPredicate": 2733
+      "grammar": 45,
+      "itemGrammar": 4,
+      "tooLong": 115,
+      "unknownPredicate": 24
     },
-    "sfc": {
-      "tooLong": 5,
-      "unknownPredicate": 750
-    },
+    "sfc": {},
     "thdCmp_cite": {},
     "thdCmp_deleg": {},
     "trty": {
-      "grammar": 914,
-      "itemGrammar": 122,
-      "tooLong": 492,
-      "unknownPredicate": 4285
+      "grammar": 369,
+      "itemGrammar": 51,
+      "tooLong": 421,
+      "unknownPredicate": 44
     },
     "ttSpecialDecc": {
-      "grammar": 200,
-      "tooLong": 694,
-      "unknownPredicate": 25335
+      "grammar": 88,
+      "tooLong": 11,
+      "unknownPredicate": 35
     }
   },
   "faults": {
@@ -347,14 +250,14 @@
     "acrSpecialDecc": {},
     "adapSpecialDecc": {},
     "admbyl": {
-      "A/danglingArticle": 27132,
-      "A/danglingItem": 88,
-      "A/danglingMok": 5,
-      "A/danglingPara": 121,
-      "A/deletedArticle": 46,
-      "A/deletedPara": 41,
+      "A/danglingArticle": 222,
+      "A/danglingItem": 110,
+      "A/danglingMok": 111,
+      "A/danglingPara": 242,
+      "A/deletedArticle": 61,
+      "A/deletedPara": 45,
       "M/citeOrder": 5,
-      "M/danglingArticle": 11,
+      "M/danglingArticle": 1,
       "M/danglingItem": 1,
       "M/danglingPara": 1,
       "M/deletedArticle": 4,
@@ -384,20 +287,16 @@
     "drlaw": {},
     "ecc": {},
     "eflaw_current": {
-      "A/addendumDangling": 298,
+      "A/addendumDangling": 295,
       "A/danglingAnnex": 46,
-      "A/danglingArticle": 1651,
-      "A/danglingItem": 1131,
-      "A/danglingMok": 95,
-      "A/danglingPara": 847,
-      "A/deletedArticle": 679,
-      "A/deletedPara": 160,
+      "A/danglingArticle": 1377,
+      "A/danglingItem": 1087,
+      "A/danglingMok": 96,
+      "A/danglingPara": 837,
+      "A/deletedArticle": 662,
+      "A/deletedPara": 168,
       "M/citeOrder": 64,
-      "M/danglingArticle": 5,
-      "M/danglingItem": 4,
-      "M/danglingPara": 4,
-      "M/deletedArticle": 8,
-      "M/deletedPara": 9,
+      "M/delegationUnreceived": 1450,
       "M/effectiveDate": 195,
       "M/invalidDate": 5,
       "M/itemJump": 9,
@@ -406,12 +305,12 @@
       "M/repeatedWord": 2
     },
     "eflaw_history": {
-      "A/addendumDangling": 2180,
-      "A/danglingAnnex": 8359,
+      "A/addendumDangling": 3912,
+      "A/danglingAnnex": 8222,
       "A/duplicateArticle": 584,
       "M/addendumDateClash": 2,
       "M/citeOrder": 3034,
-      "M/delegationUnreceived": 81044,
+      "M/delegationUnreceived": 1238899,
       "M/effectiveDate": 5111,
       "M/invalidDate": 221,
       "M/itemJump": 4040,
@@ -421,19 +320,20 @@
       "M/validityExpired": 59
     },
     "eflaw_upcoming": {
-      "A/addendumDangling": 5,
-      "A/danglingAnnex": 12,
-      "A/danglingArticle": 543,
-      "A/danglingItem": 262,
-      "A/danglingMok": 21,
-      "A/danglingPara": 418,
-      "A/deletedArticle": 242,
-      "A/deletedPara": 57,
-      "M/citeOrder": 12,
-      "M/effectiveDate": 178,
+      "A/addendumDangling": 25,
+      "A/danglingAnnex": 18,
+      "A/danglingArticle": 1016,
+      "A/danglingItem": 1062,
+      "A/danglingMok": 101,
+      "A/danglingPara": 2949,
+      "A/deletedArticle": 1886,
+      "A/deletedPara": 245,
+      "M/citeOrder": 15,
+      "M/delegationUnreceived": 21003,
+      "M/effectiveDate": 244,
       "M/invalidDate": 2,
       "M/itemJump": 1,
-      "M/paraJump": 3
+      "M/paraJump": 22
     },
     "eiac": {},
     "elaw": {},
@@ -448,32 +348,39 @@
     "kcsCgmExpc": {},
     "kdcaCgmExpc": {},
     "kfsCgmExpc": {
-      "M/citeOrder": 6
+      "M/citeOrder": 6,
+      "M/danglingPara": 2,
+      "M/deletedArticle": 1
     },
     "khsCgmExpc": {
       "A/danglingItem": 1
     },
-    "kipoCgmExpc": {},
+    "kipoCgmExpc": {
+      "M/danglingItem": 1,
+      "M/danglingPara": 1,
+      "M/deletedArticle": 1,
+      "M/deletedPara": 2
+    },
     "kmaCgmExpc": {},
     "kmstSpecialDecc": {},
     "kostatCgmExpc": {},
     "law": {
-      "A/addendumDangling": 234,
+      "A/addendumDangling": 229,
       "A/danglingAnnex": 1389,
-      "A/danglingArticle": 3272,
-      "A/danglingItem": 2481,
-      "A/danglingMok": 2183,
-      "A/danglingPara": 2862,
-      "A/deletedArticle": 1145,
-      "A/deletedPara": 255,
+      "A/danglingArticle": 3256,
+      "A/danglingItem": 2472,
+      "A/danglingMok": 2156,
+      "A/danglingPara": 2864,
+      "A/deletedArticle": 1158,
+      "A/deletedPara": 257,
       "A/duplicateArticle": 339,
       "M/citeOrder": 88,
       "M/danglingAnnex": 2,
       "M/danglingArticle": 18,
       "M/danglingItem": 21,
       "M/danglingMok": 12,
-      "M/danglingPara": 23,
-      "M/delegationUnreceived": 1604,
+      "M/danglingPara": 25,
+      "M/delegationUnreceived": 1620,
       "M/deletedArticle": 20,
       "M/deletedPara": 10,
       "M/effectiveDate": 6,
@@ -483,20 +390,21 @@
       "M/paraJump": 1114,
       "M/provisionExpired": 41,
       "M/repeatedWord": 13,
-      "M/unconstitutionalAmendedAfter": 136,
-      "M/unconstitutionalInForce": 25
+      "M/treatyCiteMissing": 3,
+      "M/unconstitutionalAmendedAfter": 138,
+      "M/unconstitutionalInForce": 26
     },
     "licbyl": {
-      "A/danglingArticle": 12306,
-      "A/danglingItem": 46,
+      "A/danglingArticle": 75,
+      "A/danglingItem": 52,
       "A/danglingMok": 2,
-      "A/danglingPara": 57,
-      "A/deletedArticle": 86,
-      "A/deletedPara": 13,
+      "A/danglingPara": 91,
+      "A/deletedArticle": 97,
+      "A/deletedPara": 15,
       "M/citeOrder": 1,
-      "M/danglingArticle": 111,
+      "M/danglingArticle": 2,
       "M/danglingItem": 2,
-      "M/danglingPara": 1,
+      "M/danglingPara": 4,
       "M/deletedArticle": 4,
       "M/deletedPara": 2,
       "M/repeatedWord": 2
@@ -523,9 +431,10 @@
     "mcstCgmExpc": {},
     "meCgmExpc": {},
     "mfdsCgmExpc": {
-      "A/danglingArticle": 2,
+      "A/danglingMok": 6,
       "A/danglingPara": 1,
-      "M/citeOrder": 41
+      "M/citeOrder": 41,
+      "M/danglingMok": 2
     },
     "mmaCgmExpc": {},
     "mndCgmExpc": {},
@@ -544,11 +453,17 @@
       "M/citeOrder": 1
     },
     "mohwCgmExpc": {
-      "M/citeOrder": 2
+      "M/citeOrder": 2,
+      "M/danglingItem": 1,
+      "M/danglingPara": 3
     },
     "moisCgmExpc": {
       "A/danglingArticle": 1,
-      "M/citeOrder": 2
+      "A/danglingItem": 1,
+      "M/citeOrder": 2,
+      "M/danglingItem": 1,
+      "M/danglingPara": 5,
+      "M/deletedPara": 1
     },
     "mojCgmExpc": {
       "M/citeOrder": 1
@@ -556,26 +471,36 @@
     "molegCgmExpc": {},
     "molitCgmExpc": {
       "A/danglingArticle": 1,
-      "A/danglingItem": 1,
-      "A/danglingMok": 2,
+      "A/danglingMok": 3,
       "A/deletedPara": 2,
       "M/citeOrder": 3
     },
-    "motieCgmExpc": {},
+    "motieCgmExpc": {
+      "M/danglingItem": 1,
+      "M/deletedArticle": 1
+    },
     "mouCgmExpc": {},
     "mpmCgmExpc": {},
     "mpvaCgmExpc": {},
     "msitCgmExpc": {},
     "mssCgmExpc": {},
     "naaccCgmExpc": {},
-    "nfaCgmExpc": {},
+    "nfaCgmExpc": {
+      "M/danglingMok": 1,
+      "M/danglingPara": 1
+    },
     "nhrck": {},
     "nlrc": {
+      "A/danglingArticle": 3,
+      "A/danglingMok": 2,
+      "A/danglingPara": 1,
       "M/citeOrder": 9,
       "M/invalidDate": 4,
       "M/repeatedWord": 1
     },
-    "npaCgmExpc": {},
+    "npaCgmExpc": {
+      "A/danglingArticle": 1
+    },
     "ntsCgmExpc": {},
     "oclt": {},
     "okaCgmExpc": {},
@@ -584,16 +509,16 @@
     },
     "oneview": {},
     "ordin": {
-      "A/danglingAnnex": 119221,
-      "A/danglingArticle": 5024,
-      "A/danglingItem": 6092,
-      "A/danglingMok": 2432,
-      "A/danglingPara": 6120,
-      "A/deletedArticle": 3018,
-      "A/deletedPara": 350,
+      "A/danglingAnnex": 5132,
+      "A/danglingArticle": 5026,
+      "A/danglingItem": 6105,
+      "A/danglingMok": 2440,
+      "A/danglingPara": 6135,
+      "A/deletedArticle": 3020,
+      "A/deletedPara": 351,
       "A/duplicateArticle": 569,
       "M/citeOrder": 150,
-      "M/danglingAnnex": 1321,
+      "M/danglingAnnex": 29588,
       "M/danglingArticle": 44,
       "M/danglingItem": 81,
       "M/danglingMok": 33,
@@ -610,29 +535,35 @@
       "M/repeatedWord": 22
     },
     "ordinbyl": {
-      "A/danglingArticle": 28273,
-      "A/danglingPara": 9,
+      "A/danglingArticle": 94,
+      "A/danglingItem": 49,
+      "A/danglingMok": 36,
+      "A/danglingPara": 207,
+      "A/deletedArticle": 37,
+      "A/deletedPara": 28,
       "M/citeOrder": 20,
-      "M/danglingArticle": 430,
+      "M/danglingArticle": 2,
+      "M/danglingItem": 2,
+      "M/danglingPara": 1,
       "M/deletedArticle": 1,
       "M/invalidDate": 1,
       "M/repeatedWord": 13
     },
     "pi": {
-      "A/danglingAnnex": 421,
-      "A/danglingArticle": 662,
-      "A/danglingItem": 332,
-      "A/danglingMok": 358,
-      "A/danglingPara": 570,
+      "A/danglingAnnex": 410,
+      "A/danglingArticle": 657,
+      "A/danglingItem": 331,
+      "A/danglingMok": 354,
+      "A/danglingPara": 567,
       "A/deletedArticle": 76,
-      "A/deletedPara": 40,
+      "A/deletedPara": 38,
       "A/duplicateArticle": 1,
-      "M/citeOrder": 14,
+      "M/citeOrder": 13,
       "M/deletedArticle": 1,
-      "M/effectiveDate": 74,
+      "M/effectiveDate": 73,
       "M/invalidDate": 4,
       "M/itemJump": 160,
-      "M/paraJump": 259,
+      "M/paraJump": 255,
       "M/repeatedWord": 7
     },
     "ppc": {
@@ -642,44 +573,44 @@
     "prec": {
       "A/danglingArticle": 1,
       "A/danglingPara": 1,
-      "A/deletedArticle": 5,
+      "A/deletedArticle": 1,
       "M/citeOrder": 24,
       "M/invalidDate": 7,
       "M/repeatedWord": 3
     },
     "public": {
-      "A/danglingAnnex": 647,
-      "A/danglingArticle": 795,
-      "A/danglingItem": 728,
+      "A/danglingAnnex": 639,
+      "A/danglingArticle": 555,
+      "A/danglingItem": 574,
       "A/danglingMok": 33,
-      "A/danglingPara": 1685,
-      "A/deletedArticle": 64,
+      "A/danglingPara": 1333,
+      "A/deletedArticle": 60,
       "A/deletedPara": 20,
       "A/duplicateArticle": 38,
       "M/citeOrder": 3,
       "M/danglingArticle": 1,
       "M/danglingPara": 2,
       "M/deletedArticle": 2,
-      "M/effectiveDate": 19,
-      "M/itemJump": 846,
+      "M/effectiveDate": 18,
+      "M/itemJump": 843,
       "M/paraJump": 1266,
       "M/repeatedWord": 1
     },
     "rdaCgmExpc": {},
     "school": {
-      "A/danglingAnnex": 876,
-      "A/danglingArticle": 510,
-      "A/danglingItem": 206,
+      "A/danglingAnnex": 863,
+      "A/danglingArticle": 485,
+      "A/danglingItem": 203,
       "A/danglingMok": 74,
-      "A/danglingPara": 302,
+      "A/danglingPara": 293,
       "A/deletedArticle": 69,
       "A/deletedPara": 13,
       "A/duplicateArticle": 10,
       "M/citeOrder": 3,
-      "M/danglingPara": 4,
-      "M/effectiveDate": 281,
-      "M/itemJump": 589,
-      "M/paraJump": 472,
+      "M/danglingPara": 3,
+      "M/effectiveDate": 278,
+      "M/itemJump": 571,
+      "M/paraJump": 466,
       "M/repeatedWord": 1
     },
     "sfc": {},
@@ -687,18 +618,17 @@
       "M/citeOrder": 8
     },
     "thdCmp_deleg": {
-      "M/citeOrder": 5
+      "M/citeOrder": 34
     },
     "trty": {
-      "M/citeOrder": 3,
+      "M/citeOrder": 2,
       "M/invalidDate": 2,
-      "M/paraJump": 736,
+      "M/paraJump": 740,
       "M/repeatedWord": 2
     },
     "ttSpecialDecc": {
       "A/danglingItem": 1,
       "A/danglingMok": 1,
-      "A/danglingPara": 1,
       "M/citeOrder": 1,
       "M/invalidDate": 8,
       "M/repeatedWord": 4
@@ -711,63 +641,72 @@
     "danglingMok:009219:제9조": true,
     "danglingPara:008237:제5조": true,
     "danglingPara:32868:제20조의4": true,
+    "unconstitutionalInForce:001124:제6조": true,
+    "unconstitutionalInForce:001416:제54조의2": true,
+    "unconstitutionalInForce:001692:제269조": true,
+    "unconstitutionalInForce:001706:제815조": true,
+    "권한충돌:2020234:제6조": true,
+    "권한충돌:2111353:제5조": true,
+    "권한충돌:2157027:제7조": false,
     "권한충돌:85501:제5조": true,
+    "의무-금지:003263:제7조": true,
     "정의불일치:2000984:제2조:공직자": true,
     "정의불일치:2028155:제2조:급수공사": true,
     "정의불일치:2030399:제2조:마을대표자": true,
     "정의불일치:2083810:제2조:CS강사": true,
     "정의불일치:45829:제11조:재심의": true,
-    "정의불일치:54332:제2조:의무기록": true
+    "정의불일치:54332:제2조:의무기록": true,
+    "허용-금지:002421:제243조의2": true
   },
   "levels": {
     "acr": {
       "9": {
-        "fail": 47,
-        "ok": 1668
+        "fail": 1,
+        "ok": 1731
       }
     },
     "acrSpecialDecc": {
       "9": {
-        "fail": 1,
-        "ok": 265
+        "fail": 0,
+        "ok": 266
       }
     },
     "adapSpecialDecc": {
       "9": {
-        "fail": 202,
-        "ok": 242
+        "fail": 0,
+        "ok": 444
       }
     },
     "admbyl": {
       "4": {
-        "fail": 6573,
-        "ok": 416630
+        "fail": 504,
+        "ok": 425783
       }
     },
     "admrulOldAndNew": {},
     "baiPvcs": {
       "9": {
-        "fail": 150,
-        "ok": 433
+        "fail": 0,
+        "ok": 761
       }
     },
     "dapaCgmExpc": {
       "9": {
-        "fail": 142,
-        "ok": 5280
+        "fail": 3,
+        "ok": 5423
       }
     },
     "decc": {
       "9": {
-        "fail": 836,
-        "ok": 91304
+        "fail": 26,
+        "ok": 93237
       }
     },
     "delHst": {},
     "detc": {
       "9": {
-        "fail": 617,
-        "ok": 104010
+        "fail": 34,
+        "ok": 104929
       }
     },
     "dlytrm": {},
@@ -785,16 +724,16 @@
         "ok": 404
       },
       "1": {
-        "fail": 686,
-        "ok": 452794
+        "fail": 142,
+        "ok": 453392
       },
       "2": {
-        "fail": 673,
-        "ok": 405596
+        "fail": 167,
+        "ok": 406125
       },
       "3": {
-        "fail": 484,
-        "ok": 297442
+        "fail": 133,
+        "ok": 297830
       },
       "4": {
         "fail": 1,
@@ -808,16 +747,16 @@
     "eflaw_history": {},
     "eflaw_upcoming": {
       "1": {
-        "fail": 336,
-        "ok": 194320
+        "fail": 260,
+        "ok": 376013
       },
       "2": {
-        "fail": 245,
-        "ok": 48825
+        "fail": 211,
+        "ok": 82893
       },
       "3": {
-        "fail": 100,
-        "ok": 38782
+        "fail": 40,
+        "ok": 49701
       }
     },
     "eiac": {
@@ -829,86 +768,86 @@
     "elaw": {},
     "expc": {
       "9": {
-        "fail": 40,
-        "ok": 11785
+        "fail": 7,
+        "ok": 11820
       }
     },
     "fsc": {
       "9": {
-        "fail": 542,
-        "ok": 253
+        "fail": 0,
+        "ok": 837
       }
     },
     "ftc": {
       "9": {
-        "fail": 9530,
-        "ok": 30401
+        "fail": 16,
+        "ok": 40017
       }
     },
     "iaciac": {
       "9": {
-        "fail": 36,
-        "ok": 2827
+        "fail": 0,
+        "ok": 2891
       }
     },
     "kcc": {
       "9": {
-        "fail": 2140,
-        "ok": 6094
+        "fail": 0,
+        "ok": 8241
       }
     },
     "kcgCgmExpc": {
       "9": {
-        "fail": 8,
-        "ok": 58
+        "fail": 0,
+        "ok": 66
       }
     },
     "kcsCgmExpc": {
       "9": {
-        "fail": 365,
-        "ok": 3593
+        "fail": 3,
+        "ok": 4001
       }
     },
     "kdcaCgmExpc": {
       "9": {
-        "fail": 2,
-        "ok": 13
+        "fail": 0,
+        "ok": 25
       }
     },
     "kfsCgmExpc": {
       "9": {
-        "fail": 343,
-        "ok": 5562
+        "fail": 5,
+        "ok": 6023
       }
     },
     "khsCgmExpc": {
       "9": {
-        "fail": 186,
-        "ok": 4894
+        "fail": 3,
+        "ok": 5150
       }
     },
     "kipoCgmExpc": {
       "9": {
-        "fail": 267,
-        "ok": 3823
+        "fail": 12,
+        "ok": 4270
       }
     },
     "kmaCgmExpc": {
       "9": {
-        "fail": 72,
-        "ok": 719
+        "fail": 0,
+        "ok": 813
       }
     },
     "kmstSpecialDecc": {
       "9": {
-        "fail": 39,
-        "ok": 37240
+        "fail": 1,
+        "ok": 37270
       }
     },
     "kostatCgmExpc": {
       "9": {
-        "fail": 1,
-        "ok": 28
+        "fail": 0,
+        "ok": 29
       }
     },
     "law": {
@@ -917,38 +856,38 @@
         "ok": 404
       },
       "1": {
-        "fail": 1133,
-        "ok": 454435
+        "fail": 141,
+        "ok": 441540
       },
       "2": {
-        "fail": 674,
-        "ok": 403419
+        "fail": 167,
+        "ok": 403949
       },
       "3": {
-        "fail": 476,
-        "ok": 294885
+        "fail": 129,
+        "ok": 295269
       },
       "4": {
-        "fail": 9809,
-        "ok": 1468011
+        "fail": 2663,
+        "ok": 1489140
       },
       "6": {
-        "fail": 71,
-        "ok": 19739
+        "fail": 18,
+        "ok": 19786
       }
     },
     "licbyl": {
       "1": {
-        "fail": 6,
-        "ok": 276
+        "fail": 1,
+        "ok": 281
       },
       "2": {
-        "fail": 496,
-        "ok": 22100
+        "fail": 98,
+        "ok": 22440
       },
       "3": {
-        "fail": 4200,
-        "ok": 117508
+        "fail": 194,
+        "ok": 118736
       },
       "6": {
         "fail": 0,
@@ -967,129 +906,129 @@
     "lstrmRltJo": {},
     "mafraCgmExpc": {
       "9": {
-        "fail": 188,
-        "ok": 1121
+        "fail": 1,
+        "ok": 1328
       }
     },
     "mcstCgmExpc": {
       "9": {
-        "fail": 11,
-        "ok": 139
+        "fail": 0,
+        "ok": 152
       }
     },
     "meCgmExpc": {
       "9": {
-        "fail": 119,
-        "ok": 4438
+        "fail": 11,
+        "ok": 4573
       }
     },
     "mfdsCgmExpc": {
       "9": {
-        "fail": 1767,
-        "ok": 23276
+        "fail": 22,
+        "ok": 25296
       }
     },
     "mmaCgmExpc": {
       "9": {
-        "fail": 93,
-        "ok": 570
+        "fail": 0,
+        "ok": 660
       }
     },
     "mndCgmExpc": {
       "9": {
-        "fail": 128,
-        "ok": 1997
+        "fail": 1,
+        "ok": 2137
       }
     },
     "moeCgmExpc": {
       "9": {
-        "fail": 42,
-        "ok": 1050
+        "fail": 0,
+        "ok": 1094
       }
     },
     "moefCgmExpc": {},
     "moelCgmExpc": {
       "9": {
-        "fail": 2232,
-        "ok": 34367
+        "fail": 38,
+        "ok": 38003
       }
     },
     "mofCgmExpc": {
       "9": {
-        "fail": 1075,
-        "ok": 4840
+        "fail": 4,
+        "ok": 5975
       }
     },
     "mofaCgmExpc": {
       "9": {
-        "fail": 32,
-        "ok": 588
+        "fail": 2,
+        "ok": 620
       }
     },
     "mogefCgmExpc": {
       "9": {
-        "fail": 89,
-        "ok": 227
+        "fail": 0,
+        "ok": 331
       }
     },
     "mohwCgmExpc": {
       "9": {
-        "fail": 237,
-        "ok": 5567
+        "fail": 14,
+        "ok": 5836
       }
     },
     "moisCgmExpc": {
       "9": {
-        "fail": 321,
-        "ok": 7607
+        "fail": 6,
+        "ok": 7976
       }
     },
     "mojCgmExpc": {
       "9": {
-        "fail": 46,
-        "ok": 2560
+        "fail": 1,
+        "ok": 2640
       }
     },
     "molegCgmExpc": {
       "9": {
-        "fail": 8,
-        "ok": 267
+        "fail": 0,
+        "ok": 275
       }
     },
     "molitCgmExpc": {
       "9": {
-        "fail": 2428,
-        "ok": 25147
+        "fail": 36,
+        "ok": 27782
       }
     },
     "motieCgmExpc": {
       "9": {
-        "fail": 220,
-        "ok": 2734
+        "fail": 1,
+        "ok": 2969
       }
     },
     "mouCgmExpc": {
       "9": {
-        "fail": 16,
-        "ok": 681
+        "fail": 0,
+        "ok": 697
       }
     },
     "mpmCgmExpc": {
       "9": {
-        "fail": 129,
-        "ok": 621
+        "fail": 1,
+        "ok": 752
       }
     },
     "mpvaCgmExpc": {
       "9": {
-        "fail": 213,
-        "ok": 3037
+        "fail": 27,
+        "ok": 3290
       }
     },
     "msitCgmExpc": {
       "9": {
-        "fail": 115,
-        "ok": 1817
+        "fail": 5,
+        "ok": 2001
       }
     },
     "mssCgmExpc": {
@@ -1100,32 +1039,32 @@
     },
     "naaccCgmExpc": {
       "9": {
-        "fail": 5,
-        "ok": 122
+        "fail": 0,
+        "ok": 125
       }
     },
     "nfaCgmExpc": {
       "9": {
-        "fail": 126,
-        "ok": 2540
+        "fail": 6,
+        "ok": 2660
       }
     },
     "nhrck": {
       "9": {
-        "fail": 2946,
-        "ok": 17002
+        "fail": 4,
+        "ok": 21274
       }
     },
     "nlrc": {
       "9": {
-        "fail": 5550,
-        "ok": 169517
+        "fail": 28,
+        "ok": 179978
       }
     },
     "npaCgmExpc": {
       "9": {
-        "fail": 525,
-        "ok": 4548
+        "fail": 6,
+        "ok": 5138
       }
     },
     "ntsCgmExpc": {},
@@ -1137,600 +1076,1782 @@
     },
     "okaCgmExpc": {
       "9": {
-        "fail": 1,
-        "ok": 38
+        "fail": 0,
+        "ok": 39
       }
     },
     "oldAndNew": {},
     "oneview": {},
     "ordin": {
       "5": {
-        "fail": 36673,
-        "ok": 6700364
+        "fail": 2835,
+        "ok": 6725255
       },
       "6": {
-        "fail": 11174,
-        "ok": 1700556
+        "fail": 1118,
+        "ok": 1707755
       }
     },
     "ordinbyl": {
       "5": {
-        "fail": 48,
-        "ok": 3194
+        "fail": 1,
+        "ok": 3239
       },
       "6": {
-        "fail": 364,
-        "ok": 18555
+        "fail": 28,
+        "ok": 18994
       }
     },
     "pi": {
       "4": {
-        "fail": 2222,
-        "ok": 563004
+        "fail": 630,
+        "ok": 553517
       }
     },
     "ppc": {
       "9": {
-        "fail": 2701,
-        "ok": 13248
+        "fail": 0,
+        "ok": 15952
       }
     },
     "ppsCgmExpc": {
       "9": {
-        "fail": 106,
-        "ok": 13527
+        "fail": 4,
+        "ok": 13654
       }
     },
     "prec": {
       "9": {
-        "fail": 13801,
-        "ok": 624200
+        "fail": 192,
+        "ok": 648555
       }
     },
     "public": {
       "4": {
-        "fail": 3600,
-        "ok": 426858
+        "fail": 369,
+        "ok": 427943
       }
     },
     "rdaCgmExpc": {
       "9": {
-        "fail": 30,
-        "ok": 592
+        "fail": 0,
+        "ok": 628
       }
     },
     "school": {
       "4": {
-        "fail": 3432,
-        "ok": 400968
+        "fail": 188,
+        "ok": 387384
       }
     },
     "sfc": {
       "9": {
-        "fail": 755,
-        "ok": 177
+        "fail": 0,
+        "ok": 1017
       }
     },
     "thdCmp_cite": {},
     "thdCmp_deleg": {},
     "trty": {
       "1": {
-        "fail": 5813,
-        "ok": 164883
+        "fail": 885,
+        "ok": 168800
       }
     },
     "ttSpecialDecc": {
       "9": {
-        "fail": 26229,
-        "ok": 336038
+        "fail": 134,
+        "ok": 360111
       }
     }
   },
+  "samples": {
+    "admbyl": [
+      {
+        "art": "별표 2 문단 16",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "(계약예규) 입찰참가자격사전심사요령 별표·서식",
+        "quote": "발생한 법령 위반사항에 한하며, 해당공사의 발주기관(「조달사업에 관한 법률」 제5조의2에 따라 조달청장에게 계약을 의뢰하는 공사에 대하여는",
+        "source": "fault",
+        "summary": "「조달사업에 관한 법률」 제5조의2는 없다"
+      },
+      {
+        "art": "별표 2 문단 61",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "(계약예규) 공사계약 종합심사낙찰제 심사기준 별표·서식",
+        "quote": "「신용정보의 이용 및 보호에 관한 법률」제4조제1항제1호 또는「자본시장과 금융투자업에 관한 법률」제9조제26항",
+        "source": "fault",
+        "summary": "제4조 제1항에는 제1호가 없다"
+      },
+      {
+        "art": "별표 1",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "가축전염병 병원체 등 수의생명자원 관리규정 별표·서식",
+        "quote": "특별관리병원체 목록(제2조제2호가목 관련)",
+        "source": "fault",
+        "summary": "제2조 제2호에는 가목이 없다"
+      },
+      {
+        "art": "별표 2 문단 80",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "(계약예규) 공사계약 종합심사낙찰제 심사기준 별표·서식",
+        "quote": "업안전보건관리비 사용 관련 위반 건수는 최근 1년동안 「산업안전보건법」 제30조제3항에 따른 산업안전보건관리비 사용의무를 위반하여 목적 외",
+        "source": "fault",
+        "summary": "제30조에는 제3항이 없다 (항 2개)"
+      },
+      {
+        "art": "별표 5 문단 25",
+        "grade": "A",
+        "kind": "deletedArticle",
+        "law": "(농림축산식품부) 농림수산식품투자모태조합 및 농림수산식품투자조합의 운용 등에 관한 기본규정 별표·서식",
+        "quote": "”이라 함은 자본시장과 금융투자업에 관한 법률 시행령 제8조에서 규정하고 있는 특수관계인을 말한다.",
+        "source": "fault",
+        "summary": "「자본시장과 금융투자업에 관한 법률 시행령」 제8조는 삭제되었다"
+      }
+    ],
+    "admrulOldAndNew": [
+      {
+        "art": "구조문 23 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "(기후에너지환경부) 온실가스 배출권의 거래에 관한 고시 행정규칙 신구법 비교",
+        "quote": "⑦ 제4항에도 불구하고 제7조제3항제4조에 따른 착오거래정정계정의 경우 보유한도를 설정하지 아",
+        "source": "fault",
+        "summary": "인용 '제7조제3항제4조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "구조문 28 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "건설엔지니어링 및 시공 평가지침 행정규칙 신구법 비교",
+        "quote": "정」(대통령 훈령 334호)에 따라 이 고시에 대하여 2021년 6월 31일 기준으로 매 3년이 되는 시점(매 3년째의 12월 3",
+        "source": "fault",
+        "summary": "날짜 '2021년 6월 31일'은 달력에 없다(6월은 30일까지)"
+      },
+      {
+        "art": "구조문 11 문단 1",
+        "grade": "M",
+        "kind": "repeatedWord",
+        "law": "(국립수산물품질관리원) 신약 등의 재심사 기준 행정규칙 신구법 비교",
+        "quote": "9. “실태조사”란 국립수산과학원장 이 이 기준과 조사계획서에 따라 시판 후 조사가 실시되었는지",
+        "source": "fault",
+        "summary": "같은 어절 '이'가 잇달아 나온다"
+      },
+      {
+        "art": "구조문 18 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "기상관측자료의 품질관리를 위한 기술기준 행정규칙 신구법 비교",
+        "quote": "⑤ 제2호제5호 에 대한 기술기준은 다음 각 호와 같다.",
+        "source": "fault",
+        "summary": "인용 '제2호제5호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "구조문 1 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "경찰청 감사 규칙 행정규칙 신구법 비교",
+        "quote": "후의 법령이나 현실 여건의 변화 등을 검토하여야 하는 2024년 4월 31일까지 효력을 가진다.",
+        "source": "fault",
+        "summary": "날짜 '2024년 4월 31일'은 달력에 없다(4월은 30일까지)"
+      }
+    ],
+    "dapaCgmExpc": [
+      {
+        "art": "회답 문단 3",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "방위사업청 법령해석 3038569",
+        "quote": "민원인께서 질의하신 것과 같이 「방위사업법 시행령」 제71조제2항제2호나목에서 형상통제 처리를 기품원에 위탁하여 「표준화 업무규",
+        "source": "fault",
+        "summary": "제71조 제2항 제2호에는 나목이 없다"
+      },
+      {
+        "art": "회답 문단 2",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "방위사업청 법령해석 3038595",
+        "quote": "「표준화 업무규정」 제18조제1항제1호다목에서의 비용에는 재료비, 인건비 등 모든 비용을 포함한",
+        "source": "fault",
+        "summary": "제18조 제1항 제1호에는 다목이 없다"
+      }
+    ],
+    "decc": [
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "행정심판례 2014-3477",
+        "quote": "수 없다고 할 수 있으므로 이 사건 정보가 정보공개법 제9조제1항제6조 및 제7호에 해당한다고 볼 수 없다. 4) 따라서 관",
+        "source": "fault",
+        "summary": "인용 '제9조제1항제6조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "행정심판례 1997-01317",
+        "quote": "아파트 12-110 피청구인 부산지방보훈청장 청구인이 1997. 2. 29. 제기한 심판청구에 대하여 1997년도 제12회 국무총",
+        "source": "fault",
+        "summary": "날짜 '1997. 2. 29.'은 달력에 없다(2월은 28일까지)"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "repeatedWord",
+        "law": "행정심판례 2016-00458",
+        "quote": "갖추지 못했다는 이유로 이 사건 처분을 하였다. 또한 이 이 사건 처분사유를 반박할 만한 객관적이고 구체적인 입증",
+        "source": "fault",
+        "summary": "같은 어절 '이'가 잇달아 나온다"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "행정심판례 2001-02072",
+        "quote": "985번지 ○○아파트 피청구인 광주광역시장 청구인이 2001. 2. 29. 제기한 심판청구에 대하여 2001년도 제15회 국무총",
+        "source": "fault",
+        "summary": "날짜 '2001. 2. 29.'은 달력에 없다(2월은 28일까지)"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "행정심판례 2001-02467",
+        "quote": "-37 ○○타워 7층) 피청구인 중소기업청장 청구인이 2001. 2. 38. 제기한 심판청구에 대하여 2001년도 제17회 국무총",
+        "source": "fault",
+        "summary": "날짜 '2001. 2. 38.'은 달력에 없다(2월은 28일까지)"
+      }
+    ],
+    "detc": [
+      {
+        "art": "결정요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "헌재결정례 2001헌마93",
+        "quote": "1.공무원연금법 제46조 제4항제5항제7항, 제61조의2 제2항, 공무원연금법시행령 제52조의3",
+        "source": "fault",
+        "summary": "인용 '제4항제5항제7항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "주문 문단 2",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "헌재결정례 2008헌가19",
+        "quote": "것), 구 의료법 제25조 제1항 본문의 전단 부분(1975.2. 31. 법률 제2862호로 일부 개정되고 2007. 4. 1",
+        "source": "fault",
+        "summary": "날짜 '1975.2. 31.'은 달력에 없다(2월은 28일까지)"
+      },
+      {
+        "art": "결정요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "헌재결정례 2004헌마924",
+        "quote": "사건 공고는 관광진흥법 제20조, 법시행령 제28조 제2항제4항의 위임에 따라 전년도 외래관광객 유치실적과 카지노업의",
+        "source": "fault",
+        "summary": "인용 '제2항제4항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "결정요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "헌재결정례 2018헌마551",
+        "quote": "22조 제1항 단서 제1호 단서는 고등교육법 제14조 제1항제2항에 따른 교원(이하 ‘대학 교원’이라 한다)의 경우 정",
+        "source": "fault",
+        "summary": "인용 '제1항제2항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "eflaw_current": [
+      {
+        "art": "본문",
+        "grade": "A",
+        "kind": "addendumDangling",
+        "law": "검사와 사법경찰관의 상호협력과 일반적 수사준칙에 관한 규정",
+        "quote": "1. 제3장제6절(제48조부터 제50조까지)의 개정규정: 2027년 2월 5일 2. 제26조의2(법 제244조의2에 따른 영상녹화에 관한 부분은 제외한다), 제38조의2, 제58조…",
+        "source": "fault",
+        "summary": "최근 부칙(20260929)이 가리키는 제38조의2의 개정규정이 본문에 없다"
+      },
+      {
+        "art": "제11조의8 제3항 제1호",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "검사의 보수에 관한 법률 시행령",
+        "quote": "연가보상비: 6월 30일 현재 월봉급액의 86퍼센트(별표 2의 14호봉 이상의 검사는 99퍼센트) × 1/30 × 5일",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별표 2의14"
+      },
+      {
+        "art": "제95조 제1항 제3호",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "5ㆍ18민주유공자예우 및 단체설립에 관한 법률",
+        "quote": "죄, 제285조의 죄 또는 그 미수죄, 제287조부터 제292조까지 및 제294조의 죄, 제297조, 제297조의2,",
+        "source": "fault",
+        "summary": "「5ㆍ18민주유공자예우 및 단체설립에 관한 법률」 제292조는 없다"
+      },
+      {
+        "art": "제24조 제1항 제1호",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "4ㆍ16세월호참사 피해구제 및 지원 등을 위한 특별법 시행령",
+        "quote": "각 호의 학교에 입학한 경우만 지원한다), 제3호 및 제4호에 해당하는 비용",
+        "source": "fault",
+        "summary": "제24조 제1항에는 제4호가 없다"
+      },
+      {
+        "art": "제17조 제2항 제1호",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "고위공무원단 인사규정",
+        "quote": "1. 연구직및지도직규정 별표 2 제1호가목ㆍ나목 또는 제2호가목의 직위",
+        "source": "fault",
+        "summary": "제17조 제2항 제2호에는 가목이 없다"
+      }
+    ],
+    "eflaw_history": [
+      {
+        "art": "본문",
+        "grade": "A",
+        "kind": "addendumDangling",
+        "law": "119구조ㆍ구급에 관한 법률",
+        "quote": "다만, 제12조의3의 개정규정은 공포 후 1년이 경과한 날부터 시행한다",
+        "source": "fault",
+        "summary": "최근 부칙(20210105)이 가리키는 제12조의3의 개정규정이 본문에 없다"
+      },
+      {
+        "art": "제46조 제2호의2",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "「공소청법」 및 「중대범죄수사청 조직 및 운영에 관한 법률」의 제정과 「형사소송법」 개정에 따른 관계 법령의…",
+        "quote": "2의2. 중대범죄수사청장 별지 제1호서식 앞쪽 및 뒤쪽 중 \" \"을 각각 \"",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별지 제1호서식"
+      },
+      {
+        "art": "제12조",
+        "grade": "A",
+        "kind": "duplicateArticle",
+        "law": "각행정기관직제중개정의건",
+        "quote": "",
+        "source": "fault",
+        "summary": "제12조가 2번 나온다"
+      },
+      {
+        "art": "제2조",
+        "grade": "M",
+        "kind": "addendumDateClash",
+        "law": "식품위생법시행령",
+        "quote": "",
+        "source": "fault",
+        "summary": "최근 부칙이 제2조의 개정규정에 시행일을 둘 이상 준다: ['공포후 1년이 경과한 날', '공포후 3년이 경과한 날']"
+      },
+      {
+        "art": "본문",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법",
+        "quote": "제27조제5항 및 제6항, 제28조제2항 및 제5항, 제30조제1항제2호제5호 및 제2항, 제31조제1항, 제38조제2항, 제40조",
+        "source": "fault",
+        "summary": "부칙(20120126): 인용 '제30조제1항제2호제5호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "eflaw_upcoming": [
+      {
+        "art": "본문",
+        "grade": "A",
+        "kind": "addendumDangling",
+        "law": "5ㆍ18민주화운동 등에 관한 특별법",
+        "quote": "<개정 2026.9.29> 1. 제197조의4, 제260조제1항, 제261조, 부칙 제15조제1항 및 부칙 제15조제9항ㆍ제19항ㆍ제36항에 따라 개정되는 법률(제260조제1항의 …",
+        "source": "fault",
+        "summary": "최근 부칙(20260804)이 가리키는 제260조의 개정규정이 본문에 없다"
+      },
+      {
+        "art": "제51조 제1항",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "공공기록물 관리에 관한 법률 시행령",
+        "quote": "제50조제4항에 따른 상태검사 결과에 따라 훼손도가 별표 3의 3등급으로 판정된 기록물 중 보존가치가 높다고 인정되는",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별표 3의3"
+      },
+      {
+        "art": "제25조 제5항 제3호",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "건설산업기본법",
+        "quote": "3. 「산업안전보건법」 제29조제3항을 위반하여 같은 법 제9조의2에 따라 산업재해 발생건수등이 하수급인과 함께 공표된",
+        "source": "fault",
+        "summary": "「산업안전보건법」 제9조의2는 없다"
+      },
+      {
+        "art": "제24조 제1항 제1호",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "4ㆍ16세월호참사 피해구제 및 지원 등을 위한 특별법 시행령",
+        "quote": "각 호의 학교에 입학한 경우만 지원한다), 제3호 및 제4호에 해당하는 비용",
+        "source": "fault",
+        "summary": "제24조 제1항에는 제4호가 없다"
+      },
+      {
+        "art": "제79조 제1항 제1호",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "대기환경보전법 시행규칙",
+        "quote": "지난 자동차: 별표 17 제1호마목부터 아목까지 및 제2호바목부터 아목까지(「도로교통법」에 따른 어린이통학버스의 경",
+        "source": "fault",
+        "summary": "제79조 제1항 제2호에는 바목이 없다"
+      }
+    ],
+    "expc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령해석례 07-0223",
+        "quote": "부가 「학교보건법」상 학교환경위생정화구역 중 같은 법 제5호제1항 및 같은 법 시행령 제3조제1항의 상대정화구역에 위치",
+        "source": "fault",
+        "summary": "인용 '제5호제1항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "kfsCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "산림청 법령해석 2AA-2008-0520068",
+        "quote": "대여하였다고 볼 수 있으므로 「산림기술법」 제12조 제1항제4항에 따라 산림기술자 자격이 취소됨을 알려드린다. >>",
+        "source": "fault",
+        "summary": "인용 '제1항제4항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "산림청 법령해석 377188",
+        "quote": "는 면적이 환경영향평가를 받지 않았다면 환경영향평가법 제22조제3항 및 동법 시행령 제32조 제2항에 의거 환경보전방안을",
+        "source": "fault",
+        "summary": "제22조에는 제3항이 없다 (항 2개) (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "deletedArticle",
+        "law": "산림청 법령해석 413772",
+        "quote": "벌채를 하여야 함(「산림자원법」 제14조제3항) >>「목재의 지속가능한 이용에 관한 법률」 제14조의 규정에 따라 \" \" 등록을 한 자를 「산림자",
+        "source": "fault",
+        "summary": "「목재의 지속가능한 이용에 관한 법률」 제14조는 삭제되었다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "산림청 법령해석 375650",
+        "quote": "고 있다. ○ 한편,「국방·군사시설 사업에 관한 법률」제7조제1항제9조에서는 「산림자원의 조성 및 관리에 관한 법률」제36조",
+        "source": "fault",
+        "summary": "인용 '제7조제1항제9조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "산림청 법령해석 413714",
+        "quote": ". >> 산림청 예규 제597호 수목굴취 및 활용요령 제10조 제1항제1호에 따라 관상수 재배를 위한 포지를 조성하기 위해서는",
+        "source": "fault",
+        "summary": "제10조에는 제1항이 없다 (항 0개) (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      }
+    ],
+    "khsCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "국가유산청 법령해석 2688633",
+        "quote": ", 10억원을 초과하는 경우 35만원 이다.(인지세법 제3조 제1항 제3호) 위의 답변이 도움이 되셨길 바라며, 우리 국가유산청",
+        "source": "fault",
+        "summary": "제3조 제1항에는 제3호가 없다"
+      }
+    ],
+    "kipoCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingItem",
+        "law": "지식재산처 법령해석 6507364",
+        "quote": "로 권리이전등록신청을 할 수 있다(특허권 등의 등록령 제15조 제1항 제1호). 또한 유질계약에 의한 질권의 실행에 따른 권리의",
+        "source": "fault",
+        "summary": "제15조 제1항에는 제1호가 없다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "지식재산처 법령해석 6507406",
+        "quote": "준용), 디자인 보호법 제96조 제3항(디자인보호법 제77조 제5항에서 준용하는 경우를 포함한다)에 따른 권리자간 특별한",
+        "source": "fault",
+        "summary": "제77조에는 제5항이 없다 (항 3개) (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "deletedArticle",
+        "law": "지식재산처 법령해석 6506872",
+        "quote": "처리를 위하여 서류의 내용을 전자화하고 있다(특허법 제217조의2). 특허출원서 등을 전자화한 경우에는 그 전자화된 내",
+        "source": "fault",
+        "summary": "「특허법」 제217조의2는 삭제되었다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "deletedPara",
+        "law": "지식재산처 법령해석 6507166",
+        "quote": "”은 없었던 것으로 무효화된다. 다만, 디자인보호법 제36조 제2항 규정에 의해 다음 어느 하나에 해당할 때에 보정서(보",
+        "source": "fault",
+        "summary": "제36조 제2항은 삭제되었다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "deletedPara",
+        "law": "지식재산처 법령해석 6507512",
+        "quote": "청을 하지 못하는 등의 피해를 방지하기 위하여 상표법 제84조제3항의 규정을 삭제하여 상표권의 존속기간갱신등록신청의 요건",
+        "source": "fault",
+        "summary": "제84조 제3항은 삭제되었다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      }
+    ],
+    "law": [
+      {
+        "art": "본문",
+        "grade": "A",
+        "kind": "addendumDangling",
+        "law": "경제교육지원법",
+        "quote": "가. 제19조제4항, 제23조, 제29조제1항제1호 및 제30조의 개정규정 나. 제12조제2항, 제19조제3항, 제22조 및 제29조제2항 단서의 개정규정(재정경제부장관 및 재정경…",
+        "source": "fault",
+        "summary": "최근 부칙(20251001)이 가리키는 제19조의 개정규정이 본문에 없다"
+      },
+      {
+        "art": "제228조 제3항",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "(경찰청) 의무경찰 관리규칙",
+        "quote": "에 의해 발행담당관은 후급증 및 할인증 발급함에 있어 별지 제83호 서식에 의한 발행대장을 비치하고 기록관리하여야 한다.」",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별지 제83호서식"
+      },
+      {
+        "art": "제13조 제5항",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "(계약예규) 공동계약운용요령",
+        "quote": "면 승인없이 직접 시공하지 않고 하도급한 경우에 법률 제27조제1항제3호 또는 시행령 제76조제2항제2호 가목에 의한 입찰참가",
+        "source": "fault",
+        "summary": "「(계약예규) 공동계약운용요령」 제27조는 없다"
+      },
+      {
+        "art": "제125조 제1항",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "(경찰청) 의무경찰 관리규칙",
+        "quote": "6조제4항제1호의 규정에 의한 휴가자나 영 제31조의 제1항제1호 및 제5호의 규정에 의하여 휴직된 자는 휴직기간중 의",
+        "source": "fault",
+        "summary": "제125조 제1항에는 제1호가 없다"
+      },
+      {
+        "art": "제8조 제3항",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "(계약예규) 공동계약운용요령",
+        "quote": "③ 입찰참가자는 제2항제1호 가목 또는 다목의 공동이행방식을 대신하여 주계약자관리방식으",
+        "source": "fault",
+        "summary": "제8조 제2항 제1호에는 가목이 없다"
+      }
+    ],
+    "licbyl": [
+      {
+        "art": "서식 55의3 문단 2",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행규칙 별표·서식",
+        "quote": "보험료징수 등에 관한 법률 시행령」 제56조의7제4항ㆍ제56조의1 7제2항 및 같은 법 시행규칙 제42조의3제1항, 제",
+        "source": "fault",
+        "summary": "「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」 제56조의1는 없다"
+      },
+      {
+        "art": "서식 36의4 문단 3",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "건강기능식품에 관한 법률 시행규칙 별표·서식",
+        "quote": "품이력추적관리 등록사항 변경신고를 하지 아니하는 자는 「건강기능식품에 관한 법률」 제47조제3항제7호의2에 따라 30 만원의 과태료에 처하게 됩니다.",
+        "source": "fault",
+        "summary": "제47조 제3항에는 제7호의2가 없다"
+      },
+      {
+        "art": "서식 97 문단 8",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "고용보험법 시행규칙 별표·서식",
+        "quote": "「고용보험법 시행령」 제84조제1항마목에 따라, 2025년 7월 1일 이후 구직급여 수급자격",
+        "source": "fault",
+        "summary": "제84조 제1항에는 호 없이 마목이 없다"
+      },
+      {
+        "art": "별표 1",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "간선급행버스체계의 건설 및 운영에 관한 특별법 시행규칙 별표·서식",
+        "quote": "간선급행버스체계 운송사업의 면허기준(제10조제1항 관련)",
+        "source": "fault",
+        "summary": "제10조에는 제1항이 없다 (항 0개)"
+      },
+      {
+        "art": "서식 15 문단 3",
+        "grade": "A",
+        "kind": "deletedArticle",
+        "law": "계량에 관한 법률 시행규칙 별표·서식",
+        "quote": "제19조제3항, 제26조제3항, 제31조제2항 또는 제39조제3항 따라 변경사항을 신고하 려는 경우에는 지정사항의 변경",
+        "source": "fault",
+        "summary": "「계량에 관한 법률 시행규칙」 제39조는 삭제되었다"
+      }
+    ],
+    "lstrm": [
+      {
+        "art": "용어정의 1 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 관리지침에서 정하는 업종",
+        "quote": "박대여업 및 선박관리업 6. 「항만운송사업법 시행령」 제2호제1호가목부터 다목까지의 규정에 따른 행위를 하는 항만용역업 7",
+        "source": "fault",
+        "summary": "인용 '제2호제1호가목'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "용어정의 2 문단 1",
+        "grade": "M",
+        "kind": "repeatedWord",
+        "law": "법령용어 현안대응과제",
+        "quote": "수시로 발생하는 긴급현안 및 및 민원 대응, 신규 사업 발굴을 위한 기획연구, 신규",
+        "source": "fault",
+        "summary": "같은 어절 '및'가 잇달아 나온다"
+      },
+      {
+        "art": "용어정의 1 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 근로자에게 중대한 건강장해가 발생하는 등 고용노동부령으로 정하는 경우",
+        "quote": "자의 치료를 위하여 필요하다고 판단하는 경우 2. 법 제112호제10항제2호에서 제4호까지의 규정에 해당하는 자 또는 기관이 물질",
+        "source": "fault",
+        "summary": "인용 '제112호제10항제2호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "용어정의 1 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 금융위원회가 정하여 고시하는 전매기준에 해당하는 경우",
+        "quote": "에 해당하는 자는 제외한다) (2) 주권상장법인, 영 제10조제3항제12호제13호 및 같은 항 제16호에 해당하는 자 (3) 「중소기업",
+        "source": "fault",
+        "summary": "인용 '제10조제3항제12호제13호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "용어정의 1 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 대통령령이 정하는 목적을 위하여 택지를 취득하는 경우",
+        "quote": "유자 다. 법 제11조제1항제1호·제2호 및 제4호, 제26호제1항제6호 및 제7호, 이조 제3호 내지 제15호의 규정에 의한",
+        "source": "fault",
+        "summary": "인용 '제26호제1항제6호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "lstrmRltJo": [
+      {
+        "art": "용어연계 556 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 조문연계 가공",
+        "quote": "제3조(차산업종사자의 범위) 법 제2호제3호에서 \"대통령령으로 정하는 자\"란 다음 각 호의 어느",
+        "source": "fault",
+        "summary": "인용 '제2호제3호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "용어연계 123 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "법령용어 조문연계 강화",
+        "quote": "조례로 설치 기준을 강화하거나 완화할 수 있다. 가. 2023년 6월 31일까지: 4퍼센트 나. 2023년 7월 1일부터 2024",
+        "source": "fault",
+        "summary": "날짜 '2023년 6월 31일'은 달력에 없다(6월은 30일까지)"
+      },
+      {
+        "art": "용어연계 59 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 조문연계 건강장해",
+        "quote": "자의 치료를 위하여 필요하다고 판단하는 경우 2. 법 제112호제10항제2호에서 제4호까지의 규정에 해당하는 자 또는 기관이 물질",
+        "source": "fault",
+        "summary": "인용 '제112호제10항제2호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "용어연계 1의73 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "법령용어 조문연계 건축물",
+        "quote": "조례로 설치 기준을 강화하거나 완화할 수 있다. 가. 2023년 6월 31일까지: 4퍼센트 나. 2023년 7월 1일부터 2024",
+        "source": "fault",
+        "summary": "날짜 '2023년 6월 31일'은 달력에 없다(6월은 30일까지)"
+      },
+      {
+        "art": "용어연계 639 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법령용어 조문연계 검토",
+        "quote": "\"이라 한다)으로서 총사업비가 60억원(「지방자치법」 제198호제2항제1호에 따른 인구 100만 이상 대도시가 포함된 시ㆍ군ㆍ자",
+        "source": "fault",
+        "summary": "인용 '제198호제2항제1호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "mafraCgmExpc": [
+      {
+        "art": "회답 문단 3",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "농림축산식품부 법령해석 385900",
+        "quote": "양지사업신고를 하고 경영할 수 있으며 「농어촌정비법」 제106조제3호제1호에 따라 「체육시설의 설치ㆍ이용에 관한 법률」에 따른",
+        "source": "fault",
+        "summary": "인용 '제106조제3호제1호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "농림축산식품부 법령해석 385970",
+        "quote": "법」상 농지에 대하여 농지대장을 작성하고, 「농지법」 제49조제49조의2, 「농지법 시행령」 제70조, 「농지법 시행규칙」 제",
+        "source": "fault",
+        "summary": "인용 '제49조제49조의2'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "농림축산식품부 법령해석 농지과-456",
+        "quote": "○ 농지법 제32조제1항제7조 및 같은 법 시행령 제29조제6항제1호에 따라 공공시",
+        "source": "fault",
+        "summary": "인용 '제32조제1항제7조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "mfdsCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "식품의약품안전처 법령해석 2289111",
+        "quote": "는 성분의 표시량 시험방법을 적용하기 어려운 경우에는 「식품등의 표시 또는 광고 실증에 관한 규정」제4조제3호가목에서 정하고 있는 시험절차와 방법에 적합하여야 한다.",
+        "source": "fault",
+        "summary": "제4조 제3호에는 가목이 없다"
+      },
+      {
+        "art": "회답 문단 2",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "식품의약품안전처 법령해석 421560",
+        "quote": "포장일자, 제조번호)를 변경할 수 있으며, 변경 시 「의료기기 통합 정보 관리 등에 관한 규정」제4조제1항에 따라 변경이 있는 날부터 10일 이내에 의료기기통합",
+        "source": "fault",
+        "summary": "제4조에는 제1항이 없다 (항 0개)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "식품의약품안전처 법령해석 2283865",
+        "quote": "될 수 있음을 알려드린다. 「수입식품안전관리 특별법」 제6조제2항제1항에 따라 현지실사를 거부, 방해 또는 기피하는 등 비협",
+        "source": "fault",
+        "summary": "인용 '제6조제2항제1항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingMok",
+        "law": "식품의약품안전처 법령해석 417446",
+        "quote": "「건강기능식품에 관한 법률」 시행령 제2조 제1항 나목에 따른 건강기능식품벤처 제조업은 건강기능식품을 건강기",
+        "source": "fault",
+        "summary": "제2조 제1항에는 호 없이 나목이 없다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "식품의약품안전처 법령해석 2292517",
+        "quote": "고시한 명칭으로 명확하게 표시하여야 한다. 참고로, 「식품등의 부당한 표시 또는 광고의 내용 기준」제2조제3호차목에 따라 다음의 어느 하나에 해당하는 식품등이 천연,",
+        "source": "fault",
+        "summary": "제2조 제3호에는 차목이 없다"
+      }
+    ],
+    "mndCgmExpc": [
+      {
+        "art": "회답 문단 2",
+        "grade": "C",
+        "kind": "권한 충돌",
+        "law": "국방부 법령해석 법제33010-2272",
+        "quote": "환자가 국가배상을 신청하여 국가로부터 배상을 받은 경우 군의관이 고의나 중과실에 기하여 손해를 배상시킨 사실이 인정되면 국가는 군의관에게 구상권을 행사할 수 있음",
+        "source": "conflict",
+        "summary": "같은 문서: 주체 '국가', 행위 '구상권 행사' (허용 vs 무권한)"
+      }
+    ],
+    "moeCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "교육부 법령해석 2304883",
+        "quote": "「국가기술자격법 시행령」 제10조제2항에 따라 국가기술자격 종목별 관련학과의 졸업자 또는 졸",
+        "source": "fault",
+        "summary": "제10조에는 제2항이 없다 (항 0개)"
+      }
+    ],
+    "moelCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "고용노동부 법령해석 18360",
+        "quote": "등록 및 평가 등에 관한 법률」상 유해화학물질과 동법 제10조제2조제1항에 따른 화학물질임을 알려드린다. 「화학물질의 분류·표",
+        "source": "fault",
+        "summary": "인용 '제10조제2조제1항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "고용노동부 법령해석 고용차별개선과-568",
+        "quote": "「근로기준법」 제2조제1항제7조에서 “소정근로시간”이란 법정 근로시간의 범위에서 근로",
+        "source": "fault",
+        "summary": "인용 '제2조제1항제7조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "고용노동부 법령해석 고용차별개선정책과-330",
+        "quote": "6~10시간 정도 출강할 경우, 「기간제법 시행령」 제3조제3항제6항을 적용함에 있어 동 근로자의 소정근로시간 산정은 주근",
+        "source": "fault",
+        "summary": "인용 '제3조제3항제6항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "고용노동부 법령해석 고용차별개선정책과-904",
+        "quote": "「기간제법」 제4조제1항제4조는 “「고령자고용촉진법」 제2조제1호의 규정에 의한 고",
+        "source": "fault",
+        "summary": "인용 '제4조제1항제4조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "고용노동부 법령해석 근로개선정책과-4338",
+        "quote": "로 나눈 금액을 말하며, 상기의 ‘임금’이란 같은 법 제2조제1항제5조의 규정에 따라 사용자가 근로의 대가로 근로자에게 임금",
+        "source": "fault",
+        "summary": "인용 '제2조제1항제5조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "mofCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "deletedArticle",
+        "law": "해양수산부 법령해석 2752937",
+        "quote": "○「선박안전 조업규칙」제21조의 규정은 특정해역 내의 어로 제한에 관한 규정으로 1",
+        "source": "fault",
+        "summary": "「선박안전 조업규칙」 제21조는 삭제되었다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "deletedArticle",
+        "law": "해양수산부 법령해석 360808",
+        "quote": "○「선박안전 조업규칙」제21조의 규정은 특정해역 내의 어로 제한에 관한 규정으로 1",
+        "source": "fault",
+        "summary": "「선박안전 조업규칙」 제21조는 삭제되었다"
+      }
+    ],
+    "mogefCgmExpc": [
+      {
+        "art": "회답 문단 4",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "성평등가족부 법령해석 2967067",
+        "quote": "법 제8조, 제8조의2, 제11조제1항제4항, 제14조 및 제15조의 범죄: 100만원",
+        "source": "fault",
+        "summary": "인용 '제11조제1항제4항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "mohwCgmExpc": [
+      {
+        "art": "회답 문단 2",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "보건복지부 법령해석 384594",
+        "quote": "대상이 되며, 고의로 신고하지 않는 경우에는 동 법 제49조제1조에 따라 부정수급으로 처벌의 대상이 될 수 있다.",
+        "source": "fault",
+        "summary": "인용 '제49조제1조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingItem",
+        "law": "보건복지부 법령해석 371900",
+        "quote": "긴급복지지원법 시행령 제7조제1항제4호에 따라 기초연금, 장애수당, 기초생계비 등 정기적으로",
+        "source": "fault",
+        "summary": "제7조 제1항에는 제4호가 없다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "보건복지부 법령해석 376508",
+        "quote": "행하지 않았을 경우 .사회복지사업법. 제26조제2항, 제3항 또는 제6항에 의거하여 법인의 설립 취소까지 행할 수",
+        "source": "fault",
+        "summary": "제26조에는 제3항이 없다 (항 2개) (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "보건복지부 법령해석 457880",
+        "quote": "「식품위생법 시행령」 제21조제8조에 따르면 휴게음식점영업은 주로 다류, 아이스크림류 등",
+        "source": "fault",
+        "summary": "인용 '제21조제8조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "보건복지부 법령해석 458414",
+        "quote": "따라 집단급식소를 설치·운영 하여야 하는 ‘ ’는 「학교보건법」 제2조제2항에 명시된 바와 같이 유아교 육법에 따라 설립된 유치원",
+        "source": "fault",
+        "summary": "제2조에는 제2항이 없다 (항 1개) (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      }
+    ],
+    "moisCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "행정안전부 법령해석 3049217",
+        "quote": "대하여 취득세 중과세 예외를 적용할 수 있음. 이때 「지방세법」 제28조의2 제8호 나목 6)에 따른 5년 이내 판매 요건은 신축한 주택의 판",
+        "source": "fault",
+        "summary": "「지방세법」 제28조의2는 없다"
+      },
+      {
+        "art": "회답 문단 3",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "행정안전부 법령해석 2726813",
+        "quote": "산정에서 제외되는 주택의 범위를 규정하고 있으며, - 같은 조 제1항제8호에상속을 원인으로 취득한 주택으로서 과세기준일 현재 상",
+        "source": "fault",
+        "summary": "제7조 제1항에는 제8호가 없다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "행정안전부 법령해석 279030",
+        "quote": "명시되어 있지 않은 점 등에 비추어 볼때, 행정사법 제2조제1호제5항의 “청구 등의 대리”에 행정심판의 청구 대리는 포함되",
+        "source": "fault",
+        "summary": "인용 '제2조제1호제5항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingItem",
+        "law": "행정안전부 법령해석 318680",
+        "quote": "인이 재결의 취지에 따른 처분을 하지 아니할 경우에는 「행정심판법」 제4조제3호의 규정에 의하여 의무이행심판을 제기할 수 있음",
+        "source": "fault",
+        "summary": "제4조에는 제3호가 없다 (회신일 미상·등록일시 20250119 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "행정안전부 법령해석 279030",
+        "quote": "(질의) 행정심판청구와 관련하여 행정사가 행정심판법 제14조제1항제4호의 “",
+        "source": "fault",
+        "summary": "제14조에는 제1항이 없다 (항 0개) (회신일 미상·등록일시 20250119 기준 기계적 신호)"
+      }
+    ],
+    "mojCgmExpc": [
+      {
+        "art": "회답 문단 3",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "법무부 법령해석 381474",
+        "quote": "관하여 협의에 의해 정하여야 한다(「민법」 제837조 제1항제2항제2호, 제843조) . 이때 양육비에 관한 부모의 협의가",
+        "source": "fault",
+        "summary": "인용 '제1항제2항제2호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "molitCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "국토교통부 법령해석 2380919",
+        "quote": "으로 5축상태로 통과하였다 해도 차량의 운행제한 규정 제22조의1에 의거 처벌대상이 될 수 있음 ㅇ 기타 궁금하신 사항",
+        "source": "fault",
+        "summary": "「차량의 운행제한 규정」 제22조의1는 없다"
+      },
+      {
+        "art": "회답 문단 2",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "국토교통부 법령해석 2292111",
+        "quote": "ㅇ 공공발주사업에 대한 건축사의 업무범위와 대가기준 제5조제1호마목 및 제13조제1호 관련(분리발주 시 20% 증액 관련",
+        "source": "fault",
+        "summary": "제5조 제1호에는 마목이 없다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "deletedPara",
+        "law": "국토교통부 법령해석 2380973",
+        "quote": "감사드린다. 공공기관의 정보공개에 관한 법률 시행령 제6조 제3항 정보공개시스템을 통하여 정보공개를 청구하였더라도 「공",
+        "source": "fault",
+        "summary": "제6조 제3항은 삭제되었다"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "국토교통부 법령해석 2285161",
+        "quote": "「도로법」 제23조제2항제3조에 따라 시 관할구역의 동 지역에 있는 일반국도 및 지",
+        "source": "fault",
+        "summary": "인용 '제23조제2항제3조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "회답 문단 2",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "국토교통부 법령해석 2292129",
+        "quote": "귀하의 질의내용은 다음에 관한 것으로 이해된다. ㅇ 「공공발주사업에 대한 건축사의 업무범위와 대가기준」 제5조제1호라목15) BF 인증 관련 설계업무 대가 산정 방법",
+        "source": "fault",
+        "summary": "제5조 제1호에는 라목이 없다"
+      }
+    ],
+    "motieCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingItem",
+        "law": "산업통상부 법령해석 392472",
+        "quote": "자실적으로 인정할 수 있는지에 관하여는, 광업법시행령 제38조제2항제1호 및 위지침 제5조제2항의 규정에서 정한 투자실적의 인",
+        "source": "fault",
+        "summary": "제38조 제2항에는 제1호가 없다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "deletedArticle",
+        "law": "산업통상부 법령해석 390210",
+        "quote": "자의 사업개시에 대하여 기업활동규제완화에관한특별조치법 제59조 제3항의 규정에 의거 조광권을 설정등록한 조광권자는 당해 조",
+        "source": "fault",
+        "summary": "「기업활동 규제완화에 관한 특별조치법」 제59조는 삭제되었다 (회신일 미상·등록일시 20251124 기준 기계적 신호)"
+      }
+    ],
+    "nfaCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingMok",
+        "law": "소방청 법령해석 2657919",
+        "quote": "는 ‘ ’ 설치 대상에 해당하며, 「소화기구 및 자동소화장치의 화재안전성능기준(NFPC 101)」 제3조제4호 나목에서 정한 ‘ ’ 중",
+        "source": "fault",
+        "summary": "제3조 제4호에는 나목이 없다 (회신일 미상·등록일시 20260615 기준 기계적 신호)"
+      },
+      {
+        "art": "회답 문단 1",
+        "grade": "M",
+        "kind": "danglingPara",
+        "law": "소방청 법령해석 2657269",
+        "quote": "소방안전관리자는 「화재의 예방 및 안전관리에 관한 법률」 제25조 제5항에 따라 소방 안전관리자 업무를 하여야 한다. 소방안전",
+        "source": "fault",
+        "summary": "제25조에는 제5항이 없다 (항 3개) (회신일 미상·등록일시 20260615 기준 기계적 신호)"
+      }
+    ],
+    "nlrc": [
+      {
+        "art": "결정요지 문단 1",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "노동위원회 판정례 2022부해OOO",
+        "quote": "기하였으므로 근로기준법 제28조제2항 및 노동위원회법 제40조에서 규정한 제척기간인 3개월을 도과하였다.",
+        "source": "fault",
+        "summary": "「노동위원회법」 제40조는 없다"
+      },
+      {
+        "art": "결정요지 문단 1",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "노동위원회 판정례 2025부해OOO",
+        "quote": "<제척기간 도과 여부> 노동위원회규칙 제40조제4호다목 징계 재심절차를 거친 경우에는 원처분일을 기산일로 하",
+        "source": "fault",
+        "summary": "제40조 제4호에는 다목이 없다"
+      },
+      {
+        "art": "결정요지 문단 1",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "노동위원회 판정례 2025부해OOO",
+        "quote": "한 날은 2024. 12. 23.이고, 노동위원회규칙 제40조제2항에 따라 구제신청기간의 기산일은 해고 이외의 징벌의 경",
+        "source": "fault",
+        "summary": "제40조에는 제2항이 없다 (항 1개)"
+      },
+      {
+        "art": "결정요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "노동위원회 판정례 2019부해OOO",
+        "quote": "경우’는 근로계약 해지 사유로, 국도관리원 관리규정 제10호제2항제5호 ‘금고 이상의 형을 선고받고 그 집행유예 기간이 끝난",
+        "source": "fault",
+        "summary": "인용 '제10호제2항제5호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "결정요지 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "노동위원회 판정례 2016부해OOO",
+        "quote": "세 이상이고 기존 근로기간이 2012. 3. 1.부터 2014. 2. 29.까지 만 2년 근로한 근로자는 기간제법 제4조제1항제4",
+        "source": "fault",
+        "summary": "날짜 '2014. 2. 29.'은 달력에 없다(2월은 28일까지)"
+      }
+    ],
+    "npaCgmExpc": [
+      {
+        "art": "회답 문단 1",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "경찰청 법령해석 386202",
+        "quote": "하여야 한다. 라고 적시하고있다. - 농업기계화촉진법 제18조의7제1항는 농업기계의 소유자 또는 점유자는 농업기계를 정당한",
+        "source": "fault",
+        "summary": "「농업기계화 촉진법」 제18조의7는 없다"
+      }
+    ],
+    "oldAndNew": [
+      {
+        "art": "구조문 149 문단 1",
+        "grade": "M",
+        "kind": "repeatedWord",
+        "law": "발명진흥법 신구법 비교",
+        "quote": "② 특허청장 이 이 법에 따라 업무를 위탁한 기관(평가관리센터, 사업화지",
+        "source": "fault",
+        "summary": "같은 어절 '이'가 잇달아 나온다"
+      }
+    ],
+    "ordin": [
+      {
+        "art": "제21조의2 제4항",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "가평군 공무원 행동강령 규칙",
+        "quote": "자신이 소속된 기관의 행동강령책임관에게 알릴 때에는 별지 제10호의2서식에 따른 서면으로 알려야 한다.",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별지 제10의2호서식"
+      },
+      {
+        "art": "제12조",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "2018 평창 동계올림픽대회 및 동계패럴림픽대회 기념관 관리 및 운영 조례",
+        "quote": "으로 하여금 구입하려는 유물을 감정하도록 해야 한다. 제13조(유물의 수증(受贈)) ① 도지사는 유물을 기증받을 수",
+        "source": "fault",
+        "summary": "「2018 평창 동계올림픽대회 및 동계패럴림픽대회 기념관 관리 및 운영 조례」 제13조는 없다"
+      },
+      {
+        "art": "제5조 제3항",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "가평군 고혈압ㆍ당뇨병 약제비 지원 조례",
+        "quote": "③ 제1항 및 제2항에도 불구하고 제3조제1호의 사람 중 보건진료소와 상면ㆍ북면보건지소에서 고혈압등",
+        "source": "fault",
+        "summary": "제3조에는 제1호가 없다"
+      },
+      {
+        "art": "제7조 제3항",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "가평군 공무원 후생복지에 관한 조례 시행규칙",
+        "quote": "③ 제1항제2호가목의 근무연수는 「지방공무원 수당 등에 관한 규정」 제6",
+        "source": "fault",
+        "summary": "제7조 제1항 제2호에는 가목이 없다"
+      },
+      {
+        "art": "제12조",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "2018 평창 동계올림픽대회 및 동계패럴림픽대회 기념관 관리 및 운영 조례",
+        "quote": "(受贈)) ① 도지사는 유물을 기증받을 수 있다. ② 제1항 따른 유물의 기증자 등에게 규칙으로 정하는 서식에 따",
+        "source": "fault",
+        "summary": "제12조에는 제1항이 없다 (항 0개)"
+      }
+    ],
+    "ordinbyl": [
+      {
+        "art": "서식 2 문단 1",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "강원특별자치도교육청 민원 처리 담당자 소송비용등 지원 규칙 별표·서식",
+        "quote": "첨 부 판결문사본, 판결확정증명원, 소송비용 회수상황 「강원특별자치도교육청 민원 처리 담당자 소송비용등 지원 규칙」 제8조에 따라 위와 같이 소송결과를 보고합니다.",
+        "source": "fault",
+        "summary": "「강원특별자치도교육청 민원 처리 담당자 소송비용등 지원 규칙」 제8조는 없다"
+      },
+      {
+        "art": "서식 1",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "고흥군 직장운동경기부 설치 및 운영 조례 시행규칙 별표·서식",
+        "quote": "[별지 제1호 서식] 지원서(제2조제1호가목)",
+        "source": "fault",
+        "summary": "제2조에는 제1호가 없다"
+      },
+      {
+        "art": "서식 2",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "경기도 재난안전대책본부 구성ㆍ운영 조례 시행규칙 별표·서식",
+        "quote": "및 인적재난 상시대비 실무반의 구성·임무와 편성기준(제4조제1항제1호가목 관련)",
+        "source": "fault",
+        "summary": "제4조 제1항 제1호에는 가목이 없다"
+      },
+      {
+        "art": "서식 7",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "강원특별자치도 행정규제 정비 촉진에 관한 조례 시행규칙 별표·서식",
+        "quote": "지 제5호서식] 규제입증책임 심사 발굴 과제 관리카드(제10조제5항 관련)",
+        "source": "fault",
+        "summary": "제10조에는 제5항이 없다 (항 4개)"
+      },
+      {
+        "art": "서식 10 문단 6",
+        "grade": "A",
+        "kind": "deletedArticle",
+        "law": "강원특별자치도교육비특별회계 소관 공유재산관리 조례 시행규칙 별표·서식",
+        "quote": "산의 교환으로 납부할 차액이 있으면 그 차액의 납기는 「강원특별자치도교육비특별회계 소관 공유재산 관리조례 시행규칙」 제29조에 따른다.",
+        "source": "fault",
+        "summary": "「강원특별자치도교육비특별회계 소관 공유재산관리 조례 시행규칙」 제29조는 삭제되었다"
+      }
+    ],
+    "pi": [
+      {
+        "art": "제5조",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "((재)대한건설기계안전관리원) 건설기계조종사 안전교육 운영 등에 관한 규칙",
+        "quote": "계 조종사의 안전교육 수수료는 시행규칙 제93조 관련 별표 23 제16호에 따른다.",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별표 23"
+      },
+      {
+        "art": "제15조 제2항",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "((재)연구개발특구진흥재단) 기록관리규정",
+        "quote": "② 진흥재단이 기록물을 폐기하려는 경우에는 령 제43조에 따라 생산부서 의견조회, 전문요원의 심사 및 심의회",
+        "source": "fault",
+        "summary": "「((재)연구개발특구진흥재단) 기록관리규정」 제43조는 없다"
+      },
+      {
+        "art": "제21조 제1항",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "((재)연구개발특구진흥재단) 연구개발특구 관리 업무처리규정",
+        "quote": "할 경우 다음 각 호의 사항이 포함되어야 하며, 벌지 제9호의 특구관리업무 표준위탁협약서(이하 \" \"라 한다)",
+        "source": "fault",
+        "summary": "제21조 제1항에는 제9호가 없다"
+      },
+      {
+        "art": "제19조 제2항 제1호",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "(건강보험심사평가원) 약제의 요양급여대상여부 등의 평가기준 및 절차 등에 관한 규정",
+        "quote": "정 및 조정 기준 별표 2 제1호 나목의 적용대상 및 제2호 나목의 유형으로 상한금액이 정하여진 경우 제6조의2에 해당",
+        "source": "fault",
+        "summary": "제19조 제2항 제2호에는 나목이 없다"
+      },
+      {
+        "art": "제7조 제2항",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "(88관광개발) 공직자의 이해충돌 방지제도 운영지침",
+        "quote": "우 신고 사항에 대한 조치에 관하여는 제4조제1항부터 제5항까지를 준용한다.",
+        "source": "fault",
+        "summary": "제4조에는 제5항이 없다 (항 3개)"
+      }
+    ],
+    "ppc": [
+      {
+        "art": "주문 문단 5",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "개인정보보호위원회 의결서 제2023-013-167호",
+        "quote": "1-3호) 제4조제3항, 제4조제4항, 제4조제5항, 제4항제8항, 제5조제1항에 따른 보호조치를 취하여야 한다. 1)",
+        "source": "fault",
+        "summary": "인용 '제4항제8항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "주문 문단 4",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "개인정보보호위원회 의결서 제2023-013-168호",
+        "quote": "인정보보호위원회 고시 제2021-3호) 제4조제3항, 제4항제7항, 제4항제8항에 따른 보호조치를 취하여야 한다. 1)",
+        "source": "fault",
+        "summary": "인용 '제4항제7항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "prec": [
+      {
+        "art": "판결요지 문단 1",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "판례 2026마6249",
+        "quote": "에 항소이유서를 항소법원에 제출하여야 한다(민사소송법 제400조의2 제1항). 항소인이 위 제출기간 내에 항소이유서를 제출하지",
+        "source": "fault",
+        "summary": "「민사소송법」 제400조의2는 없다"
+      },
+      {
+        "art": "판결요지 문단 1",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "판례 광주고등법원-2026-누-10073",
+        "quote": "종합부동산세법 제3조 제1항이 법인세법에 따른 사업자등록과 민간임대주택법에 따른",
+        "source": "fault",
+        "summary": "제3조에는 제1항이 없다 (항 0개)"
+      },
+      {
+        "art": "판결요지 문단 1",
+        "grade": "A",
+        "kind": "deletedArticle",
+        "law": "판례 광주지방법원-2024-구합-13910",
+        "quote": "해 이를 자발적으로 바로잡은 경우에 해당하여 법인세법 제106조 제4항에 따라 사내유보로 처리하여야 하는 경우에 해당한다고",
+        "source": "fault",
+        "summary": "「법인세법」 제106조는 삭제되었다"
+      },
+      {
+        "art": "판결요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "판례 4290행상148",
+        "quote": "었던 자는 귀속재산처리법상의 결격사유가 없는 한 동법 제11조제12조 소정 제한을 일탈하지 아니하는 범위내에서 기업체 재산",
+        "source": "fault",
+        "summary": "인용 '제11조제12조'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "주문 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "판례 2007구합3398",
+        "quote": "피고가 2006. 9. 19. 원고에 대하여 한 2006. 11. 31.자 퇴역처분을 취소한다.",
+        "source": "fault",
+        "summary": "날짜 '2006. 11. 31.'은 달력에 없다(11월은 30일까지)"
+      }
+    ],
+    "public": [
+      {
+        "art": "제23조 제4호",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "(거제해양관광개발공사) 사옥관리 규정",
+        "quote": "4. 사용승인: [별지 제3호서식]에 의거 사전 승인을 득하여야 한다.",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별지 제3호서식"
+      },
+      {
+        "art": "제6조 제1호",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "(거제해양관광개발공사) 보수규정 시행 내규",
+        "quote": "1. 기술업무수당 가. 규정 제27조의 기술업무수당 지급대상의 지정을 받고자 하는 자는 당",
+        "source": "fault",
+        "summary": "「(거제해양관광개발공사) 보수규정 시행 내규」 제27조는 없다"
+      },
+      {
+        "art": "제11조 제4항 제9호",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "(거제해양관광개발공사) 사무관리규정 시행 내규",
+        "quote": "9. 제2호, 제4호 및 제6호 및 제8호의 경우에 한하여 하..",
+        "source": "fault",
+        "summary": "제11조 제4항에는 제2호가 없다"
+      },
+      {
+        "art": "제6조 제4호",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "(거제해양관광개발공사) 보수규정 시행 내규",
+        "quote": "형제자매 다. 제4호나목 2) 내지 4)에서 “ ”라 함은",
+        "source": "fault",
+        "summary": "제6조 제4호에는 나목이 없다"
+      },
+      {
+        "art": "제5조 제2항",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "(거제해양관광개발공사) 감사규정 시행 내규",
+        "quote": "② 규정 제4조제3항에 의한 특별감사는 사장의 특명사항과 이사회 또는 감사",
+        "source": "fault",
+        "summary": "제4조에는 제3항이 없다 (항 2개)"
+      }
+    ],
+    "school": [
+      {
+        "art": "제2조 제1항 제2호",
+        "grade": "A",
+        "kind": "danglingAnnex",
+        "law": "강원대학교 대학원 학위수여 규정",
+        "quote": "2. 교과목 성적 평점평균이 4.0 이상이며 [별표 3]의 연구실적을 충족한 자 (신설 2018.5.16.)",
+        "source": "fault",
+        "summary": "이 법령의 별표 목록에 없는 인용: 별표 3"
+      },
+      {
+        "art": "제1조",
+        "grade": "A",
+        "kind": "danglingArticle",
+        "law": "강원대학교 대학원 학위수여 규정",
+        "quote": "이 규정은 강원대학교학칙 제89조 제1항의 규정에 의하여 강 원대학교 대학원의 학위수여에 관",
+        "source": "fault",
+        "summary": "「강원대학교 대학원 학위수여 규정」 제89조는 없다"
+      },
+      {
+        "art": "제15조 제1항",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "강원대학교 어린이집 설치？운영 규정",
+        "quote": "① 제8조제5항제4호에 의한 어린이집 운영상황 및 실적에 대하여 최소한 연",
+        "source": "fault",
+        "summary": "제8조 제5항에는 제4호가 없다"
+      },
+      {
+        "art": "제8조 제2항 제2호",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "강원대학교 미래융합가상학과·연계전공·학생설계전공의 설치 및 운영에 관한 규정",
+        "quote": "나. 부전공만 개설하는 경우(다만, 제3호나목의 형태로 설치하는 경우는 제외한다)",
+        "source": "fault",
+        "summary": "제8조 제2항 제3호에는 나목이 없다"
+      },
+      {
+        "art": "제3조 제2호",
+        "grade": "A",
+        "kind": "danglingPara",
+        "law": "강원대학교 강사료 지급 규정",
+        "quote": "강사료 지급시간(이하 \" \"이라 한다)이라 함은 제1항과 달리 강사료를 지급하기 위해 환산한 시간을 말한다.",
+        "source": "fault",
+        "summary": "제3조에는 제1항이 없다 (항 1개)"
+      }
+    ],
+    "thdCmp_cite": [
+      {
+        "art": "삼단비교 210 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "동물보호법 인용조문 삼단비교",
+        "quote": "인하기 위하여 요청하는 경우 2. 「개인정보 보호법」 제2호제6호가목에 따른 공공기관이 제86조 등 법령에서 정하는 동물보",
+        "source": "fault",
+        "summary": "인용 '제2호제6호가목'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 376 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "산업안전보건법 인용조문 삼단비교",
+        "quote": "자의 치료를 위하여 필요하다고 판단하는 경우 2. 법 제112호제10항제2호에서 제4호까지의 규정에 해당하는 자 또는 기관이 물질",
+        "source": "fault",
+        "summary": "인용 '제112호제10항제2호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 20 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "소비자생활협동조합법 인용조문 삼단비교",
+        "quote": "1항에 따른 신고서를 받은 시ㆍ도지사는 「전자정부법」 제36호제1항에 따른 행정정보의 공동이용을 통하여 법인 등기사항증명",
+        "source": "fault",
+        "summary": "인용 '제36호제1항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 91 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "지방재정법 인용조문 삼단비교",
+        "quote": "”이라 한다)으로서 총사업비가 60억원(「지방자치법」 제198호제2항제1호에 따른 인구 100만 이상 대도시가 포함된 시ㆍ군ㆍ자",
+        "source": "fault",
+        "summary": "인용 '제198호제2항제1호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 4 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "차산업 발전 및 차문화 진흥에 관한 법률 인용조문 삼단비교",
+        "quote": "법 제2호제3호에서 “대통령령으로 정하는 자”란 다음 각 호의 어느",
+        "source": "fault",
+        "summary": "인용 '제2호제3호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "thdCmp_deleg": [
+      {
+        "art": "삼단비교 329 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "동물 약국 및 동물용 의약품등의 제조업ㆍ수입자와 판매업의 시설 기준령 위임조문 삼단비교",
+        "quote": "포함한다)에 해당 자격을 증명할 수 있는 서류와 법 제5호제1호 본문에 해당하는 사람이 아님을 증명하는 의사의 진단서",
+        "source": "fault",
+        "summary": "인용 '제5호제1호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 256 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "동물보호법 시행규칙 위임조문 삼단비교",
+        "quote": "인하기 위하여 요청하는 경우 2. 「개인정보 보호법」 제2호제6호가목에 따른 공공기관이 제86조 등 법령에서 정하는 동물보",
+        "source": "fault",
+        "summary": "인용 '제2호제6호가목'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 256 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "동물보호법 시행령 위임조문 삼단비교",
+        "quote": "인하기 위하여 요청하는 경우 2. 「개인정보 보호법」 제2호제6호가목에 따른 공공기관이 제86조 등 법령에서 정하는 동물보",
+        "source": "fault",
+        "summary": "인용 '제2호제6호가목'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 256 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "동물보호법 위임조문 삼단비교",
+        "quote": "인하기 위하여 요청하는 경우 2. 「개인정보 보호법」 제2호제6호가목에 따른 공공기관이 제86조 등 법령에서 정하는 동물보",
+        "source": "fault",
+        "summary": "인용 '제2호제6호가목'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "삼단비교 329 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "동물용 의약품등 취급규칙 위임조문 삼단비교",
+        "quote": "포함한다)에 해당 자격을 증명할 수 있는 서류와 법 제5호제1호 본문에 해당하는 사람이 아님을 증명하는 의사의 진단서",
+        "source": "fault",
+        "summary": "인용 '제5호제1호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      }
+    ],
+    "trty": [
+      {
+        "art": "제1조 제1항 제2호 ↔ 제1001조 제1항 제3호",
+        "grade": "M",
+        "kind": "정의 불일치",
+        "law": "특별협정 및 중재에 관한 보충협정",
+        "quote": "\"위원회\"라 함은 협정 제4조의 규정에 의하여 설치된 통신위성잠정위원회를 말한다.",
+        "source": "definition_conflict",
+        "summary": "용어 '위원회' 정의가 2곳에서 다름"
+      },
+      {
+        "art": "제9조 제5항",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "1960년도 국제해상충돌 예방규칙",
+        "quote": "력을 가진 경우에는 제2조제1항제4호 및 제5호 또는 제7호제1항제2호 또는 제4항의 규정에 의한 현등 또는 양색등을 각각",
+        "source": "fault",
+        "summary": "인용 '제7호제1항제2호'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "제35조 제4항",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "1959년 국제소맥협정",
+        "quote": "에 의거하여 관계수량을 세워야 한다. 그러나 1국가가 1959년 9월 31일에 1956년도 국제소맥협정의 체약국이고 또한 1959",
+        "source": "fault",
+        "summary": "날짜 '1959년 9월 31일'은 달력에 없다(9월은 30일까지)"
+      },
+      {
+        "art": "제10조",
+        "grade": "M",
+        "kind": "paraJump",
+        "law": "(대한민국과) 서독 KFW와의 부산시 상수도 확장사업을 위한 재정차관 협정",
+        "quote": "",
+        "source": "fault",
+        "summary": "원문 XML의 제10조 항 번호가 ⑦ 다음 ②로 이어진다"
+      },
+      {
+        "art": "제11조 제2항",
+        "grade": "M",
+        "kind": "repeatedWord",
+        "law": "대한민국 정부와 오스트레일리어 연방 정부간의 무역협정",
+        "quote": "화 타이어 및 튜브 합판 및 합판제품 &nbsp; 합 의 의 사 록",
+        "source": "fault",
+        "summary": "같은 어절 '의'가 잇달아 나온다"
+      }
+    ],
+    "ttSpecialDecc": [
+      {
+        "art": "재결요지 문단 1",
+        "grade": "A",
+        "kind": "danglingItem",
+        "law": "조세심판원 특별행정심판례 2096683",
+        "quote": "‘ ’로 지목 변경한 것으로 보이는바, 해당 토지는「지방세특례제한법」제74조 제3항 제1호에서 규정하고 있는 재개발사업의 대지조성을 위하여 취득",
+        "source": "fault",
+        "summary": "제74조 제3항에는 제1호가 없다"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "A",
+        "kind": "danglingMok",
+        "law": "조세심판원 특별행정심판례 2104415",
+        "quote": "이 건 거래는 「부가가치세법 시행령」 제46조 제3조 다목에 따라 부가가치세가 면세되는 것의 범위에 해당한다고",
+        "source": "fault",
+        "summary": "제3조에는 호 없이 다목이 없다"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "citeOrder",
+        "law": "조세심판원 특별행정심판례 104288",
+        "quote": "하여 평가하는 것이 합리적이므로 이를 상증법 제61조 제1항제4항의 규정에 따라 평가하여야 함",
+        "source": "fault",
+        "summary": "인용 '제1항제4항'의 단위가 조 > 항 > 호 > 목 순서로 내려가지 않는다"
+      },
+      {
+        "art": "주문 문단 1",
+        "grade": "M",
+        "kind": "invalidDate",
+        "law": "조세심판원 특별행정심판례 194654",
+        "quote": "OOO세무서장이 2011.17.7. 청구인에게 한 2010년도 귀속 양도소득세 OO,OO",
+        "source": "fault",
+        "summary": "날짜 '2011.17.7.'은 달력에 없다(17월은 0일까지)"
+      },
+      {
+        "art": "재결요지 문단 1",
+        "grade": "M",
+        "kind": "repeatedWord",
+        "law": "조세심판원 특별행정심판례 2056273",
+        "quote": "취득하고 양도한 후 그 양도대금은 청구법인에 입금하는 등 등 청구법인이 용역제공 대가로 쟁점체비지를 받아 특수관계",
+        "source": "fault",
+        "summary": "같은 어절 '등'가 잇달아 나온다"
+      }
+    ]
+  },
   "sources": {},
   "unknown_tails": {
-    "acr": [
-      [
-        "설치",
-        3
-      ],
-      [
-        "행위",
-        2
-      ],
-      [
-        "것을,",
-        1
-      ],
-      [
-        "관계기관에게,",
-        1
-      ],
-      [
-        "기준",
-        1
-      ]
-    ],
-    "acrSpecialDecc": [
-      [
-        "사례",
-        1
-      ]
-    ],
-    "adapSpecialDecc": [
-      [
-        "결정",
-        200
-      ],
-      [
-        "취소",
-        1
-      ],
-      [
-        "판단",
-        1
-      ]
-    ],
+    "acr": [],
+    "acrSpecialDecc": [],
+    "adapSpecialDecc": [],
     "admbyl": [
       [
-        "[방제기술자]",
-        115
+        "한",
+        43
       ],
       [
-        "한다.?",
-        97
+        "며",
+        14
       ],
       [
-        "문구",
-        77
+        "있",
+        14
       ],
       [
-        "같다)",
-        73
+        "또는",
+        11
       ],
       [
-        "끝",
-        73
+        "된",
+        4
       ]
     ],
     "admrulOldAndNew": [],
-    "baiPvcs": [
-      [
-        "필요",
-        28
-      ],
-      [
-        "가능",
-        8
-      ],
-      [
-        "바람",
-        5
-      ],
-      [
-        "판단",
-        4
-      ],
-      [
-        "사료",
-        3
-      ]
-    ],
-    "dapaCgmExpc": [
-      [
-        "안녕하십니까?",
-        35
-      ],
-      [
-        "추가",
-        6
-      ],
-      [
-        "하도급",
-        6
-      ],
-      [
-        "가능",
-        4
-      ],
-      [
-        "사용",
-        4
-      ]
-    ],
+    "baiPvcs": [],
+    "dapaCgmExpc": [],
     "decc": [
       [
-        "노동부장관",
-        45
-      ],
-      [
-        "재결사례",
-        21
-      ],
-      [
-        "사례",
-        10
-      ],
-      [
-        "판단",
-        7
-      ],
-      [
-        "감경",
-        6
+        "며",
+        1
       ]
     ],
     "delHst": [],
     "detc": [
       [
+        "며",
+        6
+      ],
+      [
         "라",
-        39
+        3
       ],
       [
-        "므로",
-        13
+        "없",
+        3
       ],
       [
-        "반대의견",
-        13
-      ],
-      [
-        "합헌의견",
-        13
-      ],
-      [
-        "행위",
-        13
+        "있",
+        1
       ]
     ],
     "dlytrm": [],
     "dlytrmRlt": [],
     "drlaw": [],
     "ecc": [],
-    "eflaw_current": [
-      [
-        "[수식]",
-        558
-      ],
-      [
-        "삭제",
-        36
-      ],
-      [
-        "라",
-        6
-      ],
-      [
-        "수",
-        5
-      ],
-      [
-        "부과계수",
-        4
-      ]
-    ],
+    "eflaw_current": [],
     "eflaw_history": [],
-    "eflaw_upcoming": [
-      [
-        "[수식]",
-        242
-      ],
-      [
-        "삭제",
-        8
-      ],
-      [
-        "수",
-        4
-      ],
-      [
-        "금액/⟦E0⟧]",
-        2
-      ],
-      [
-        "금액×기본세율",
-        2
-      ]
-    ],
+    "eflaw_upcoming": [],
     "eiac": [],
     "elaw": [],
-    "expc": [
-      [
-        "경우",
-        9
-      ],
-      [
-        "경우,",
-        8
-      ],
-      [
-        "것이다．",
-        1
-      ],
-      [
-        "것인데,",
-        1
-      ],
-      [
-        "없고,",
-        1
-      ]
-    ],
-    "fsc": [
-      [
-        "부과",
-        229
-      ],
-      [
-        "조치",
-        74
-      ],
-      [
-        "면제",
-        30
-      ],
-      [
-        "감경",
-        24
-      ],
-      [
-        "의결",
-        14
-      ]
-    ],
-    "ftc": [
-      [
-        "우체국",
-        2622
-      ],
-      [
-        "이내",
-        2599
-      ],
-      [
-        "행위",
-        719
-      ],
-      [
-        "계약조건",
-        156
-      ],
-      [
-        "2,000,000원",
-        128
-      ]
-    ],
-    "iaciac": [
-      [
-        "사례",
-        28
-      ],
-      [
-        "있음)",
-        2
-      ]
-    ],
-    "kcc": [
-      [
-        "이내",
-        675
-      ],
-      [
-        "대리점",
-        650
-      ],
-      [
-        "10,000,000원",
-        69
-      ],
-      [
-        "5,000,000원",
-        52
-      ],
-      [
-        "15,000,000원",
-        34
-      ]
-    ],
-    "kcgCgmExpc": [
-      [
-        "자",
-        4
-      ],
-      [
-        "생물정화제제",
-        1
-      ],
-      [
-        "수상레저사업",
-        1
-      ],
-      [
-        "증서발급",
-        1
-      ],
-      [
-        "필요>",
-        1
-      ]
-    ],
-    "kcsCgmExpc": [
-      [
-        "끝",
-        127
-      ],
-      [
-        "아님",
-        18
-      ],
-      [
-        "가능",
-        16
-      ],
-      [
-        "바람",
-        7
-      ],
-      [
-        "해당",
-        6
-      ]
-    ],
-    "kdcaCgmExpc": [
-      [
-        "참고",
-        2
-      ]
-    ],
-    "kfsCgmExpc": [
-      [
-        "산림청",
-        152
-      ],
-      [
-        "끝",
-        17
-      ],
-      [
-        "라",
-        10
-      ],
-      [
-        "바람",
-        9
-      ],
-      [
-        "알려드림",
-        9
-      ]
-    ],
+    "expc": [],
+    "fsc": [],
+    "ftc": [],
+    "iaciac": [],
+    "kcc": [],
+    "kcgCgmExpc": [],
+    "kcsCgmExpc": [],
+    "kdcaCgmExpc": [],
+    "kfsCgmExpc": [],
     "khsCgmExpc": [
       [
-        "촬영",
-        14
-      ],
-      [
-        "감사한다,",
-        8
-      ],
-      [
-        "사항",
-        8
-      ],
-      [
-        "심사",
-        8
-      ],
-      [
-        "것",
-        5
+        "며",
+        1
       ]
     ],
     "kipoCgmExpc": [
       [
-        "경우",
-        15
-      ],
-      [
-        "가능",
-        9
-      ],
-      [
-        "출원",
-        9
-      ],
-      [
-        "특허출원",
-        9
-      ],
-      [
-        "1통",
-        8
-      ]
-    ],
-    "kmaCgmExpc": [
-      [
-        "등",
-        8
-      ],
-      [
-        "선택",
-        4
-      ],
-      [
-        "연구",
-        4
-      ],
-      [
-        "국가태풍센터",
-        3
-      ],
-      [
-        "접속",
-        3
-      ]
-    ],
-    "kmstSpecialDecc": [
-      [
-        "견책한다,",
-        2
-      ],
-      [
-        "정지한",
-        2
-      ],
-      [
-        "정지한다,",
-        2
-      ],
-      [
-        "권고한다,",
-        1
-      ],
-      [
-        "권고한다.,",
+        "처리절차",
         1
       ]
     ],
-    "kostatCgmExpc": [
-      [
-        "끝",
-        1
-      ]
-    ],
+    "kmaCgmExpc": [],
+    "kmstSpecialDecc": [],
+    "kostatCgmExpc": [],
     "law": [
       [
-        "[수식]",
-        677
+        "및",
+        7
       ],
       [
-        "라",
-        479
+        "있",
+        5
       ],
       [
-        "사항",
-        366
+        "고",
+        2
       ],
       [
-        "삭제",
-        267
+        "또는",
+        2
       ],
       [
-        "경우",
-        219
+        "평가표",
+        2
       ]
     ],
     "licbyl": [
       [
         "한",
-        87
-      ],
-      [
-        "끝",
-        63
-      ],
-      [
-        "것",
-        49
+        86
       ],
       [
         "있",
@@ -1738,7 +2859,15 @@
       ],
       [
         "며",
-        44
+        42
+      ],
+      [
+        "없",
+        29
+      ],
+      [
+        "된",
+        1
       ]
     ],
     "lnkLs": [],
@@ -1751,838 +2880,276 @@
     "lstrmAI": [],
     "lstrmRlt": [],
     "lstrmRltJo": [],
-    "mafraCgmExpc": [
-      [
-        "가능",
-        43
-      ],
-      [
-        "불가",
-        5
-      ],
-      [
-        "불가능",
-        5
-      ],
-      [
-        "자",
-        5
-      ],
-      [
-        "경우",
-        4
-      ]
-    ],
-    "mcstCgmExpc": [
-      [
-        "아님",
-        2
-      ],
-      [
-        "관광개발과-1704호",
-        1
-      ],
-      [
-        "관광개발과-91호('19.1.8",
-        1
-      ],
-      [
-        "관광산업정책과-3967호",
-        1
-      ],
-      [
-        "바람",
-        1
-      ]
-    ],
+    "mafraCgmExpc": [],
+    "mcstCgmExpc": [],
     "meCgmExpc": [
       [
-        "아님",
-        19
-      ],
-      [
-        "바람",
-        16
-      ],
-      [
-        "끝",
-        13
-      ],
-      [
-        "등",
-        4
-      ],
-      [
-        "Oa:실측산소농도〕",
-        2
-      ]
-    ],
-    "mfdsCgmExpc": [
-      [
-        "경우",
-        69
-      ],
-      [
-        "것",
-        41
-      ],
-      [
-        "끝",
-        41
-      ],
-      [
-        "제품",
-        27
-      ],
-      [
-        "가능",
-        23
-      ]
-    ],
-    "mmaCgmExpc": [
-      [
-        "가능",
-        9
-      ],
-      [
-        "경우",
-        9
-      ],
-      [
-        "사람",
-        9
-      ],
-      [
-        "제출",
-        3
-      ],
-      [
-        "가족관계증명서",
-        2
-      ]
-    ],
-    "mndCgmExpc": [
-      [
-        "끝",
-        75
-      ],
-      [
-        "아님",
-        10
-      ],
-      [
-        "어려움",
-        10
-      ],
-      [
-        "바람",
-        4
-      ],
-      [
-        "참조]",
-        3
-      ]
-    ],
-    "moeCgmExpc": [
-      [
-        "사이트",
-        14
-      ],
-      [
-        "경우",
-        4
-      ],
-      [
-        "교육급여바우처https://e-voucher.kosaf.go.kr/",
-        2
-      ],
-      [
-        "등",
-        2
-      ],
-      [
-        "<출처>교육저작권지원센터https://copyright.keris.or.kr",
+        "따름",
         1
       ]
     ],
+    "mfdsCgmExpc": [],
+    "mmaCgmExpc": [],
+    "mndCgmExpc": [],
+    "moeCgmExpc": [],
     "moefCgmExpc": [],
     "moelCgmExpc": [
       [
-        "바람",
-        310
+        "며",
+        4
       ],
       [
-        "봄",
-        118
+        "제출)",
+        1
       ],
       [
-        "알려드림",
-        95
+        "참조",
+        1
       ],
       [
-        "아님",
-        93
-      ],
-      [
-        "어려움",
-        59
+        "한",
+        1
       ]
     ],
     "mofCgmExpc": [
       [
-        "경우",
-        46
-      ],
-      [
-        "어업",
-        27
-      ],
-      [
-        "1부",
-        26
-      ],
-      [
-        "서류",
-        25
-      ],
-      [
-        "사업",
-        23
-      ]
-    ],
-    "mofaCgmExpc": [
-      [
-        "끝",
-        6
-      ],
-      [
-        "예약증",
-        3
-      ],
-      [
-        "주십시오",
-        2
-      ],
-      [
-        "가능한다.)",
+        "동의",
         1
       ],
       [
-        "경우",
+        "송부",
         1
       ]
     ],
-    "mogefCgmExpc": [
-      [
-        "신청",
-        4
-      ],
-      [
-        "지원",
-        4
-      ],
-      [
-        "사람",
-        3
-      ],
-      [
-        "경우",
-        2
-      ],
-      [
-        "끝",
-        2
-      ]
-    ],
+    "mofaCgmExpc": [],
+    "mogefCgmExpc": [],
     "mohwCgmExpc": [
-      [
-        "끝",
-        23
-      ],
-      [
-        "아님",
-        12
-      ],
-      [
-        "가능",
-        10
-      ],
-      [
-        "적용",
-        9
-      ],
       [
         "며",
         8
       ]
     ],
-    "moisCgmExpc": [
-      [
-        "행자부",
-        54
-      ],
-      [
-        "아님",
-        33
-      ],
-      [
-        "타당",
-        29
-      ],
-      [
-        "어려움",
-        20
-      ],
-      [
-        "사람",
-        8
-      ]
-    ],
-    "mojCgmExpc": [
-      [
-        "경우",
-        10
-      ],
-      [
-        "사람",
-        8
-      ],
-      [
-        "끝",
-        5
-      ],
-      [
-        "정부",
-        3
-      ],
-      [
-        "대하여",
-        1
-      ]
-    ],
-    "molegCgmExpc": [
-      [
-        "끝",
-        5
-      ],
-      [
-        "계산",
-        1
-      ],
-      [
-        "반하는지",
-        1
-      ],
-      [
-        "클릭",
-        1
-      ]
-    ],
+    "moisCgmExpc": [],
+    "mojCgmExpc": [],
+    "molegCgmExpc": [],
     "molitCgmExpc": [
       [
-        "되십시오",
-        309
-      ],
-      [
-        "경우",
-        170
-      ],
-      [
-        "끝",
-        157
-      ],
-      [
-        "하루되십시요",
-        50
-      ],
-      [
-        "것",
-        41
-      ]
-    ],
-    "motieCgmExpc": [
-      [
-        "바람",
-        74
-      ],
-      [
-        "알려드림",
-        22
-      ],
-      [
-        "아님",
+        "며",
         16
       ],
       [
-        "끝",
-        10
-      ],
-      [
-        "경우",
-        9
-      ]
-    ],
-    "mouCgmExpc": [
-      [
-        "끝",
-        3
-      ],
-      [
-        "관계자",
-        2
-      ],
-      [
-        "감사한다!",
-        1
-      ],
-      [
-        "사항",
-        1
-      ],
-      [
-        "서류",
+        "있으며,",
         1
       ]
     ],
-    "mpmCgmExpc": [
-      [
-        "복무과",
-        13
-      ],
-      [
-        "인사혁신기획과",
-        11
-      ],
-      [
-        "성과급여과",
-        8
-      ],
-      [
-        "인재개발과",
-        8
-      ],
-      [
-        "균형인사과",
-        6
-      ]
-    ],
+    "motieCgmExpc": [],
+    "mouCgmExpc": [],
+    "mpmCgmExpc": [],
     "mpvaCgmExpc": [
       [
-        "1부",
-        16
-      ],
-      [
-        "지원",
-        9
-      ],
-      [
         "등",
-        8
+        2
       ],
       [
-        "경우",
-        7
+        "권장",
+        1
       ],
       [
-        "배우자",
-        4
+        "기준",
+        1
+      ],
+      [
+        "만원",
+        1
+      ],
+      [
+        "본인부담",
+        1
       ]
     ],
-    "msitCgmExpc": [
-      [
-        "경우",
-        16
-      ],
-      [
-        "등",
-        6
-      ],
-      [
-        "비영리법인",
-        2
-      ],
-      [
-        "산87-9",
-        2
-      ],
-      [
-        "산95-2",
-        2
-      ]
-    ],
+    "msitCgmExpc": [],
     "mssCgmExpc": [],
-    "naaccCgmExpc": [
-      [
-        "구성",
-        1
-      ],
-      [
-        "반영",
-        1
-      ]
-    ],
+    "naaccCgmExpc": [],
     "nfaCgmExpc": [
       [
-        "화재안전기술기준",
-        59
+        "또는",
+        1
       ],
       [
-        "화재안전성능?기술기준",
-        17
-      ],
-      [
-        "경우",
-        2
-      ],
-      [
-        "라",
-        2
-      ],
-      [
-        "화재안전기준",
-        2
-      ]
-    ],
-    "nhrck": [
-      [
-        "권고",
-        651
-      ],
-      [
-        "것,",
-        334
-      ],
-      [
-        "판단",
-        248
-      ],
-      [
-        "바람",
-        135
-      ],
-      [
-        "여부",
-        69
-      ]
-    ],
-    "nlrc": [
-      [
-        "어려움",
-        2381
-      ],
-      [
-        "아님",
-        155
-      ],
-      [
-        "참조",
-        79
-      ],
-      [
-        "여부",
-        43
-      ],
-      [
-        "기각",
-        36
-      ]
-    ],
-    "npaCgmExpc": [
-      [
-        "경우",
-        23
-      ],
-      [
-        "사본",
-        18
-      ],
-      [
-        "가능",
-        15
-      ],
-      [
-        "때",
-        9
-      ],
-      [
-        "신분증",
-        9
-      ]
-    ],
-    "ntsCgmExpc": [],
-    "oclt": [],
-    "okaCgmExpc": [
-      [
-        "끝",
+        "며",
         1
       ]
     ],
+    "nhrck": [],
+    "nlrc": [
+      [
+        "없",
+        2
+      ]
+    ],
+    "npaCgmExpc": [],
+    "ntsCgmExpc": [],
+    "oclt": [],
+    "okaCgmExpc": [],
     "oldAndNew": [],
     "oneview": [],
     "ordin": [
       [
+        "며",
+        59
+      ],
+      [
+        "및",
+        14
+      ],
+      [
         "삭제",
-        1546
+        6
       ],
       [
-        "제",
-        1511
+        "내지",
+        4
       ],
       [
-        "경우",
-        558
-      ],
-      [
-        "이동]",
-        440
-      ],
-      [
-        "사항",
-        362
+        "한",
+        4
       ]
     ],
     "ordinbyl": [
       [
-        "부동의",
-        35
+        "또는",
+        2
       ],
       [
-        "직위",
-        28
+        "며",
+        2
       ],
       [
-        "같다)",
-        15
-      ],
-      [
-        "관계",
-        14
-      ],
-      [
-        "발주내용",
-        14
+        "사람",
+        2
       ]
     ],
     "pi": [
       [
-        "라",
-        51
+        "삭제",
+        1
       ],
       [
-        "사항",
-        43
-      ],
-      [
-        "경우",
-        39
-      ],
-      [
-        "제",
-        30
-      ],
-      [
-        "자",
-        22
+        "업무",
+        1
       ]
     ],
-    "ppc": [
-      [
-        "대리점",
-        819
-      ],
-      [
-        "이내",
-        790
-      ],
-      [
-        "3,000,000원",
-        99
-      ],
-      [
-        "3,600,000원",
-        97
-      ],
-      [
-        "원",
-        86
-      ]
-    ],
+    "ppc": [],
     "ppsCgmExpc": [
       [
-        "끝",
-        65
-      ],
-      [
-        "경우",
-        7
-      ],
-      [
-        "가능한지?",
-        2
-      ],
-      [
-        "단가",
-        2
-      ],
-      [
-        "하는지?",
-        2
+        "없는지?",
+        1
       ]
     ],
     "prec": [
       [
-        "판결",
-        1337
+        "한",
+        5
       ],
       [
-        "가집행선고",
-        820
+        "고",
+        1
       ],
       [
-        "항소취지",
-        757
-      ],
-      [
-        "어려움",
-        589
-      ],
-      [
-        "선고",
-        556
+        "없",
+        1
       ]
     ],
     "public": [
       [
-        "일부개정>",
-        140
+        "며",
+        4
       ],
-      [
-        "경우",
-        97
-      ],
-      [
-        "라",
-        81
-      ],
-      [
-        "정렬>",
-        57
-      ],
-      [
-        "자",
-        53
-      ]
-    ],
-    "rdaCgmExpc": [
-      [
-        "상승",
-        2
-      ],
-      [
-        "요령",
-        2
-      ],
-      [
-        "2021년",
-        1
-      ],
-      [
-        "공급",
-        1
-      ],
-      [
-        "단점",
-        1
-      ]
-    ],
-    "school": [
       [
         "삭제",
-        198
+        1
+      ],
+      [
+        "요청사항",
+        1
+      ],
+      [
+        "유의사항",
+        1
+      ],
+      [
+        "준",
+        1
+      ]
+    ],
+    "rdaCgmExpc": [],
+    "school": [
+      [
+        "내지",
+        6
+      ],
+      [
+        "며",
+        4
+      ],
+      [
+        "등)",
+        1
       ],
       [
         "사항",
-        146
+        1
       ],
       [
-        "경우",
-        55
-      ],
-      [
-        "제",
-        47
-      ],
-      [
-        "자",
-        42
+        "삭제",
+        1
       ]
     ],
-    "sfc": [
-      [
-        "부과",
-        175
-      ],
-      [
-        "통보",
-        70
-      ],
-      [
-        "주의",
-        46
-      ],
-      [
-        "과징금",
-        33
-      ],
-      [
-        "고발",
-        28
-      ]
-    ],
+    "sfc": [],
     "thdCmp_cite": [],
     "thdCmp_deleg": [],
     "trty": [
       [
-        "목적상,",
-        160
+        "한",
+        21
+      ],
+      [
+        "있",
+        4
+      ],
+      [
+        "며",
+        3
+      ],
+      [
+        "것",
+        1
       ],
       [
         "경우",
-        132
-      ],
-      [
-        "규정",
-        118
-      ],
-      [
-        "한,",
-        87
-      ],
-      [
-        "라",
-        82
+        1
       ]
     ],
     "ttSpecialDecc": [
       [
+        "한",
+        16
+      ],
+      [
+        "없",
+        8
+      ],
+      [
+        "며",
+        4
+      ],
+      [
+        "고",
+        2
+      ],
+      [
         "어려움",
-        12140
-      ],
-      [
-        "타당",
-        1517
-      ],
-      [
-        "아님",
-        1089
-      ],
-      [
-        "적법",
-        811
-      ],
-      [
-        "경정하고,",
-        683
+        2
       ]
     ]
   }

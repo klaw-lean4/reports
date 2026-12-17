@@ -1,0 +1,540 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="공리 감사를 통과한 Lean 선언 수" font-family="system-ui, sans-serif">
+<rect width="720" height="280" fill="#ffffff"/>
+<text x="16.0" y="24.0" fill="#191919" font-size="15" text-anchor="start" font-weight="600">공리 감사를 통과한 Lean 선언 수</text>
+<line x1="72" x2="590" y1="240.0" y2="240.0" stroke="#e4e4e4"/>
+<text x="64.0" y="244.0" fill="#666666" font-size="12" text-anchor="end">0</text>
+<line x1="72" x2="590" y1="181.3" y2="181.3" stroke="#e4e4e4"/>
+<text x="64.0" y="185.3" fill="#666666" font-size="12" text-anchor="end">963,440</text>
+<line x1="72" x2="590" y1="122.7" y2="122.7" stroke="#e4e4e4"/>
+<text x="64.0" y="126.7" fill="#666666" font-size="12" text-anchor="end">1,926,880</text>
+<line x1="72" x2="590" y1="64.0" y2="64.0" stroke="#e4e4e4"/>
+<text x="64.0" y="68.0" fill="#666666" font-size="12" text-anchor="end">2,890,320</text>
+<text x="146.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-14</text>
+<text x="294.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-15</text>
+<text x="442.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-15</text>
+<text x="590.0" y="266.0" fill="#666666" font-size="12" text-anchor="middle">12-17</text>
+<rect x="16" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="32.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">acr</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="95" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="111.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">acrSpecialDecc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="317" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="333.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">adapSpecialDecc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="552" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="568.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">admbyl</text>
+<polyline points="516.0,236.8 590.0,238.0" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="236.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="238.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="670" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="686.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">admrulOldAndNew</text>
+<circle cx="590.0" cy="236.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="905" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="921.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">baiPvcs</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="1036" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="1052.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">dapaCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="1219" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="1235.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">delHst</text>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="1337" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="1353.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">dlytrm</text>
+<circle cx="590.0" cy="239.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="1455" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="1471.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">dlytrmRlt</text>
+<circle cx="590.0" cy="226.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="1612" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="1628.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">drlaw</text>
+<circle cx="590.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="1717" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="1733.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ecc</text>
+<polyline points="516.0,239.9 590.0,239.8" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="1796" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="1812.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">eflaw_current</text>
+<polyline points="516.0,235.0 590.0,234.2" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="235.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="234.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="2005" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="2021.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">eflaw_history</text>
+<circle cx="590.0" cy="112.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="2214" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="2230.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">eflaw_upcoming</text>
+<polyline points="516.0,238.7 590.0,237.2" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="238.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="237.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="2436" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="2452.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">eiac</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="2528" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="2544.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">elaw</text>
+<circle cx="590.0" cy="239.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="2620" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="2636.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">fsc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="2699" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="2715.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ftc</text>
+<polyline points="516.0,239.3 590.0,239.3" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="2778" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="2794.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">iaciac</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="2896" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="2912.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kcc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="2975" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="2991.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kcgCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="3145" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="3161.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kcsCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.7" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="3315" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="3331.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kdcaCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="3498" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="3514.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kfsCgmExpc</text>
+<polyline points="516.0,239.7 590.0,239.7" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="3668" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="3684.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">khsCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="3838" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="3854.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kipoCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="4021" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="4037.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kmaCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="4191" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="4207.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kmstSpecialDecc</text>
+<polyline points="516.0,239.0 590.0,239.0" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="4426" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="4442.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">kostatCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="4635" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="4651.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lnkLs</text>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="4740" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="4756.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lnkOrd</text>
+<circle cx="590.0" cy="239.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="4858" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="4874.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lsAbrv</text>
+<circle cx="590.0" cy="239.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="4976" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="4992.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lsDelegated</text>
+<circle cx="590.0" cy="237.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="5159" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="5175.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lsRlt</text>
+<circle cx="590.0" cy="239.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="5264" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="5280.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lsStmd</text>
+<circle cx="590.0" cy="239.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="5382" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="5398.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lstrm</text>
+<circle cx="590.0" cy="233.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="5487" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="5503.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lstrmAI</text>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="5618" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="5634.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lstrmRlt</text>
+<circle cx="590.0" cy="230.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="5762" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="5778.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">lstrmRltJo</text>
+<circle cx="590.0" cy="86.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="5932" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="5948.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mafraCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="6128" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="6144.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mcstCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="6311" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="6327.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">meCgmExpc</text>
+<polyline points="516.0,239.7 590.0,239.7" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="6468" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="6484.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mfdsCgmExpc</text>
+<polyline points="516.0,239.2 590.0,239.2" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.2" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.2" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="6651" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="6667.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mmaCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="6821" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="6837.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mndCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="6991" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="7007.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">moeCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="7161" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="7177.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">moefCgmExpc</text>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="7344" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="7360.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">moelCgmExpc</text>
+<polyline points="516.0,238.8 590.0,238.9" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="238.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="238.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="7527" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="7543.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mofCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="7697" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="7713.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mofaCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="7880" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="7896.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mogefCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="8076" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="8092.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mohwCgmExpc</text>
+<polyline points="516.0,239.7 590.0,239.7" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="8259" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="8275.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">moisCgmExpc</text>
+<polyline points="516.0,239.5 590.0,239.5" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="8442" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="8458.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mojCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="8612" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="8628.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">molegCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="8808" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="8824.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">molitCgmExpc</text>
+<polyline points="516.0,239.2 590.0,239.2" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="9004" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="9020.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">motieCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="9200" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="9216.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mouCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="9370" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="9386.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mpmCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="9540" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="9556.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mpvaCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="9723" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="9739.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">msitCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="9906" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="9922.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">mssCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="10076" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="10092.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">naaccCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="10272" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="10288.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">nfaCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="10442" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="10458.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">nhrck</text>
+<polyline points="516.0,239.6 590.0,239.6" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="10547" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="10563.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">nlrc</text>
+<polyline points="516.0,236.7 590.0,236.3" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="236.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="236.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="10639" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="10655.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">npaCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="10809" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="10825.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ntsCgmExpc</text>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="10979" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="10995.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">oclt</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="11071" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="11087.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">okaCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="11241" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="11257.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">oldAndNew</text>
+<circle cx="590.0" cy="238.5" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="11398" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="11414.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">oneview</text>
+<circle cx="590.0" cy="239.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="11529" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="11545.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ordinbyl</text>
+<polyline points="516.0,234.1 590.0,233.4" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="234.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="233.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="11673" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="11689.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">pi</text>
+<polyline points="516.0,238.5 590.0,233.3" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="238.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="233.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="11739" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="11755.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ppc</text>
+<polyline points="516.0,239.6 590.0,239.6" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="239.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.6" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="11818" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="11834.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ppsCgmExpc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="11988" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="12004.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">public</text>
+<polyline points="516.0,238.8 590.0,235.0" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="516.0" cy="238.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="235.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="12106" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="12122.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">rdaCgmExpc</text>
+<polyline points="516.0,239.9 590.0,239.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="516.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="12276" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="12292.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">school</text>
+<polyline points="516.0,238.8 590.0,236.3" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="238.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="236.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="12394" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="12410.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">sfc</text>
+<polyline points="516.0,239.8 590.0,239.8" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="516.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="12473" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="12489.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">thdCmp_cite</text>
+<circle cx="590.0" cy="237.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="12656" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="12672.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">thdCmp_deleg</text>
+<circle cx="590.0" cy="230.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="12852" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="12868.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">ttSpecialDecc</text>
+<polyline points="516.0,230.4 590.0,229.2" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="516.0" cy="230.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="229.2" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="13061" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="13077.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">법령·행정규칙</text>
+<polyline points="368.0,218.1 442.0,218.1 516.0,218.1 590.0,217.9" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="72.0" cy="218.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="368.0" cy="218.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="218.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="218.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="217.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="13192" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="13208.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">법령해석례</text>
+<polyline points="368.0,238.9 442.0,238.9 516.0,238.9 590.0,238.9" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="368.0" cy="238.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="238.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="238.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="238.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="13297" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="13313.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">별표·서식 목록</text>
+<polyline points="368.0,238.4 442.0,238.4 516.0,238.4 590.0,238.9" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="368.0" cy="238.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="238.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="238.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="238.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="13441" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="13457.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">자치법규</text>
+<polyline points="368.0,158.9 442.0,158.9 516.0,159.0 590.0,165.7" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="72.0" cy="158.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="368.0" cy="158.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="158.9" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="159.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="165.7" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<rect x="13533" y="36" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="13549.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">조약</text>
+<polyline points="368.0,239.6 442.0,239.6 516.0,239.6 590.0,239.6" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="368.0" cy="239.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="239.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="239.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="239.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<rect x="13599" y="36" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="13615.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">판례</text>
+<polyline points="368.0,230.6 442.0,229.7 516.0,229.7 590.0,228.5" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="368.0" cy="230.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="229.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="229.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="228.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="13665" y="36" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="13681.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">행정심판례</text>
+<polyline points="368.0,237.5 442.0,237.5 516.0,237.5 590.0,237.5" fill="none" stroke="#00b894" stroke-width="2"/>
+<circle cx="368.0" cy="237.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="237.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="237.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="237.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<rect x="13770" y="36" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="13786.0" y="45.0" fill="#666666" font-size="12" text-anchor="start">헌재결정례</text>
+<polyline points="368.0,237.4 442.0,237.4 516.0,237.4 590.0,237.4" fill="none" stroke="#f2a600" stroke-width="2"/>
+<circle cx="368.0" cy="237.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="442.0" cy="237.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.0" cy="237.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="590.0" cy="237.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="90.9" fill="#191919" font-size="13" text-anchor="start">2,513,596</text>
+<text x="600.0" y="116.3" fill="#191919" font-size="13" text-anchor="start">2,097,252</text>
+<text x="600.0" y="169.7" fill="#191919" font-size="13" text-anchor="start">1,219,370</text>
+<text x="600.0" y="221.9" fill="#191919" font-size="13" text-anchor="start">363,024</text>
+<text x="600.0" y="236.9" fill="#191919" font-size="13" text-anchor="start">228,626</text>
+<text x="600.0" y="251.9" fill="#191919" font-size="13" text-anchor="start">189,632</text>
+<text x="600.0" y="266.9" fill="#191919" font-size="13" text-anchor="start">176,704</text>
+<text x="600.0" y="281.9" fill="#191919" font-size="13" text-anchor="start">155,004</text>
+<text x="600.0" y="296.9" fill="#191919" font-size="13" text-anchor="start">153,764</text>
+<text x="600.0" y="311.9" fill="#191919" font-size="13" text-anchor="start">109,526</text>
+<text x="600.0" y="326.9" fill="#191919" font-size="13" text-anchor="start">108,426</text>
+<text x="600.0" y="341.9" fill="#191919" font-size="13" text-anchor="start">104,325</text>
+<text x="600.0" y="356.9" fill="#191919" font-size="13" text-anchor="start">95,561</text>
+<text x="600.0" y="371.9" fill="#191919" font-size="13" text-anchor="start">81,811</text>
+<text x="600.0" y="386.9" fill="#191919" font-size="13" text-anchor="start">60,403</text>
+<text x="600.0" y="401.9" fill="#191919" font-size="13" text-anchor="start">60,150</text>
+<text x="600.0" y="416.9" fill="#191919" font-size="13" text-anchor="start">52,904</text>
+<text x="600.0" y="431.9" fill="#191919" font-size="13" text-anchor="start">45,378</text>
+<text x="600.0" y="446.9" fill="#191919" font-size="13" text-anchor="start">43,427</text>
+<text x="600.0" y="461.9" fill="#191919" font-size="13" text-anchor="start">40,551</text>
+<text x="600.0" y="476.9" fill="#191919" font-size="13" text-anchor="start">37,998</text>
+<text x="600.0" y="491.9" fill="#191919" font-size="13" text-anchor="start">36,088</text>
+<text x="600.0" y="506.9" fill="#191919" font-size="13" text-anchor="start">33,494</text>
+<text x="600.0" y="521.9" fill="#191919" font-size="13" text-anchor="start">24,206</text>
+<text x="600.0" y="536.9" fill="#191919" font-size="13" text-anchor="start">18,414</text>
+<text x="600.0" y="551.9" fill="#191919" font-size="13" text-anchor="start">18,091</text>
+<text x="600.0" y="566.9" fill="#191919" font-size="13" text-anchor="start">17,895</text>
+<text x="600.0" y="581.9" fill="#191919" font-size="13" text-anchor="start">16,089</text>
+<text x="600.0" y="596.9" fill="#191919" font-size="13" text-anchor="start">12,856</text>
+<text x="600.0" y="611.9" fill="#191919" font-size="13" text-anchor="start">12,372</text>
+<text x="600.0" y="626.9" fill="#191919" font-size="13" text-anchor="start">11,411</text>
+<text x="600.0" y="641.9" fill="#191919" font-size="13" text-anchor="start">8,060</text>
+<text x="600.0" y="656.9" fill="#191919" font-size="13" text-anchor="start">7,627</text>
+<text x="600.0" y="671.9" fill="#191919" font-size="13" text-anchor="start">7,560</text>
+<text x="600.0" y="686.9" fill="#191919" font-size="13" text-anchor="start">7,368</text>
+<text x="600.0" y="701.9" fill="#191919" font-size="13" text-anchor="start">7,252</text>
+<text x="600.0" y="716.9" fill="#191919" font-size="13" text-anchor="start">7,075</text>
+<text x="600.0" y="731.9" fill="#191919" font-size="13" text-anchor="start">5,574</text>
+<text x="600.0" y="746.9" fill="#191919" font-size="13" text-anchor="start">5,415</text>
+<text x="600.0" y="761.9" fill="#191919" font-size="13" text-anchor="start">5,208</text>
+<text x="600.0" y="776.9" fill="#191919" font-size="13" text-anchor="start">5,099</text>
+<text x="600.0" y="791.9" fill="#191919" font-size="13" text-anchor="start">4,340</text>
+<text x="600.0" y="806.9" fill="#191919" font-size="13" text-anchor="start">4,111</text>
+<text x="600.0" y="821.9" fill="#191919" font-size="13" text-anchor="start">3,861</text>
+<text x="600.0" y="836.9" fill="#191919" font-size="13" text-anchor="start">3,855</text>
+<text x="600.0" y="851.9" fill="#191919" font-size="13" text-anchor="start">3,755</text>
+<text x="600.0" y="866.9" fill="#191919" font-size="13" text-anchor="start">3,741</text>
+<text x="600.0" y="881.9" fill="#191919" font-size="13" text-anchor="start">3,720</text>
+<text x="600.0" y="896.9" fill="#191919" font-size="13" text-anchor="start">3,576</text>
+<text x="600.0" y="911.9" fill="#191919" font-size="13" text-anchor="start">3,439</text>
+<text x="600.0" y="926.9" fill="#191919" font-size="13" text-anchor="start">3,252</text>
+<text x="600.0" y="941.9" fill="#191919" font-size="13" text-anchor="start">3,232</text>
+<text x="600.0" y="956.9" fill="#191919" font-size="13" text-anchor="start">3,227</text>
+<text x="600.0" y="971.9" fill="#191919" font-size="13" text-anchor="start">3,151</text>
+<text x="600.0" y="986.9" fill="#191919" font-size="13" text-anchor="start">3,110</text>
+<text x="600.0" y="1001.9" fill="#191919" font-size="13" text-anchor="start">3,060</text>
+<text x="600.0" y="1016.9" fill="#191919" font-size="13" text-anchor="start">3,050</text>
+<text x="600.0" y="1031.9" fill="#191919" font-size="13" text-anchor="start">3,031</text>
+<text x="600.0" y="1046.9" fill="#191919" font-size="13" text-anchor="start">3,016</text>
+<text x="600.0" y="1061.9" fill="#191919" font-size="13" text-anchor="start">2,987</text>
+<text x="600.0" y="1076.9" fill="#191919" font-size="13" text-anchor="start">2,981</text>
+<text x="600.0" y="1091.9" fill="#191919" font-size="13" text-anchor="start">2,939</text>
+<text x="600.0" y="1106.9" fill="#191919" font-size="13" text-anchor="start">2,761</text>
+<text x="600.0" y="1121.9" fill="#191919" font-size="13" text-anchor="start">2,758</text>
+<text x="600.0" y="1136.9" fill="#191919" font-size="13" text-anchor="start">2,756</text>
+<text x="600.0" y="1151.9" fill="#191919" font-size="13" text-anchor="start">2,751</text>
+<text x="600.0" y="1166.9" fill="#191919" font-size="13" text-anchor="start">2,680</text>
+<text x="600.0" y="1181.9" fill="#191919" font-size="13" text-anchor="start">2,470</text>
+<text x="600.0" y="1196.9" fill="#191919" font-size="13" text-anchor="start">2,438</text>
+<text x="600.0" y="1211.9" fill="#191919" font-size="13" text-anchor="start">2,326</text>
+<text x="600.0" y="1226.9" fill="#191919" font-size="13" text-anchor="start">2,304</text>
+<text x="600.0" y="1241.9" fill="#191919" font-size="13" text-anchor="start">2,286</text>
+<text x="600.0" y="1256.9" fill="#191919" font-size="13" text-anchor="start">2,258</text>
+<text x="600.0" y="1271.9" fill="#191919" font-size="13" text-anchor="start">2,256</text>
+<text x="600.0" y="1286.9" fill="#191919" font-size="13" text-anchor="start">2,237</text>
+<text x="600.0" y="1301.9" fill="#191919" font-size="13" text-anchor="start">2,232</text>
+<text x="600.0" y="1316.9" fill="#191919" font-size="13" text-anchor="start">2,229</text>
+<text x="600.0" y="1331.9" fill="#191919" font-size="13" text-anchor="start">2,215</text>
+<text x="600.0" y="1346.9" fill="#191919" font-size="13" text-anchor="start">2,210</text>
+<text x="600.0" y="1361.9" fill="#191919" font-size="13" text-anchor="start">2,200</text>
+<text x="600.0" y="1376.9" fill="#191919" font-size="13" text-anchor="start">2,185</text>
+<text x="600.0" y="1391.9" fill="#191919" font-size="13" text-anchor="start">2,178</text>
+<text x="600.0" y="1406.9" fill="#191919" font-size="13" text-anchor="start">2,166</text>
+<text x="600.0" y="1421.9" fill="#191919" font-size="13" text-anchor="start">2,153</text>
+<text x="600.0" y="1436.9" fill="#191919" font-size="13" text-anchor="start">2,143</text>
+<text x="600.0" y="1451.9" fill="#191919" font-size="13" text-anchor="start">2,132</text>
+<text x="600.0" y="1466.9" fill="#191919" font-size="13" text-anchor="start">2,128</text>
+<text x="600.0" y="1481.9" fill="#191919" font-size="13" text-anchor="start">2,123</text>
+<text x="600.0" y="1496.9" fill="#191919" font-size="13" text-anchor="start">2,121</text>
+<text x="600.0" y="1511.9" fill="#191919" font-size="13" text-anchor="start">2,120</text>
+<text x="600.0" y="1526.9" fill="#191919" font-size="13" text-anchor="start">2,118</text>
+<text x="600.0" y="1541.9" fill="#191919" font-size="13" text-anchor="start">2,114</text>
+</svg>
