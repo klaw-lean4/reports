@@ -69,6 +69,23 @@ def check_site(site: Path) -> None:
     assert "document.documentElement" in js, "site.js must toggle data-theme on documentElement"
     assert 'appEl.setAttribute("data-theme"' not in js, "site.js must not scope theme to #app"
 
+    # Data consistency: empty sources must not render as a 0/0 fact.
+    assert "카탈로그 0건" not in idx, "Empty catalog rendered as 0"
+    # EDITION must be the newest dated report, not the build finish date.
+    archive = sorted(
+        d.name for d in (site / "reports").iterdir()
+        if d.is_dir() and re.fullmatch(r"20\d\d-\d\d-\d\d", d.name)
+    )
+    if archive:
+        assert f"EDITION {archive[-1]}" in idx, f"EDITION is not newest report {archive[-1]}"
+        feed = (site / "feed.xml").read_text(encoding="utf-8")
+        feed_updated = re.search(r"<updated>([^<]+)</updated>", feed)
+        assert feed_updated and feed_updated.group(1)[:10] >= archive[-1], "Feed updated before newest report"
+    # Unknown GitHub state must not render as zero open bugs.
+    assert not ("열린 버그 이슈가 없습니다" in idx and "집계 실패" in idx), "Unknown bug state rendered as zero"
+    # Headline KPIs must carry their corpus basis.
+    assert "IR 파싱률 (법령)" in idx, "KPI label missing corpus basis"
+
     ET.fromstring((site / "sitemap.xml").read_text(encoding="utf-8"))
     ET.fromstring((site / "feed.xml").read_text(encoding="utf-8"))
 

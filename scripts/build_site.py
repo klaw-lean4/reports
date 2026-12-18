@@ -100,7 +100,7 @@ def extract_comment(latest_md: Path) -> str:
 
 def parse_github_from_md(latest_md: Path) -> dict:
     """Offline deterministic fallback parsed from reports/latest.md."""
-    out = {"milestones": [], "merged_prs": None, "closed_issues": None, "open_bugs": [], "total_bugs": 0}
+    out = {"milestones": [], "merged_prs": None, "closed_issues": None, "open_bugs": [], "total_bugs": None}
     if not latest_md.is_file():
         return out
     text = latest_md.read_text(encoding="utf-8")
@@ -136,7 +136,7 @@ def parse_github_from_md(latest_md: Path) -> dict:
                     "labels": m.group(4),
                 })
     tot_m = re.search(r"### 열린 버그.*?전체\s*(\d+)건", text, re.S)
-    out["total_bugs"] = int(tot_m.group(1)) if tot_m else len(out["open_bugs"])
+    out["total_bugs"] = int(tot_m.group(1)) if tot_m else (len(out["open_bugs"]) if bug_block else None)
     return out
 
 
@@ -280,8 +280,10 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     prev_row = rows[-2] if len(rows) > 1 else None
     first_row = rows[0]
 
-    latest_date = latest_row["finished"][:10]
-    snap_date = latest_row["snapshot"].get("date") or latest_date
+    build_date = latest_row["finished"][:10]
+    archive_dates = sorted((p.stem for p in (root / "reports").glob("20??-??-??.md")), reverse=True)
+    latest_date = archive_dates[0] if archive_dates else build_date
+    snap_date = latest_row["snapshot"].get("date") or build_date
     commit = latest_row["commit"]
     short_sha = commit[:7]
 
@@ -471,11 +473,11 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
 
     kpis = {
         "core": [
-            {"label": "IR 파싱률", "value": p2(law_ir), "delta": f"{law_ir_diff_first:+.2f}%p", "ok": law_ir_diff_first >= 0,
+            {"label": "IR 파싱률 (법령)", "value": p2(law_ir), "delta": f"{law_ir_diff_first:+.2f}%p", "ok": law_ir_diff_first >= 0,
              "tip": f"법령·행정규칙 {law['units']:,} 문장 단위 중 {law['parsed']:,}건을 규범 IR로 변환했습니다. 자치법규는 {p2(pct(ordin['parsed'], ordin['units']))}입니다."},
-            {"label": "유효 인용률", "value": p2(law_refs), "delta": f"{law_refs_diff_first:+.2f}%p", "ok": law_refs_diff_first >= 0,
+            {"label": "유효 인용률 (법령)", "value": p2(law_refs), "delta": f"{law_refs_diff_first:+.2f}%p", "ok": law_refs_diff_first >= 0,
              "tip": f"법령·행정규칙 {law['refs']:,}개 인용 중 {law['refs_ok']:,}개가 실제 조문에 연결되었습니다. 자치법규는 {p2(pct(ordin['refs_ok'], ordin['refs']))}입니다."},
-            {"label": "구조 신호(A)", "value": f"{law['grade_a']:,}건", "delta": f"{law_a_diff_first:+,}", "ok": law_a_diff_first <= 0,
+            {"label": "구조 신호(A) (법령)", "value": f"{law['grade_a']:,}건", "delta": f"{law_a_diff_first:+,}", "ok": law_a_diff_first <= 0,
              "tip": f"법령·행정규칙의 구조 신호 수입니다. 링커 개선으로 기준선 대비 {abs(law_a_diff_first):,}건 줄었습니다. 자치법규는 {ordin['grade_a']:,}건입니다."},
             {"label": "Lean 공리 감사", "value": f"{audit_val:,}" if audit_val is not None else "미집계",
              "delta": "직전 기준 · 최신 미집계" if not latest_has_audit else "표준 공리 통과", "ok": latest_has_audit,
@@ -542,10 +544,10 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
 
     gh = gh_live or parse_github_from_md(root / "reports/latest.md")
     comment = extract_comment(root / "reports/latest.md")
-    archive_dates = sorted((p.stem for p in (root / "reports").glob("20??-??-??.md")), reverse=True)
 
     return {
         "latest_date": latest_date,
+        "build_date": build_date,
         "snap_date": snap_date,
         "commit": commit,
         "short_sha": short_sha,
@@ -821,7 +823,10 @@ def render_index(st: dict) -> str:
             f'<span class="truncate">{esc(bg["title"])}</span></div></li>'
         )
     if not bug_lis:
-        bug_lis.append('<li class="muted">열린 버그 이슈가 없습니다.</li>')
+        if st["gh"]["total_bugs"] is None:
+            bug_lis.append('<li class="muted">열린 버그 집계 실패 — GitHub 기록을 확인하지 못했습니다.</li>')
+        else:
+            bug_lis.append('<li class="muted">열린 버그 이슈가 없습니다.</li>')
 
     arch_lis = []
     for i, d_str in enumerate(st["archive_dates"]):
@@ -860,6 +865,8 @@ def render_index(st: dict) -> str:
           </span>
           <span class="masthead-sep">/</span>
           <span>SNAPSHOT {esc(st['snap_date'])}</span>
+          <span class="masthead-sep">/</span>
+          <span>BUILD {esc(st['build_date'])}</span>
           <span class="masthead-sep">/</span>
           <a href="{REPO_URL}/commit/{esc(st['commit'])}" target="_blank" rel="noopener" style="text-decoration:none;">COMMIT {esc(st['short_sha'])}</a>
         </div>
@@ -967,7 +974,7 @@ def render_index(st: dict) -> str:
           <div id="hierExtGrid" class="hier-grid hidden" style="padding-top:16px;border-top:1px solid var(--sm-border);">{hier_bars_html(st['hier_ext'], False)}</div>
 
           <div class="card-foot">
-            <span class="font-num">법제처 원문 카탈로그 {st['cat_sum']:,}건 중 {st['val_sum']:,}건 본문 XML 확보</span>
+            <span class="font-num">{f"법제처 원문 카탈로그 {st['cat_sum']:,}건 중 {st['val_sum']:,}건 본문 XML 확보" if st['cat_sum'] else "법제처 원문 카탈로그 집계 미수신"}</span>
             <button id="extHierBtn" type="button" class="text-btn">확장 {len(st['hier_ext'])}종 더 보기</button>
           </div>
         </div>
@@ -1163,7 +1170,7 @@ def render_index(st: dict) -> str:
               <div class="muted" style="font-size:12px;margin-top:2px;">닫힌 이슈</div>
             </div>
             <div class="surface-secondary" style="padding:12px;border-radius:10px;">
-              <div class="font-kpi signal-text" style="font-size:22px;">{st['gh']['total_bugs']}</div>
+              <div class="font-kpi signal-text" style="font-size:22px;">{st['gh']['total_bugs'] if st['gh']['total_bugs'] is not None else '—'}</div>
               <div class="muted" style="font-size:12px;margin-top:2px;">열린 버그</div>
             </div>
           </div>
@@ -1184,7 +1191,7 @@ def render_index(st: dict) -> str:
               <h3 style="margin:0;font-size:14.5px;font-weight:700;">열린 버그</h3>
               <span class="q-tip" role="button" tabindex="0" aria-label="알려진 한계 설명" data-tip="앞단(파서·링커)의 충실도는 증명하지 않고 회귀 테스트·N-버전 교차검증으로 측정합니다. 구조 신호(A)에는 링커 오탐이 섞여 있으며 M은 기계적 후보입니다.">?</span>
             </div>
-            <span class="font-num" style="font-size:12px;padding:2px 8px;border-radius:5px;background:var(--sm-danger-bg);color:var(--sm-danger);font-weight:600;">{st['gh']['total_bugs']}건</span>
+            <span class="font-num" style="font-size:12px;padding:2px 8px;border-radius:5px;background:var(--sm-danger-bg);color:var(--sm-danger);font-weight:600;">{f"{st['gh']['total_bugs']}건" if st['gh']['total_bugs'] is not None else '집계 실패'}</span>
           </div>
           <ul class="clean-list">{''.join(bug_lis)}</ul>
         </div>
@@ -1451,8 +1458,9 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    rows = read_jsonl(root / "data/metrics.jsonl")
-    latest_date = sorted(rows, key=lambda r: r["finished"])[-1]["finished"][:10]
+    archive_dates = sorted((p.stem for p in (root / "reports").glob("20??-??-??.md")), reverse=True)
+    latest_date = archive_dates[0] if archive_dates else sorted(
+        read_jsonl(root / "data/metrics.jsonl"), key=lambda r: r["finished"])[-1]["finished"][:10]
     gh_live = fetch_github_live(latest_date) if use_github_api else None
     st = compute_state(root, gh_live)
     st["css_v"] = asset_ver(root, "assets/css/site.css")
