@@ -333,11 +333,28 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     ordin = latest_row["corpora"]["ordin"]
     core_laws = law["laws"] + ordin["laws"]
 
-    # Totals across all corpora in latest row
+    # Totals across all corpora in latest row (pair parsed/units strictly over semantic corpora)
     all_units = sum(m["units"] for m in latest_row["corpora"].values() if m.get("units") is not None)
-    all_parsed = sum(m["parsed"] for m in latest_row["corpora"].values() if m.get("parsed") is not None)
-    all_refs = sum(m["refs"] for m in latest_row["corpora"].values() if m.get("refs") is not None)
-    all_refs_ok = sum(m["refs_ok"] for m in latest_row["corpora"].values() if m.get("refs_ok") is not None)
+    ir_units = sum(
+        m["units"]
+        for m in latest_row["corpora"].values()
+        if m.get("parsed") is not None and m.get("units") is not None
+    )
+    all_parsed = sum(
+        m["parsed"]
+        for m in latest_row["corpora"].values()
+        if m.get("parsed") is not None and m.get("units") is not None
+    )
+    all_refs = sum(
+        m["refs"]
+        for m in latest_row["corpora"].values()
+        if m.get("refs_ok") is not None and m.get("refs") is not None
+    )
+    all_refs_ok = sum(
+        m["refs_ok"]
+        for m in latest_row["corpora"].values()
+        if m.get("refs_ok") is not None and m.get("refs") is not None
+    )
 
     # Deltas vs previous and baseline
     law_ir = pct(law["parsed"], law["units"])
@@ -347,14 +364,34 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
     law_refs_diff_first = (law_refs - pct(first_law["refs_ok"], first_law["refs"])) if law_refs and first_law else 0.0
     law_a_diff_first = law["grade_a"] - first_law["grade_a"]
 
-    all_ir = pct(all_parsed, all_units)
+    all_ir = pct(all_parsed, ir_units)
     all_refs_pct = pct(all_refs_ok, all_refs)
+    prev_build_date = prev_row["finished"][:10] if prev_row else None
+    has_prev_all_ir = False
     if prev_row:
-        p_u = sum(m["units"] for m in prev_row["corpora"].values() if m.get("units") is not None)
-        p_p = sum(m["parsed"] for m in prev_row["corpora"].values() if m.get("parsed") is not None)
-        p_r = sum(m["refs"] for m in prev_row["corpora"].values() if m.get("refs") is not None)
-        p_ro = sum(m["refs_ok"] for m in prev_row["corpora"].values() if m.get("refs_ok") is not None)
-        all_ir_diff = (all_ir or 0) - (pct(p_p, p_u) or 0)
+        p_u = sum(
+            m["units"]
+            for m in prev_row["corpora"].values()
+            if m.get("parsed") is not None and m.get("units") is not None
+        )
+        p_p = sum(
+            m["parsed"]
+            for m in prev_row["corpora"].values()
+            if m.get("parsed") is not None and m.get("units") is not None
+        )
+        p_r = sum(
+            m["refs"]
+            for m in prev_row["corpora"].values()
+            if m.get("refs_ok") is not None and m.get("refs") is not None
+        )
+        p_ro = sum(
+            m["refs_ok"]
+            for m in prev_row["corpora"].values()
+            if m.get("refs_ok") is not None and m.get("refs") is not None
+        )
+        prev_all_ir = pct(p_p, p_u)
+        has_prev_all_ir = all_ir is not None and prev_all_ir is not None
+        all_ir_diff = (all_ir - prev_all_ir) if has_prev_all_ir else 0.0
         all_refs_diff = (all_refs_pct or 0) - (pct(p_ro, p_r) or 0)
     else:
         all_ir_diff = 0.0
@@ -528,9 +565,9 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
         "all": [
             {"label": "전체 문장 단위", "value": f"{all_units:,}", "delta": f"{len(first_row['corpora'])}종 → {len(latest_row['corpora'])}종 확장", "ok": True,
              "tip": f"{len(latest_row['corpora'])}개 코퍼스 전체 합산 규범 분석 단위입니다."},
-            {"label": "통합 IR 파싱률", "value": p2(all_ir), "delta": f"{all_ir_diff:+.2f}%p", "ok": all_ir_diff >= 0,
-             "tip": f"{all_parsed:,} / {all_units:,} 문장 단위. 서술형 판례·심판례가 포함되어 법령 단독보다 낮습니다."},
-            {"label": "통합 유효 인용률", "value": p2(all_refs_pct), "delta": f"{all_refs_diff:+.2f}%p", "ok": all_refs_diff >= 0,
+            {"label": "통합 IR 파싱률 (전체 코퍼스)", "value": p2(all_ir), "delta": f"{all_ir_diff:+.2f}%p", "ok": all_ir_diff >= 0,
+             "tip": f"{all_parsed:,} / {ir_units:,} 문장 단위. 서술형 판례·심판례가 포함되어 법령 단독보다 낮습니다."},
+            {"label": "통합 유효 인용률 (전체 코퍼스)", "value": p2(all_refs_pct), "delta": f"{all_refs_diff:+.2f}%p", "ok": all_refs_diff >= 0,
              "tip": f"{all_refs_ok:,} / {all_refs:,} 인용. 헌재결정례·판례의 구법 인용이 포함됩니다."},
             {"label": "원문 대조 확인", "value": f"{len(confirmed_live)}건", "delta": f"A {grade_counts['A']} · C {grade_counts['C']} · M {grade_counts['M']}", "ok": True,
              "tip": f"사람이 원문 XML과 대조해 확인한 발견 수입니다. 표본 확인 {yes_cnt}건 · 거짓 {no_cnt}건({false_pct}%)."},
@@ -604,6 +641,12 @@ def compute_state(root: Path, gh_live: dict | None) -> dict:
         "law_ir_diff_first": f"{law_ir_diff_first:+.2f}%p",
         "law_refs": p2(law_refs),
         "law_refs_diff_first": f"{law_refs_diff_first:+.2f}%p",
+        "all_ir_str": p2(all_ir),
+        "all_ir_diff_detail": (
+            f"{all_ir_diff:+.2f}%p · 앞 빌드({prev_build_date})"
+            if has_prev_all_ir and prev_build_date
+            else (f"비교할 값 없음 · 앞 빌드({prev_build_date})" if prev_build_date else "기준")
+        ),
         "law_a_diff_first": f"{law_a_diff_first:+,}건",
         "first_law_ir": p2(pct(first_law["parsed"], first_law["units"])),
         "prev_hrs": f"{prev_sec / 3600:.1f}h" if prev_sec else "—",
@@ -954,7 +997,7 @@ def render_index(st: dict) -> str:
             <span class="font-code ok-text" style="font-size:11px;font-weight:600;">{esc(st['law_refs_diff_first'])}</span>
           </div>
           <div class="exec-val">{esc(st['law_refs'])}</div>
-          <div class="exec-sub font-num">원문 왕복 일치 {esc(st['rt_pct'])}</div>
+          <div class="exec-sub font-num">법령·행정규칙 기준 · 왕복 일치 {esc(st['rt_pct'])}</div>
         </a>
         <a href="#findingsList" class="exec-cell">
           <div class="exec-cell-top">
@@ -1270,7 +1313,7 @@ def md_inline(text: str) -> str:
     return s
 
 
-def md_to_html_with_toc(md: str) -> tuple[str, list[tuple[str, str]]]:
+def md_to_html_with_toc(md: str, st: dict | None = None) -> tuple[str, list[tuple[str, str]]]:
     """Minimal, deterministic GFM subset renderer with automatic h2 TOC anchors."""
     lines = md.splitlines()
     out: list[str] = []
@@ -1313,6 +1356,7 @@ def md_to_html_with_toc(md: str) -> tuple[str, list[tuple[str, str]]]:
         if s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip()):
             hdr = [c.strip() for c in s.strip("|").split("|")]
             is_hierarchy_tbl = len(hdr) >= 2 and hdr[0] == "코퍼스" and hdr[1] == "위계"
+            is_summary_tbl = len(hdr) >= 3 and hdr[0] == "지표" and hdr[1] == "값"
             i += 2
             rows_html = []
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -1320,6 +1364,15 @@ def md_to_html_with_toc(md: str) -> tuple[str, list[tuple[str, str]]]:
                 if is_hierarchy_tbl and len(cells) >= 2:
                     cells[0] = friendly_corpus_label(cells[0])
                     cells[1] = LEVEL_NAMES.get(cells[1], cells[1])
+                elif is_summary_tbl and len(cells) >= 3:
+                    if cells[0] == "유효 인용률":
+                        cells[0] = "유효 인용률 (전체 코퍼스)"
+                    elif cells[0] in ("IR 파싱률", "IR 파싱률 (전체 코퍼스)"):
+                        cells[0] = "IR 파싱률 (전체 코퍼스)"
+                        if cells[1] == "모름" and st and st.get("all_ir_str") not in (None, "미집계"):
+                            cells[1] = st["all_ir_str"]
+                            if cells[2].startswith("비교할 값 없음") and st.get("all_ir_diff_detail"):
+                                cells[2] = st["all_ir_diff_detail"]
                 rows_html.append("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in cells) + "</tr>")
                 i += 1
             out.append('<div class="table-scroll"><table class="data-table"><thead><tr>' + "".join(f"<th>{md_inline(h)}</th>" for h in hdr) + f'</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>')
@@ -1367,7 +1420,8 @@ def render_archive_page(md_path: Path, slug: str, st: dict, is_latest: bool) -> 
         "inLanguage": "ko-KR",
         "isPartOf": {"@type": "WebSite", "url": f"{BASE_URL}/"},
     }
-    body_html, toc_items = md_to_html_with_toc(md_path.read_text(encoding="utf-8"))
+    summary_st = st if canon_slug == st["latest_date"] else None
+    body_html, toc_items = md_to_html_with_toc(md_path.read_text(encoding="utf-8"), st=summary_st)
     toc_lis = "".join(f'<li><a href="#{esc(sid)}">{esc(lbl)}</a></li>' for sid, lbl in toc_items)
 
     dates = st["archive_dates"]
@@ -1599,7 +1653,7 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
     # llms.txt
     (out_dir / "llms.txt").write_text(
         "# klaw-lean4 검증 보고서\n\n"
-        f"> 대한민국 법령·자치법규({st['core_laws']:,}건) 및 8개 코퍼스({st['all_units']:,} 문장 단위)를 결정적 컴파일러와 Lean 4 커널로 검증한 정기 보고서 (LLM 0회).\n\n"
+        f"> 대한민국 법령·자치법규({st['core_laws']:,}건) 및 {st['corpora_count_latest']}종 코퍼스({st['all_units']:,} 문장 단위)를 결정적 컴파일러와 Lean 4 커널로 검증한 정기 보고서 (LLM 0회).\n\n"
         f"- [보고서 홈]({BASE_URL}/)\n"
         f"- [시계열 지표 JSONL]({BASE_URL}/data/metrics.jsonl)\n"
         f"- [원문 대조 발견 목록]({BASE_URL}/data/findings.jsonl)\n"
