@@ -85,6 +85,10 @@ def check_site(site: Path) -> None:
     assert not ("열린 버그 이슈가 없습니다" in idx and "집계 실패" in idx), "Unknown bug state rendered as zero"
     # Headline KPIs must carry their corpus basis.
     assert "IR 파싱률 (법령)" in idx, "KPI label missing corpus basis"
+    # Hierarchy table must not leak raw level code "9" or raw corpus keys.
+    assert "<td>9</td>" not in latest_html, "Raw level code 9 leaked in latest report table"
+    assert "<td>acr</td>" not in latest_html, "Raw corpus key acr leaked in latest report table"
+    assert "<td>adapSpecialDecc</td>" not in latest_html, "Raw corpus key adapSpecialDecc leaked in latest report table"
 
     ET.fromstring((site / "sitemap.xml").read_text(encoding="utf-8"))
     ET.fromstring((site / "feed.xml").read_text(encoding="utf-8"))

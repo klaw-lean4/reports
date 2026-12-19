@@ -35,7 +35,49 @@ CORPUS_LABELS = {
     "prec": "판례",
 }
 CORPUS_ORDER = ("law", "ordin", "licbyl", "trty", "detc", "decc", "expc", "prec")
-LEVEL_NAMES = {"0": "헌법", "1": "법률", "2": "대통령령", "3": "총리령·부령", "4": "행정규칙", "5": "자치법규 · 조례", "6": "규칙"}
+LEVEL_NAMES = {
+    "0": "헌법",
+    "1": "법률",
+    "2": "대통령령",
+    "3": "총리령·부령",
+    "4": "행정규칙",
+    "5": "자치법규 · 조례",
+    "6": "규칙",
+    "9": "판결·결정·해석(비법령)",
+}
+EXTRA_CORPUS_LABELS = {
+    "admbyl": "행정규칙 별표·서식",
+    "eflaw_current": "현행 법령(연혁)",
+    "eflaw_upcoming": "시행예정 법령",
+    "ordinbyl": "자치법규 별표·서식",
+    "public": "공공기관 규정",
+    "school": "학칙·학교규정",
+    "pi": "지방공기업·기타 규정",
+    "acr": "국민권익위 결정례",
+    "baiPvcs": "감사원 사전컨설팅",
+    "ecc": "고용노동위·기타 결정례",
+    "eiac": "고용보험심사위 결정례",
+    "fsc": "금융위 결정례",
+    "ftc": "공정위 결정례",
+    "iaciac": "산재보험재심사위 결정례",
+    "kcc": "방통위 결정례",
+    "nhrck": "국가인권위 결정례",
+    "nlrc": "노동위 결정례",
+    "oclt": "중앙토지수용위 재결례",
+    "ppc": "개인정보위 결정례",
+}
+
+
+def friendly_corpus_label(raw: str) -> str:
+    if raw in CORPUS_LABELS:
+        return CORPUS_LABELS[raw]
+    if raw in EXTRA_CORPUS_LABELS:
+        return EXTRA_CORPUS_LABELS[raw]
+    if raw.endswith("CgmExpc") and len(raw) > 7:
+        return f"부처 법령해석 ({raw[:-7].upper()})"
+    if raw.endswith("SpecialDecc") and len(raw) > 11:
+        return f"특별행정심판 ({raw[:-11].upper()})"
+    return raw
 KIND_LABELS = {
     "danglingArticle": "없는 조 인용",
     "danglingPara": "없는 항 인용",
@@ -1270,10 +1312,14 @@ def md_to_html_with_toc(md: str) -> tuple[str, list[tuple[str, str]]]:
             continue
         if s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip()):
             hdr = [c.strip() for c in s.strip("|").split("|")]
+            is_hierarchy_tbl = len(hdr) >= 2 and hdr[0] == "코퍼스" and hdr[1] == "위계"
             i += 2
             rows_html = []
             while i < len(lines) and lines[i].strip().startswith("|"):
                 cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if is_hierarchy_tbl and len(cells) >= 2:
+                    cells[0] = friendly_corpus_label(cells[0])
+                    cells[1] = LEVEL_NAMES.get(cells[1], cells[1])
                 rows_html.append("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in cells) + "</tr>")
                 i += 1
             out.append('<div class="table-scroll"><table class="data-table"><thead><tr>' + "".join(f"<th>{md_inline(h)}</th>" for h in hdr) + f'</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>')
