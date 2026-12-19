@@ -83,8 +83,20 @@ def check_site(site: Path) -> None:
         assert feed_updated and feed_updated.group(1)[:10] >= archive[-1], "Feed updated before newest report"
     # Unknown GitHub state must not render as zero open bugs.
     assert not ("열린 버그 이슈가 없습니다" in idx and "집계 실패" in idx), "Unknown bug state rendered as zero"
-    # Headline KPIs must carry their corpus basis.
-    assert "IR 파싱률 (법령)" in idx, "KPI label missing corpus basis"
+    # Headline KPIs must carry their corpus basis on both dashboard and latest report.
+    assert "IR 파싱률 (법령)" in idx, "KPI label missing law corpus basis"
+    assert "유효 인용률 (법령)" in idx, "Citation KPI label missing law corpus basis"
+    assert "통합 IR 파싱률 (전체 코퍼스)" in idx, "All-corpora IR KPI label missing basis"
+    assert "통합 유효 인용률 (전체 코퍼스)" in idx, "All-corpora citation KPI label missing basis"
+    assert "<td>모름</td>" not in latest_html, "Latest report rendered unknown IR rate despite metrics.jsonl data"
+    assert "IR 파싱률 (전체 코퍼스)" in latest_html, "Latest report summary missing all-corpora IR basis"
+    assert "유효 인용률 (전체 코퍼스)" in latest_html, "Latest report summary missing all-corpora citation basis"
+    llms_txt = (site / "llms.txt").read_text(encoding="utf-8")
+    assert "8개 코퍼스" not in llms_txt, "Hardcoded stale 8-corpus count in llms.txt"
+    # Hierarchy table must not leak raw level code "9" or raw corpus keys.
+    assert "<td>9</td>" not in latest_html, "Raw level code 9 leaked in latest report table"
+    assert "<td>acr</td>" not in latest_html, "Raw corpus key acr leaked in latest report table"
+    assert "<td>adapSpecialDecc</td>" not in latest_html, "Raw corpus key adapSpecialDecc leaked in latest report table"
 
     ET.fromstring((site / "sitemap.xml").read_text(encoding="utf-8"))
     ET.fromstring((site / "feed.xml").read_text(encoding="utf-8"))
@@ -97,11 +109,91 @@ def check_site(site: Path) -> None:
     print(f"SITE CHECK OK ({site})")
 
 
+def check_synthetic_edge_cases(repo_root: Path) -> None:
+    """Positive & negative data-integrity controls for Issue #2."""
+    import shutil
+    import tempfile
+    import build_site
+
+    with tempfile.TemporaryDirectory(prefix="klaw-reports-test-") as tmp_s:
+        tmp = Path(tmp_s)
+        for sub in ("assets",):
+            shutil.copytree(repo_root / sub, tmp / sub)
+        (tmp / "data").mkdir(parents=True, exist_ok=True)
+        (tmp / "reports").mkdir(parents=True, exist_ok=True)
+
+        row_prev = {
+            "finished": "2026-12-16T09:00:00+09:00",
+            "commit": "1111111222222233333334444444555555566666",
+            "snapshot": {"date": "2026-12-14"},
+            "build": {"seconds": 3600, "peak_bytes": 1073741824},
+            "corpora": {
+                "law": {"laws": 100, "units": 1000, "parsed": 990, "refs": 500, "refs_ok": 490,
+                        "grade_a": 10, "grade_c": 2, "grade_m": 5, "resolved": 3,
+                        "roundtrip_ok": 100, "roundtrip_checked": 100, "audit_declarations": 2000},
+                "ordin": {"laws": 200, "units": 2000, "parsed": 1980, "refs": 600, "refs_ok": 580,
+                          "grade_a": 20, "grade_c": 4, "grade_m": 8, "resolved": 6,
+                          "roundtrip_ok": 200, "roundtrip_checked": 200, "audit_declarations": None},
+                "lsAbrv": {"laws": 1, "units": 500, "parsed": None, "refs": 0, "refs_ok": None,
+                           "grade_a": 0, "grade_c": 0, "grade_m": 0, "resolved": 0,
+                           "roundtrip_ok": 0, "roundtrip_checked": 0, "audit_declarations": None},
+            },
+        }
+        row_curr = json.loads(json.dumps(row_prev))
+        row_curr["finished"] = "2026-12-17T11:00:00+09:00"
+        row_curr["commit"] = "abcdef1234567890abcdef1234567890abcdef12"
+        row_curr["corpora"]["law"]["parsed"] = 995
+        (tmp / "data/metrics.jsonl").write_text(
+            json.dumps(row_prev) + "\n" + json.dumps(row_curr) + "\n", encoding="utf-8"
+        )
+        (tmp / "data/findings.jsonl").write_text("", encoding="utf-8")
+
+        # Negative control: empty sources {}, missing GitHub bug section, report date newer than build date, and '모름' IR cell.
+        (tmp / "data/build.json").write_text(json.dumps({"sources": {}, "levels": {}}), encoding="utf-8")
+        md_neg = (
+            "# klaw-lean4 보고서 2026-12-18\n\n## 1. 한 쪽 요약\n\n"
+            "| 지표 | 값 | 증감 · 비교한 때 | 출처 |\n|---|---:|---|---|\n"
+            "| 유효 인용률 | 97.27% | +0.00%p · 앞 빌드(2026-12-16) | [^m] |\n"
+            "| IR 파싱률 | 모름 | 비교할 값 없음 · 앞 빌드(2026-12-16) | [^m] |\n\n"
+            "## 3. 분야별 현황\n\n| 코퍼스 | 위계 | 문장 단위 | IR 파싱률 |\n|---|---|---:|---:|\n"
+            "| acr | 9 | 10 | 100.00% |\n\n[^m]: metrics\n"
+        )
+        (tmp / "reports/2026-12-18.md").write_text(md_neg, encoding="utf-8")
+        (tmp / "reports/latest.md").write_text(md_neg, encoding="utf-8")
+
+        out_neg = tmp / "_out_neg"
+        build_site.build(tmp, out_neg, use_github_api=False)
+        idx_neg = (out_neg / "index.html").read_text(encoding="utf-8")
+        lat_neg = (out_neg / "reports/latest/index.html").read_text(encoding="utf-8")
+        assert "카탈로그 0건" not in idx_neg
+        assert "EDITION 2026-12-18" in idx_neg and "BUILD 2026-12-17" in idx_neg
+        assert "집계 실패" in idx_neg and "열린 버그 이슈가 없습니다" not in idx_neg
+        assert "<td>모름</td>" not in lat_neg and "99.17%" in lat_neg
+        assert "<td>9</td>" not in lat_neg and "<td>acr</td>" not in lat_neg
+
+        # Positive control: populated sources and explicit 0 open bugs section.
+        (tmp / "data/build.json").write_text(
+            json.dumps({"sources": {"law": {"catalog": 120, "valid": 118}}, "levels": {}}),
+            encoding="utf-8",
+        )
+        md_pos = md_neg + "\n## 6. 진행 상황\n\n### 열린 버그\n\n전체 0건\n"
+        (tmp / "reports/latest.md").write_text(md_pos, encoding="utf-8")
+        out_pos = tmp / "_out_pos"
+        build_site.build(tmp, out_pos, use_github_api=False)
+        idx_pos = (out_pos / "index.html").read_text(encoding="utf-8")
+        assert "120건" in idx_pos and "118건" in idx_pos
+        assert "열린 버그 이슈가 없습니다." in idx_pos and "집계 실패" not in idx_pos
+
+    print("SYNTHETIC EDGE CONTROLS OK")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", type=Path, default=Path("_site"))
     a = ap.parse_args()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     check_site(a.site)
+    check_synthetic_edge_cases(Path(__file__).resolve().parent.parent)
     return 0
 
 
