@@ -192,8 +192,11 @@ def main() -> int:
     ap.add_argument("--site", type=Path, default=Path("_site"))
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    repo_root = Path(__file__).resolve().parent.parent
+    import check_supply_chain
+    check_supply_chain.run_all(repo_root)
     check_site(a.site)
-    check_synthetic_edge_cases(Path(__file__).resolve().parent.parent)
+    check_synthetic_edge_cases(repo_root)
     return 0
 
 

@@ -1,0 +1,21 @@
+# INV-08 공급망 핀 자동 갱신 설정 (자동 병합 금지 — 사람 리뷰 필수)
+# klaw-lean4/reports 기본 브랜치는 main 단일 브랜치이므로 target-branch: "main" 고정
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(deps)"
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"

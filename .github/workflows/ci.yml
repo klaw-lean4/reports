@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned image dependencies
+        run: pip install --quiet -r requirements.txt
+      - name: Run supply-chain gate
+        run: python3 scripts/check_supply_chain.py
+      - name: Build static report site
+        run: python3 scripts/build_site.py --out _site
+      - name: Verify SEO, HTML, JSON-LD, OG PNG, and gates
+        run: python3 scripts/test_build_site.py --site _site
