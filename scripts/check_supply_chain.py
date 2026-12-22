@@ -50,9 +50,36 @@ import os
 import re
 import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+
+# --- Checker self-integrity (INV-10): execution evidence -------------------
+# Every stage of check_repo() records its name here as it completes.
+# run_all() snapshots the evidence produced by the *live* check (before the
+# self-tests can pollute it) and fails closed unless it exactly equals
+# _REQUIRED_EVIDENCE.  An early `return` inserted at the top of run_all() or
+# check_repo(), or emptying the required-evidence list, therefore cannot
+# turn this gate into a vacuous exit 0.
+_EXECUTED_EVIDENCE: set[str] = set()
+_REQUIRED_EVIDENCE = frozenset({
+    "manifest_guard",
+    "requirements",
+    "dependabot",
+    "workflow:ci.yml",
+    "workflow:pages.yml",
+    "actions",
+    "python_versions",
+})
+_MIN_POS_CONTROLS = 15
+_MIN_NEG_CONTROLS = 66
+
+
+def _record_evidence(name: str) -> None:
+    _EXECUTED_EVIDENCE.add(name)
+
 
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 IMAGE_DIGEST_RE = re.compile(r"^[A-Za-z0-9_./:-]+@sha256:(?!0{64}$)[0-9a-f]{64}$")
@@ -1708,18 +1735,21 @@ def check_repo(base: Path) -> list[str]:
                 f"unexpected manifest/config `{path.relative_to(base)}` in pure-Python reports repo "
                 "(extend check_supply_chain.py before introducing Cargo/Node/pip-config files)"
             )
+    _record_evidence("manifest_guard")
 
     req_path = base / "requirements.txt"
     if not req_path.is_file():
         errs.append("missing root requirements.txt")
     else:
         errs.extend(check_requirements_text(req_path.read_text(encoding="utf-8")))
+    _record_evidence("requirements")
 
     dep_path = base / ".github" / "dependabot.yml"
     if not dep_path.is_file():
         errs.append("missing .github/dependabot.yml")
     else:
         errs.extend(check_dependabot_text(dep_path.read_text(encoding="utf-8")))
+    _record_evidence("dependabot")
 
     wf_dir = base / ".github" / "workflows"
     if not wf_dir.is_dir():
@@ -1748,6 +1778,7 @@ def check_repo(base: Path) -> list[str]:
             seen_py_versions=py_versions,
         )
         errs.extend(w_errs)
+        _record_evidence(f"workflow:{wf.name}")
 
     actions_dir = base / ".github" / "actions"
     if actions_dir.is_symlink():
@@ -1770,10 +1801,13 @@ def check_repo(base: Path) -> list[str]:
             )
             errs.extend(a_errs)
 
+    _record_evidence("actions")
+
     if not py_versions:
         errs.append("no pinned `actions/setup-python` `python-version` found across workflows (INV-03)")
     elif len(py_versions) > 1:
         errs.append(f"divergent `actions/setup-python` versions across workflows: {sorted(py_versions)}")
+    _record_evidence("python_versions")
 
     return errs
 
@@ -2526,22 +2560,117 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         )
         expect_fail("invalid YAML escape rejected", "invalid or unsupported YAML escape sequence")
 
+
+        # NEG 47-50: Checker self-integrity mutations must fail closed (INV-10).
+        # Mutate a copy of this checker inside the isolated fixture and run it
+        # as a subprocess; every mutation must exit non-zero.
+        checker_path = base / "scripts" / "check_supply_chain.py"
+        orig_checker = checker_path.read_text(encoding="utf-8")
+
+        def expect_checker_fail(label: str, mutated: str) -> None:
+            nonlocal neg_count
+            assert mutated != orig_checker, f"NEG `{label}` mutation did not apply"
+            checker_path.write_text(mutated, encoding="utf-8")
+            try:
+                proc = subprocess.run(
+                    [sys.executable, str(checker_path)],
+                    cwd=base, capture_output=True, text=True, timeout=300,
+                )
+            finally:
+                checker_path.write_text(orig_checker, encoding="utf-8")
+            assert proc.returncode != 0, (
+                f"NEG `{label}` mutated checker exited 0: {proc.stdout} {proc.stderr}"
+            )
+            neg_count += 1
+            reset_all()
+
+        # NEG 47: Early `return` at the top of run_all() skips every check.
+        expect_checker_fail(
+            "early return in run_all",
+            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return\n", orig_checker, count=1),
+        )
+        # NEG 48: Early `return []` at the top of check_repo() skips every check.
+        expect_checker_fail(
+            "early return in check_repo",
+            re.sub(r"(def check_repo\(base: Path\)[^:]*:\n)", r"\1    return []\n", orig_checker, count=1),
+        )
+        # NEG 49: Emptying the required-evidence (check) list.
+        expect_checker_fail(
+            "emptied required-evidence list",
+            re.sub(r"_REQUIRED_EVIDENCE = frozenset\(\{.*?\}\)",
+                   "_REQUIRED_EVIDENCE = frozenset()", orig_checker, count=1, flags=re.S),
+        )
+        # NEG 50: `raise SystemExit(0)` at the top of run_all().
+        expect_checker_fail(
+            "SystemExit(0) in run_all",
+            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    raise SystemExit(0)\n", orig_checker, count=1),
+        )
+
     return pos_count, neg_count
 
 
-def run_all(root: Path) -> None:
+def run_all(root: Path) -> tuple[int, int]:
+    _EXECUTED_EVIDENCE.clear()
     live_errs = check_repo(root)
+    live_evidence = frozenset(_EXECUTED_EVIDENCE)
     if live_errs:
         for err in live_errs:
             print(f"SUPPLY-CHAIN FAIL: {err}", file=sys.stderr)
         raise SystemExit(1)
+    # Self-integrity: the live check must prove every required stage ran.
+    # Exact equality (plus a floor on the list size) means an early return,
+    # a skipped stage, or an emptied _REQUIRED_EVIDENCE all fail closed.
+    if len(_REQUIRED_EVIDENCE) < 7 or live_evidence != _REQUIRED_EVIDENCE:
+        print(
+            "SUPPLY-CHAIN FAIL: checker self-integrity: executed evidence "
+            f"{sorted(live_evidence)} != required {sorted(_REQUIRED_EVIDENCE)}",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
     pos_n, neg_n = run_self_tests(root)
-    print(f"SUPPLY-CHAIN CHECK OK (2 workflows, dependabot actions+pip -> main, {pos_n} POS + {neg_n} NEG controls)")
+    if pos_n < _MIN_POS_CONTROLS or neg_n < _MIN_NEG_CONTROLS:
+        print(
+            "SUPPLY-CHAIN FAIL: checker self-integrity: control counts "
+            f"{pos_n} POS + {neg_n} NEG below minimum "
+            f"{_MIN_POS_CONTROLS} POS + {_MIN_NEG_CONTROLS} NEG",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    print(
+        "SUPPLY-CHAIN CHECK OK (2 workflows, dependabot actions+pip -> main, "
+        f"{pos_n} POS + {neg_n} NEG controls, {len(live_evidence)} evidence stages)"
+    )
+    return pos_n, neg_n
 
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    run_all(repo_root)
+    try:
+        result = run_all(repo_root)
+    except SystemExit as exc:
+        # A SystemExit(0) raised before run_all() proves execution (e.g.
+        # inserted at its top) must not become a vacuous pass.
+        if exc.code in (0, None):
+            print(
+                "SUPPLY-CHAIN FAIL: checker self-integrity: run_all exited 0 "
+                "without execution evidence",
+                file=sys.stderr,
+            )
+            return 1
+        raise
+    if (
+        not isinstance(result, tuple)
+        or len(result) != 2
+        or result[0] < _MIN_POS_CONTROLS
+        or result[1] < _MIN_NEG_CONTROLS
+    ):
+        # Early `return` in run_all() lands here with result=None.
+        print(
+            "SUPPLY-CHAIN FAIL: checker self-integrity: run_all returned "
+            f"{result!r} without completing all checks",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
