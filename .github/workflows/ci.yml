@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned image dependencies
-        run: pip install --quiet -r requirements.txt
+        run: pip install --quiet --require-hashes --no-deps -r requirements.txt
       - name: Run supply-chain gate
         run: python3 scripts/check_supply_chain.py
       - name: Build static report site

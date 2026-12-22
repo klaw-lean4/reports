@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supply-chain pinning & workflow security gate for klaw-lean4/reports (INV-08, INV-10).
+"""Supply-chain pinning & workflow security gate for klaw-lean4/reports (INV-03, INV-08, INV-10).
 
 Applicability to klaw-lean4/reports:
 - Repository type: Pure Python static report builder (default branch `main`; no `develop` branch).
@@ -10,15 +10,25 @@ Applicability to klaw-lean4/reports:
   2. `.github/workflows/*.{yml,yaml}` and `.github/actions/**/action.{yml,yaml}` audit:
      - 40-char lowercase commit SHA pinning on all `uses:` steps (including quoted/colon-spaced
        keys and multi-line plain scalars; flow mappings, anchors/aliases/tags, and block-scalar
-       `uses:` fail closed).
+       `uses:` fail closed), plus strict path-traversal & symlink containment under
+       `.github/actions/<subdir>` for local composite actions (`Path.is_relative_to`).
      - `@sha256:<64-non-zero-lowercase-hex>` digest pinning on all job `container:`,
        `services.<id>`, and `docker://` image references (`reports#5` GAP 3).
      - Top-level `permissions: contents: read`, least-privilege job permissions (`pages: write` /
        `id-token: write` allowed exclusively on the `deploy` job of non-`pull_request` `pages.yml`),
-       `pull_request_target` rejection, and `actions/checkout` `persist-credentials: false` +
-       `actions/setup-python` explicit `python-version` parity.
-  3. Python dependency pinning (`requirements.txt` exact `==` pins for `pillow`, `fonttools`,
-     `brotli`, forbidding custom index/VCS/URL/editable flags and ad-hoc unpinned `pip install`).
+       `pull_request_target` rejection, GitHub-hosted runner allowlist (`self-hosted` forbidden),
+       `secrets: inherit` / PR-workflow `secrets.*` rejection, and `actions/checkout`
+       `persist-credentials: false` + mandatory preceding `actions/setup-python` explicit
+       `python-version` parity across workflows.
+     - Non-vacuous CI self-wiring (`INV-03`): `ci.yml` must trigger on `pull_request` and `push`
+       for `main` without path/branch-ignore filters, `pages.yml` `deploy` must `needs: build`, and
+       `ci.yml:check` + `pages.yml:build` must execute the exact standalone `run:` commands
+       `python3 scripts/check_supply_chain.py` and `python3 scripts/test_build_site.py --site _site`
+       with no `if:` or `continue-on-error:` bypass.
+  3. Python dependency & hash pinning (`requirements.txt` exact `==` pins with verified
+     `--hash=sha256:<64-non-zero-lowercase-hex>` digests for `pillow`, `fonttools`, `brotli`,
+     consumed exclusively via `pip install ... --require-hashes --no-deps -r requirements.txt` with
+     zero extra positional packages or extra `-r` files).
 - Not Applicable (NA) with fail-closed guard:
   - Rust/Cargo manifest `[patch]`/`.cargo/config.toml` `replace-with`/workspace git `branch` and
     Node/npm manifest rules are NA because `reports` contains zero Rust or Node packages; if any
@@ -27,7 +37,9 @@ Applicability to klaw-lean4/reports:
 """
 from __future__ import annotations
 
+import os
 import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -36,13 +48,19 @@ from pathlib import Path
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 IMAGE_DIGEST_RE = re.compile(r"^[A-Za-z0-9_./:-]+@sha256:(?!0{64}$)[0-9a-f]{64}$")
 REQ_PIN_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9]+\.[0-9]+(?:\.[0-9]+)?)$")
+REQ_HASH_RE = re.compile(r"^--hash=sha256:(?!0{64}$)[0-9a-f]{64}$")
 PY_VER_RE = re.compile(r"^3\.[0-9]+(?:\.[0-9]+)?$")
 AUTOMERGE_DEP_RE = re.compile(r"(?:auto[-_\s]?merge|enablePullRequestAutoMerge)", re.IGNORECASE)
 AUTOMERGE_WF_RE = re.compile(
     r"(?:\bgh\s+pr\s+merge\b|--auto\b|auto[-_]?merge|enablePullRequestAutoMerge)",
     re.IGNORECASE,
 )
-PIP_INSTALL_RE = re.compile(r"\bpip3?\s+install\b")
+PIP_WORD_RE = re.compile(r"(?:^|[\s;&|(/])pip3?\b")
+PYTHON_WORD_RE = re.compile(r"(?:^|[\s;&|(/])python3?(?:\.\d+)?\b")
+SECRET_DOT_RE = re.compile(r"\bsecrets\s*\.\s*([A-Za-z0-9_]+)")
+SECRET_BRACKET_RE = re.compile(r"\bsecrets\s*\[")
+SHELL_CHAIN_SPLIT_RE = re.compile(r"(?:&&|\|\||[;|])")
+
 DISALLOWED_PIP_TOKENS = (
     "--index-url",
     "--extra-index-url",
@@ -54,6 +72,19 @@ DISALLOWED_PIP_TOKENS = (
     "https://",
     "file:",
 )
+ALLOWED_PIP_FLAGS = {
+    "-q",
+    "--quiet",
+    "--no-cache-dir",
+    "--disable-pip-version-check",
+    "--require-hashes",
+    "--no-deps",
+}
+ALLOWED_GITHUB_RUNNERS = {
+    "ubuntu-latest",
+    "ubuntu-24.04",
+    "ubuntu-22.04",
+}
 
 ALLOWED_DEP_ENTRY_KEYS = {
     "directory",
@@ -73,6 +104,11 @@ FORBIDDEN_MANIFEST_NAMES = {
     "pip.conf",
     "pyproject.toml",
 }
+
+REQUIRED_GATE_COMMANDS = (
+    "python3 scripts/check_supply_chain.py",
+    "python3 scripts/test_build_site.py --site _site",
+)
 
 
 def strip_yaml_comment(line: str) -> str:
@@ -202,47 +238,180 @@ def is_block_scalar_header(val: str) -> bool:
     return bool(val) and val[0] in ("|", ">") and all(c in "+-0123456789" for c in val[1:])
 
 
-def check_pip_run_line(ctx: str, lineno: int, line: str, errs: list[str]) -> None:
-    if not PIP_INSTALL_RE.search(line):
-        return
+def check_pip_run_line(ctx: str, lineno: int, line: str, errs: list[str]) -> bool:
+    """Validate every pip command on a workflow `run:` line (fail-closed; INV-08).
+
+    Returns True iff at least one `pip` command was present on `line`.
+    """
+    if not PIP_WORD_RE.search(line):
+        return False
+
     for bad in DISALLOWED_PIP_TOKENS:
         if bad in line:
             errs.append(f"{ctx}:{lineno}: disallowed pip install option/target `{bad}`")
-    if not re.search(r"(?:-r|--requirement)\s+requirements\.txt(?:\s|$)", line):
-        errs.append(
-            f"{ctx}:{lineno}: `pip install` must install pinned dependencies via `-r requirements.txt`"
-        )
+
+    if line.rstrip().endswith("\\"):
+        errs.append(f"{ctx}:{lineno}: multi-line backslash continuation in `pip` command is forbidden")
+        return True
+    if "$" in line or "`" in line:
+        errs.append(f"{ctx}:{lineno}: shell expansion/subshell in `pip` command is forbidden")
+        return True
+
+    saw_pip = False
+    for raw_seg in SHELL_CHAIN_SPLIT_RE.split(line):
+        seg = raw_seg.strip()
+        if not seg or not PIP_WORD_RE.search(seg):
+            continue
+        try:
+            toks = shlex.split(seg, posix=True)
+        except ValueError as exc:
+            errs.append(f"{ctx}:{lineno}: malformed shell quoting in `pip` command ({exc})")
+            continue
+        while toks and "=" in toks[0] and not toks[0].startswith("-"):
+            toks = toks[1:]
+        if not toks:
+            continue
+
+        exe = os.path.basename(toks[0])
+        if exe in ("pip", "pip3"):
+            sub_idx = 1
+        elif exe.startswith("python") and len(toks) >= 3 and toks[1] == "-m" and toks[2] in ("pip", "pip3"):
+            sub_idx = 3
+        else:
+            errs.append(f"{ctx}:{lineno}: unsupported pip invocation `{seg}`")
+            continue
+
+        saw_pip = True
+        if len(toks) <= sub_idx or toks[sub_idx] != "install":
+            errs.append(f"{ctx}:{lineno}: unsupported pip subcommand in `{seg}` (only pinned `install` allowed)")
+            continue
+
+        args = toks[sub_idx + 1 :]
+        seen_flags: set[str] = set()
+        req_files: list[str] = []
+        extra_args: list[str] = []
+        i = 0
+        while i < len(args):
+            arg = args[i]
+            if arg in ("-r", "--requirement"):
+                if i + 1 >= len(args):
+                    errs.append(f"{ctx}:{lineno}: `{arg}` missing requirement file path")
+                    i += 1
+                    continue
+                req_files.append(args[i + 1])
+                i += 2
+                continue
+            if arg.startswith("--requirement="):
+                req_files.append(arg.split("=", 1)[1])
+                i += 1
+                continue
+            if arg.startswith("-r") and len(arg) > 2:
+                req_files.append(arg[2:])
+                i += 1
+                continue
+            if arg in ALLOWED_PIP_FLAGS:
+                seen_flags.add(arg)
+                i += 1
+                continue
+            extra_args.append(arg)
+            i += 1
+
+        if extra_args:
+            errs.append(
+                f"{ctx}:{lineno}: `pip install` forbids extra packages/options {extra_args} "
+                "(must install pinned dependencies via `-r requirements.txt` only)"
+            )
+        if req_files != ["requirements.txt"]:
+            errs.append(
+                f"{ctx}:{lineno}: `pip install` must install pinned dependencies via sole "
+                f"`-r requirements.txt` (got requirement targets {req_files})"
+            )
+        missing_flags = [f for f in ("--require-hashes", "--no-deps") if f not in seen_flags]
+        if missing_flags:
+            errs.append(
+                f"{ctx}:{lineno}: `pip install` must pass {' and '.join(missing_flags)} "
+                "to enforce cryptographic hash verification and block unpinned transitive fetches"
+            )
+    return saw_pip
 
 
 def check_requirements_text(txt: str) -> list[str]:
     errs: list[str] = []
     seen_pkgs: set[str] = set()
+    logical_entries: list[tuple[int, str]] = []
+    cur_parts: list[str] = []
+    cur_start_line = 1
+
     for lineno, raw in enumerate(txt.splitlines(), 1):
         if "\t" in raw:
             errs.append(f"requirements.txt:{lineno}: tab character forbidden")
             continue
         clean = strip_yaml_comment(raw).strip()
         if not clean:
+            if cur_parts:
+                errs.append(
+                    f"requirements.txt:{lineno}: blank/comment line inside backslash continuation is forbidden"
+                )
+                cur_parts.clear()
             continue
-        if clean.startswith("-"):
-            errs.append(f"requirements.txt:{lineno}: CLI/index flag `{clean}` is forbidden (INV-08)")
+        if not cur_parts:
+            cur_start_line = lineno
+        if clean.endswith("\\"):
+            body = clean[:-1].strip()
+            if not body:
+                errs.append(f"requirements.txt:{lineno}: empty backslash continuation line is forbidden")
+                cur_parts.clear()
+                continue
+            cur_parts.append(body)
+        else:
+            cur_parts.append(clean)
+            logical_entries.append((cur_start_line, " ".join(cur_parts)))
+            cur_parts.clear()
+
+    if cur_parts:
+        errs.append(f"requirements.txt:{cur_start_line}: dangling trailing backslash continuation at EOF")
+
+    for lineno, entry in logical_entries:
+        if entry.startswith("-"):
+            errs.append(f"requirements.txt:{lineno}: CLI/index flag `{entry}` is forbidden (INV-08)")
             continue
-        if any(tok in clean for tok in ("git+", "http://", "https://", "file:", "@", ";", "[")):
+        tokens = entry.split()
+        pkg_tok = tokens[0]
+        opt_toks = tokens[1:]
+        if any(tok in pkg_tok for tok in ("git+", "http://", "https://", "file:", "@", ";", "[")):
             errs.append(
-                f"requirements.txt:{lineno}: VCS/URL/marker/extras spec `{clean}` is forbidden (INV-08)"
+                f"requirements.txt:{lineno}: VCS/URL/marker/extras spec `{pkg_tok}` is forbidden (INV-08)"
             )
             continue
-        m = REQ_PIN_RE.match(clean)
+        m = REQ_PIN_RE.match(pkg_tok)
         if not m:
             errs.append(
-                f"requirements.txt:{lineno}: dependency `{clean}` must use exact `name==X.Y[.Z]` pin"
+                f"requirements.txt:{lineno}: dependency `{pkg_tok}` must use exact `name==X.Y[.Z]` pin"
             )
             continue
+        if not opt_toks:
+            errs.append(
+                f"requirements.txt:{lineno}: dependency `{pkg_tok}` must include at least one "
+                "`--hash=sha256:<64-lowercase-hex>` digest"
+            )
+        else:
+            seen_hashes: set[str] = set()
+            for ot in opt_toks:
+                if not REQ_HASH_RE.match(ot):
+                    errs.append(
+                        f"requirements.txt:{lineno}: invalid option/hash `{ot}` on `{pkg_tok}` "
+                        "(only `--hash=sha256:<64-non-zero-lowercase-hex>` is allowed)"
+                    )
+                elif ot in seen_hashes:
+                    errs.append(f"requirements.txt:{lineno}: duplicate hash `{ot}` on `{pkg_tok}`")
+                else:
+                    seen_hashes.add(ot)
         norm_name = re.sub(r"[-_.]+", "-", m.group(1)).lower()
         if norm_name in seen_pkgs:
             errs.append(f"requirements.txt:{lineno}: duplicate package `{norm_name}`")
             continue
         seen_pkgs.add(norm_name)
+
     missing = sorted(REQUIRED_REQ_PACKAGES - seen_pkgs)
     if missing:
         errs.append(f"requirements.txt: missing required pinned package(s): {missing}")
@@ -415,6 +584,16 @@ def check_dependabot_text(dtxt: str) -> list[str]:
     return errs
 
 
+def _parse_flow_str_list(val: str) -> list[str] | None:
+    s = val.strip()
+    if s.startswith("[") and s.endswith("]"):
+        inner = s[1:-1].strip()
+        if not inner:
+            return []
+        return [unquote_scalar(p.strip()) for p in inner.split(",") if p.strip()]
+    return None
+
+
 def check_workflow_or_action_text(
     root: Path,
     name: str,
@@ -429,27 +608,60 @@ def check_workflow_or_action_text(
     top_contents_read = False
     has_pull_request_trigger = False
     in_on_section = False
+    on_event_indent: int | None = None
+    active_on_event: str | None = None
+    on_events: dict[str, dict] = {}
     in_jobs_section = False
     jobs_child_indent: int | None = None
     current_job: str | None = None
+    jobs_seen: dict[str, dict] = {}
     job_uses_deploy_pages: dict[str, bool] = {}
     job_elevated_perms: list[tuple[int, str, str, str]] = []
+    secret_refs: list[tuple[int, str]] = []
 
     perm_block: tuple[int, bool, str | None] | None = None  # (indent, is_top, job_name)
     container_block: tuple[int, int, list[bool]] | None = None
     services_block: tuple[int, int, list[int]] | None = None
     active_service: tuple[int, int, str, list[bool]] | None = None
+    runs_on_block: tuple[int, str] | None = None
+    needs_block: tuple[int, str] | None = None
+    on_branches_block: tuple[int, str] | None = None
     steps_block_indent: int | None = None
     current_step: dict | None = None
     steps_collected: list[dict] = []
     pending_uses: tuple[int, int, dict | None] | None = None
-    block_scalar: tuple[int, bool] | None = None  # (indent, is_run_script)
+    block_scalar: tuple[int, bool, dict | None] | None = None  # (indent, is_run_script, step_obj)
 
     def finalize_step() -> None:
         nonlocal current_step
         if current_step is not None:
             steps_collected.append(current_step)
+            jname = current_step.get("job")
+            if jname and jname in jobs_seen:
+                jobs_seen[jname]["steps"].append(current_step)
             current_step = None
+
+    def scan_secret_refs(lineno: int, text_line: str) -> None:
+        if SECRET_BRACKET_RE.search(text_line):
+            secret_refs.append((lineno, "<bracket>"))
+        for m in SECRET_DOT_RE.finditer(text_line):
+            secret_refs.append((lineno, m.group(1)))
+
+    def check_runner_label(lineno: int, job_name: str, raw_runner: str) -> None:
+        if "self-hosted" in raw_runner.lower():
+            errs.append(f"{name}:{lineno}: job `{job_name}` uses forbidden `self-hosted` runner (`{raw_runner}`)")
+            return
+        flow_items = _parse_flow_str_list(raw_runner)
+        labels = flow_items if flow_items is not None else [unquote_scalar(raw_runner)]
+        if not labels:
+            errs.append(f"{name}:{lineno}: job `{job_name}` declares empty `runs-on`")
+            return
+        for lbl in labels:
+            if "self-hosted" in lbl.lower() or lbl not in ALLOWED_GITHUB_RUNNERS:
+                errs.append(
+                    f"{name}:{lineno}: job `{job_name}` runner `{lbl}` is not in allowed GitHub-hosted set "
+                    f"{sorted(ALLOWED_GITHUB_RUNNERS)}"
+                )
 
     def check_image_digest(lineno: int, raw_img: str, ctx: str) -> None:
         img = unquote_scalar(raw_img)
@@ -472,15 +684,40 @@ def check_workflow_or_action_text(
         if target.startswith("docker://"):
             check_image_digest(lineno, target[len("docker://") :], "docker:// action")
             return
-        if target.startswith("./"):
-            if not target.startswith("./.github/actions/"):
+        if target.startswith("./") or target.startswith("../"):
+            if "\\" in target or not target.startswith("./.github/actions/"):
                 errs.append(f"{name}:{lineno}: local action `{target}` must reside under `./.github/actions/`")
                 return
-            act_dir = (root / target[2:]).resolve()
-            actions_root = (root / ".github" / "actions").resolve()
-            if not str(act_dir).startswith(str(actions_root)) or not (
-                (act_dir / "action.yml").is_file() or (act_dir / "action.yaml").is_file()
+            rel_sub = target[len("./.github/actions/") :]
+            sub_parts = [p for p in rel_sub.split("/") if p != ""]
+            raw_rel_parts = Path(target[2:]).parts
+            if (
+                not sub_parts
+                or "//" in target
+                or any(seg in (".", "..") for seg in sub_parts)
+                or any(seg in (".", "..") for seg in raw_rel_parts)
             ):
+                errs.append(
+                    f"{name}:{lineno}: local action `{target}` contains forbidden path traversal segment"
+                )
+                return
+            actions_root = (root / ".github" / "actions").resolve()
+            probe = root / ".github" / "actions"
+            if probe.is_symlink():
+                errs.append(f"{name}:{lineno}: symlinked `.github/actions` directory is forbidden")
+                return
+            for seg in sub_parts:
+                probe = probe / seg
+                if probe.is_symlink():
+                    errs.append(f"{name}:{lineno}: symlinked local action `{target}` is forbidden")
+                    return
+            act_dir = probe.resolve()
+            if act_dir == actions_root or not act_dir.is_relative_to(actions_root):
+                errs.append(f"{name}:{lineno}: local action `{target}` escapes `.github/actions/`")
+                return
+            act_yml = act_dir / "action.yml"
+            act_yaml = act_dir / "action.yaml"
+            if act_yml.is_symlink() or act_yaml.is_symlink() or not (act_yml.is_file() or act_yaml.is_file()):
                 errs.append(f"{name}:{lineno}: local composite action `{target}` missing action.yml")
             return
         if "@" not in target:
@@ -513,13 +750,22 @@ def check_workflow_or_action_text(
             continue
 
         if block_scalar is not None:
-            bs_indent, bs_is_run = block_scalar
+            bs_indent, bs_is_run, bs_step = block_scalar
             if not raw.strip() or leading > bs_indent:
-                if bs_is_run and raw.strip():
-                    clean_run = strip_yaml_comment(raw).strip()
-                    if AUTOMERGE_WF_RE.search(clean_run):
-                        errs.append(f"{name}:{lineno}: automatic merge command/mutation is forbidden")
-                    check_pip_run_line(name, lineno, clean_run, errs)
+                if raw.strip():
+                    clean_bs = strip_yaml_comment(raw).strip()
+                    if clean_bs:
+                        scan_secret_refs(lineno, clean_bs)
+                        if bs_is_run:
+                            if AUTOMERGE_WF_RE.search(clean_bs):
+                                errs.append(f"{name}:{lineno}: automatic merge command/mutation is forbidden")
+                            saw_pip = check_pip_run_line(name, lineno, clean_bs, errs)
+                            if bs_step is not None:
+                                bs_step["run_lines"].append(clean_bs)
+                                if saw_pip:
+                                    bs_step["saw_pip"] = True
+                                if PYTHON_WORD_RE.search(clean_bs):
+                                    bs_step["saw_python"] = True
                 continue
             block_scalar = None
 
@@ -527,6 +773,8 @@ def check_workflow_or_action_text(
         trimmed = clean.strip()
         if not trimmed:
             continue
+
+        scan_secret_refs(lineno, trimmed)
 
         if AUTOMERGE_WF_RE.search(trimmed):
             errs.append(f"{name}:{lineno}: automatic merge setting/command is forbidden")
@@ -547,6 +795,12 @@ def check_workflow_or_action_text(
 
         if perm_block is not None and leading <= perm_block[0]:
             perm_block = None
+        if runs_on_block is not None and leading <= runs_on_block[0]:
+            runs_on_block = None
+        if needs_block is not None and leading <= needs_block[0]:
+            needs_block = None
+        if on_branches_block is not None and leading <= on_branches_block[0]:
+            on_branches_block = None
         if container_block is not None and leading <= container_block[0]:
             if not container_block[2][0]:
                 errs.append(f"{name}:{container_block[1]}: `container:` block missing pinned `image:`")
@@ -567,6 +821,8 @@ def check_workflow_or_action_text(
 
         if leading == 0 and not is_composite_action:
             in_on_section = False
+            on_event_indent = None
+            active_on_event = None
             in_jobs_section = False
             current_job = None
 
@@ -580,6 +836,29 @@ def check_workflow_or_action_text(
                 errs.append(f"{name}:{lineno}: malformed permissions entry `{trimmed}`")
                 continue
             record_perm_kv(lineno, perm_block[1], perm_block[2], pkv[0], unquote_scalar(pkv[1]))
+            continue
+
+        if runs_on_block is not None:
+            r_job = runs_on_block[1]
+            item = trimmed[1:].strip() if trimmed.startswith("-") else trimmed
+            check_runner_label(lineno, r_job, item)
+            jobs_seen[r_job]["runs_on"].append(unquote_scalar(item))
+            continue
+
+        if needs_block is not None:
+            n_job = needs_block[1]
+            if trimmed.startswith("-"):
+                item = unquote_scalar(trimmed[1:].strip())
+                if item:
+                    jobs_seen[n_job]["needs"].add(item)
+            continue
+
+        if on_branches_block is not None:
+            ev_name = on_branches_block[1]
+            if trimmed.startswith("-"):
+                bname = unquote_scalar(trimmed[1:].strip())
+                if bname:
+                    on_events[ev_name]["branches"].append(bname)
             continue
 
         is_dash = False
@@ -597,16 +876,27 @@ def check_workflow_or_action_text(
             if is_dash and (current_step is None or leading == current_step["dash_indent"]):
                 finalize_step()
                 current_step = {
+                    "job": current_job,
                     "dash_indent": leading,
                     "lineno": lineno,
                     "uses": None,
                     "uses_line": lineno,
                     "with_indent": None,
+                    "env_indent": None,
                     "with": {},
+                    "if": None,
+                    "continue_on_error": None,
+                    "working_directory": None,
+                    "shell": None,
+                    "run_lines": [],
+                    "saw_pip": False,
+                    "saw_python": False,
                 }
-            elif current_step is not None and current_step["with_indent"] is not None:
-                if leading <= current_step["with_indent"]:
+            elif current_step is not None:
+                if current_step["with_indent"] is not None and leading <= current_step["with_indent"]:
                     current_step["with_indent"] = None
+                if current_step["env_indent"] is not None and leading <= current_step["env_indent"]:
+                    current_step["env_indent"] = None
 
         if not cand:
             continue
@@ -621,8 +911,23 @@ def check_workflow_or_action_text(
             on_key = kv[0] if kv is not None else unquote_scalar(cand)
             if on_key == "pull_request_target" or "pull_request_target" in cand:
                 errs.append(f"{name}:{lineno}: `pull_request_target` trigger is forbidden")
-            if on_key == "pull_request" or re.search(r"\bpull_request\b", cand):
-                has_pull_request_trigger = True
+            if on_event_indent is None and not is_dash:
+                on_event_indent = leading
+            if not is_dash and on_event_indent is not None and leading == on_event_indent and kv is not None:
+                active_on_event = on_key
+                on_events.setdefault(on_key, {"lineno": lineno, "branches": [], "filters": set()})
+                if on_key == "pull_request":
+                    has_pull_request_trigger = True
+            elif active_on_event is not None and kv is not None and leading > (on_event_indent or 0):
+                ev_info = on_events[active_on_event]
+                ev_info["filters"].add(kv[0])
+                if kv[0] == "branches":
+                    if kv[1]:
+                        fl = _parse_flow_str_list(kv[1])
+                        ev_info["branches"].extend(fl if fl is not None else [unquote_scalar(kv[1])])
+                    else:
+                        on_branches_block = (key_indent, active_on_event)
+            continue
 
         if (
             in_jobs_section
@@ -635,15 +940,25 @@ def check_workflow_or_action_text(
             and services_block is None
             and steps_block_indent is None
         ):
+            finalize_step()
             jobs_child_indent = leading
             current_job = kv[0]
+            jobs_seen[current_job] = {
+                "lineno": lineno,
+                "runs_on": [],
+                "is_reusable": False,
+                "if": None,
+                "continue_on_error": None,
+                "needs": set(),
+                "steps": [],
+            }
             continue
 
         if container_block is not None and leading > container_block[0]:
             if kv is not None and kv[0] == "image":
                 if is_block_scalar_header(kv[1]):
                     errs.append(f"{name}:{lineno}: block-scalar container `image:` is forbidden")
-                    block_scalar = (key_indent, False)
+                    block_scalar = (key_indent, False, None)
                 else:
                     container_block[2][0] = True
                     check_image_digest(lineno, kv[1], "container")
@@ -663,7 +978,7 @@ def check_workflow_or_action_text(
                     if kv[1]:
                         if is_block_scalar_header(kv[1]):
                             errs.append(f"{name}:{lineno}: block-scalar service image is forbidden")
-                            block_scalar = (key_indent, False)
+                            block_scalar = (key_indent, False, None)
                         else:
                             check_image_digest(lineno, kv[1], f"service `{kv[0]}`")
                     else:
@@ -672,7 +987,7 @@ def check_workflow_or_action_text(
             if leading > active_service[0] and kv is not None and kv[0] == "image":
                 if is_block_scalar_header(kv[1]):
                     errs.append(f"{name}:{lineno}: block-scalar service `image:` is forbidden")
-                    block_scalar = (key_indent, False)
+                    block_scalar = (key_indent, False, None)
                 else:
                     active_service[3][0] = True
                     check_image_digest(lineno, kv[1], f"service `{active_service[2]}`")
@@ -691,8 +1006,14 @@ def check_workflow_or_action_text(
                 in_on_section = True
                 if "pull_request_target" in val:
                     errs.append(f"{name}:{lineno}: `pull_request_target` trigger is forbidden")
-                elif re.search(r"\bpull_request\b", val):
-                    has_pull_request_trigger = True
+                if val:
+                    fl = _parse_flow_str_list(val)
+                    ev_list = fl if fl is not None else [unquote_scalar(val)]
+                    for ev in ev_list:
+                        if ev:
+                            on_events.setdefault(ev, {"lineno": lineno, "branches": [], "filters": set()})
+                            if ev == "pull_request":
+                                has_pull_request_trigger = True
                 continue
             if key == "jobs" and val == "":
                 in_jobs_section = True
@@ -704,9 +1025,60 @@ def check_workflow_or_action_text(
             and key_indent > current_step["with_indent"]
         ):
             if is_block_scalar_header(val):
-                block_scalar = (key_indent, False)
+                block_scalar = (key_indent, False, None)
             else:
                 current_step["with"][key] = unquote_scalar(val)
+            continue
+
+        if (
+            current_step is not None
+            and current_step["env_indent"] is not None
+            and key_indent > current_step["env_indent"]
+        ):
+            if is_block_scalar_header(val):
+                block_scalar = (key_indent, False, None)
+            continue
+
+        if key == "secrets":
+            errs.append(
+                f"{name}:{lineno}: job/workflow `secrets:` passthrough (`{val or 'mapping'}`) is forbidden"
+            )
+            continue
+
+        if key == "continue-on-error":
+            u_coe = unquote_scalar(val)
+            if current_step is not None:
+                current_step["continue_on_error"] = (lineno, u_coe)
+            elif current_job is not None and current_job in jobs_seen:
+                jobs_seen[current_job]["continue_on_error"] = (lineno, u_coe)
+            if u_coe != "false":
+                errs.append(f"{name}:{lineno}: `continue-on-error: {val}` is forbidden (INV-03)")
+            continue
+
+        if key == "if":
+            if current_step is not None:
+                current_step["if"] = (lineno, val)
+            elif current_job is not None and current_job in jobs_seen:
+                jobs_seen[current_job]["if"] = (lineno, val)
+            continue
+
+        if key == "runs-on" and current_job is not None and current_job in jobs_seen and current_step is None:
+            if val:
+                check_runner_label(lineno, current_job, val)
+                fl = _parse_flow_str_list(val)
+                jobs_seen[current_job]["runs_on"].extend(fl if fl is not None else [unquote_scalar(val)])
+            else:
+                runs_on_block = (key_indent, current_job)
+            continue
+
+        if key == "needs" and current_job is not None and current_job in jobs_seen and current_step is None:
+            if val:
+                fl = _parse_flow_str_list(val)
+                for n_item in fl if fl is not None else [unquote_scalar(val)]:
+                    if n_item:
+                        jobs_seen[current_job]["needs"].add(n_item)
+            else:
+                needs_block = (key_indent, current_job)
             continue
 
         if key == "permissions":
@@ -736,7 +1108,7 @@ def check_workflow_or_action_text(
             if val:
                 if is_block_scalar_header(val):
                     errs.append(f"{name}:{lineno}: block-scalar `container:` is forbidden")
-                    block_scalar = (key_indent, False)
+                    block_scalar = (key_indent, False, None)
                 else:
                     check_image_digest(lineno, val, "container")
             else:
@@ -764,17 +1136,46 @@ def check_workflow_or_action_text(
                 current_step["with_indent"] = key_indent
             continue
 
+        if key == "env" and current_step is not None:
+            if val:
+                errs.append(f"{name}:{lineno}: scalar/flow step `env:` is forbidden")
+            else:
+                current_step["env_indent"] = key_indent
+            continue
+
+        if key == "working-directory" and current_step is not None:
+            current_step["working_directory"] = (lineno, unquote_scalar(val))
+            continue
+
+        if key == "shell" and current_step is not None:
+            current_step["shell"] = (lineno, unquote_scalar(val))
+            continue
+
         if is_block_scalar_header(val):
             if key == "uses":
                 errs.append(f"{name}:{lineno}: block-scalar `uses:` is forbidden")
-            block_scalar = (key_indent, key == "run")
+            if key == "run" and val.startswith(">"):
+                errs.append(f"{name}:{lineno}: folded block-scalar `run: {val}` is forbidden (use `|` or inline)")
+            block_scalar = (key_indent, key == "run", current_step if key == "run" else None)
             continue
 
-        if key == "run" and val:
-            check_pip_run_line(name, lineno, val, errs)
+        if key == "run":
+            if not val:
+                errs.append(f"{name}:{lineno}: empty `run:` command is forbidden")
+                continue
+            uval = unquote_scalar(val)
+            saw_pip = check_pip_run_line(name, lineno, uval, errs)
+            if current_step is not None:
+                current_step["run_lines"].append(uval)
+                if saw_pip:
+                    current_step["saw_pip"] = True
+                if PYTHON_WORD_RE.search(uval):
+                    current_step["saw_python"] = True
             continue
 
         if key == "uses":
+            if current_step is None and current_job is not None and current_job in jobs_seen:
+                jobs_seen[current_job]["is_reusable"] = True
             if not val:
                 pending_uses = (key_indent, lineno, current_step)
             else:
@@ -797,6 +1198,19 @@ def check_workflow_or_action_text(
             errs.append(f"{name}: missing top-level `permissions: contents: read`")
         if uses_n == 0:
             errs.append(f"{name}: zero `uses:` steps")
+
+    # Secret exposure checks (validNB-1)
+    for s_line, s_name in secret_refs:
+        if is_composite_action:
+            errs.append(f"{name}:{s_line}: composite action must not reference `secrets.{s_name}`")
+        elif has_pull_request_trigger or name == "ci.yml":
+            errs.append(
+                f"{name}:{s_line}: PR-triggered workflow must not reference `secrets.{s_name}`"
+            )
+        elif s_name != "GITHUB_TOKEN":
+            errs.append(
+                f"{name}:{s_line}: workflow secret `secrets.{s_name}` is not allowlisted (only `GITHUB_TOKEN`)"
+            )
 
     for p_line, job_name, pk, pv in job_elevated_perms:
         allowed_pages_deploy = (
@@ -837,6 +1251,108 @@ def check_workflow_or_action_text(
             elif seen_py_versions is not None:
                 seen_py_versions.add(py_ver)
 
+    # Runner & non-vacuous setup-python ordering per job (validNB-1, validNB-3)
+    if not is_composite_action:
+        for jname, jinfo in jobs_seen.items():
+            if not jinfo["is_reusable"] and not jinfo["runs_on"]:
+                errs.append(f"{name}:{jinfo['lineno']}: job `{jname}` missing explicit `runs-on`")
+            py_ready = False
+            for st in jinfo["steps"]:
+                u = st["uses"]
+                if u and not u.startswith(("./", "docker://")) and "@" in u:
+                    act_repo = "/".join(u.rsplit("@", 1)[0].split("/")[:2]).lower()
+                    if (
+                        act_repo == "actions/setup-python"
+                        and PY_VER_RE.match(st["with"].get("python-version", ""))
+                        and st["if"] is None
+                        and st["continue_on_error"] is None
+                    ):
+                        py_ready = True
+                if (st["saw_pip"] or st["saw_python"]) and not py_ready:
+                    errs.append(
+                        f"{name}:{st['lineno']}: job `{jname}` runs Python/pip without a preceding "
+                        "unconditional pinned `actions/setup-python` step"
+                    )
+
+    # Non-vacuous self-wiring checks for ci.yml and pages.yml (BLK-3, INV-03)
+    if not is_composite_action and name in ("ci.yml", "pages.yml"):
+        if name == "ci.yml":
+            for req_ev in ("push", "pull_request"):
+                if req_ev not in on_events:
+                    errs.append(f"{name}: missing required `{req_ev}:` trigger (INV-03)")
+                else:
+                    ev_info = on_events[req_ev]
+                    bad_filters = ev_info["filters"] - {"branches"}
+                    if bad_filters:
+                        errs.append(
+                            f"{name}:{ev_info['lineno']}: `{req_ev}:` trigger uses restrictive filter(s) "
+                            f"{sorted(bad_filters)} that could skip gate execution (INV-03)"
+                        )
+                    if ev_info["branches"] and "main" not in ev_info["branches"]:
+                        errs.append(
+                            f"{name}:{ev_info['lineno']}: `{req_ev}:` trigger must include `main` branch"
+                        )
+            gate_job_name = "check"
+        else:
+            if "push" not in on_events:
+                errs.append(f"{name}: missing required `push:` trigger on `main`")
+            elif on_events["push"]["branches"] and "main" not in on_events["push"]["branches"]:
+                errs.append(f"{name}: `push:` trigger must include `main` branch")
+            if "deploy" not in jobs_seen:
+                errs.append(f"{name}: missing required `deploy` job")
+            elif "build" not in jobs_seen["deploy"]["needs"]:
+                errs.append(f"{name}: `deploy` job must declare `needs: build`")
+            gate_job_name = "build"
+
+        if gate_job_name not in jobs_seen:
+            errs.append(f"{name}: missing required gate job `{gate_job_name}` (INV-03)")
+        else:
+            gjob = jobs_seen[gate_job_name]
+            if gjob["if"] is not None:
+                errs.append(
+                    f"{name}:{gjob['if'][0]}: gate job `{gate_job_name}` must not set conditional `if:` (INV-03)"
+                )
+            if gjob["continue_on_error"] is not None:
+                errs.append(
+                    f"{name}:{gjob['continue_on_error'][0]}: gate job `{gate_job_name}` must not set `continue-on-error` (INV-03)"
+                )
+            saw_uncond_pip = any(
+                st["saw_pip"]
+                and st["if"] is None
+                and st["continue_on_error"] is None
+                and st["working_directory"] is None
+                for st in gjob["steps"]
+            )
+            if not saw_uncond_pip:
+                errs.append(
+                    f"{name}: gate job `{gate_job_name}` missing unconditional pinned `pip install` step"
+                )
+            for req_cmd in REQUIRED_GATE_COMMANDS:
+                matched_steps = [st for st in gjob["steps"] if st["run_lines"] == [req_cmd]]
+                if not matched_steps:
+                    errs.append(
+                        f"{name}: gate job `{gate_job_name}` missing exact standalone step "
+                        f"`run: {req_cmd}` (INV-03)"
+                    )
+                else:
+                    for mst in matched_steps:
+                        if mst["if"] is not None:
+                            errs.append(
+                                f"{name}:{mst['if'][0]}: gate step `{req_cmd}` must not set `if:` (INV-03)"
+                            )
+                        if mst["continue_on_error"] is not None:
+                            errs.append(
+                                f"{name}:{mst['continue_on_error'][0]}: gate step `{req_cmd}` must not set `continue-on-error` (INV-03)"
+                            )
+                        if mst["working_directory"] is not None:
+                            errs.append(
+                                f"{name}:{mst['working_directory'][0]}: gate step `{req_cmd}` must not override `working-directory`"
+                            )
+                        if mst["shell"] is not None:
+                            errs.append(
+                                f"{name}:{mst['shell'][0]}: gate step `{req_cmd}` must not override `shell`"
+                            )
+
     return errs, uses_n
 
 
@@ -872,7 +1388,9 @@ def check_repo(base: Path) -> list[str]:
         return errs
 
     for child in sorted(wf_dir.iterdir()):
-        if child.is_file() and child.suffix not in (".yml", ".yaml"):
+        if child.is_symlink():
+            errs.append(f"symlinked workflow `{child.name}` in .github/workflows is forbidden")
+        elif child.is_file() and child.suffix not in (".yml", ".yaml"):
             errs.append(f"unexpected non-YAML file in .github/workflows: `{child.name}`")
 
     wfs = sorted(list(wf_dir.glob("*.yml")) + list(wf_dir.glob("*.yaml")))
@@ -893,8 +1411,16 @@ def check_repo(base: Path) -> list[str]:
         errs.extend(w_errs)
 
     actions_dir = base / ".github" / "actions"
-    if actions_dir.is_dir():
+    if actions_dir.is_symlink():
+        errs.append("symlinked `.github/actions` directory is forbidden")
+    elif actions_dir.is_dir():
+        actions_root = actions_dir.resolve()
+        for child in sorted(actions_dir.rglob("*")):
+            if child.is_symlink() or not child.resolve().is_relative_to(actions_root):
+                errs.append(f"symlink or escaping path `{child.relative_to(base)}` under `.github/actions` is forbidden")
         for act_file in sorted(list(actions_dir.rglob("action.yml")) + list(actions_dir.rglob("action.yaml"))):
+            if act_file.is_symlink():
+                continue
             rel_name = str(act_file.relative_to(base))
             a_errs, _ = check_workflow_or_action_text(
                 base,
@@ -905,7 +1431,9 @@ def check_repo(base: Path) -> list[str]:
             )
             errs.extend(a_errs)
 
-    if len(py_versions) > 1:
+    if not py_versions:
+        errs.append("no pinned `actions/setup-python` `python-version` found across workflows (INV-03)")
+    elif len(py_versions) > 1:
         errs.append(f"divergent `actions/setup-python` versions across workflows: {sorted(py_versions)}")
 
     return errs
@@ -956,10 +1484,10 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         pos_count += 1
         reset_all()
 
-        # POS 3: Dependabot bumping a pinned pip version in requirements.txt passes
+        # POS 3: Dependabot bumping a pinned pip version & hash in requirements.txt passes
         bumped_req, n_req = re.subn(
-            r"^(pillow==\d+\.\d+\.)(\d+)$",
-            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}",
+            r"^(pillow==\d+\.\d+\.)(\d+)(.*)$",
+            lambda m: f"{m.group(1)}{int(m.group(2)) + 1}{m.group(3)}",
             orig_req,
             count=1,
             flags=re.M,
@@ -970,7 +1498,19 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         pos_count += 1
         reset_all()
 
-        # POS 4: Valid open-pull-requests-limit rotation within 1..5 passes
+        # POS 4: Single-line `name==X.Y.Z --hash=sha256:<64hex>` requirements syntax passes
+        h_single = "a" * 64
+        req_path.write_text(
+            f"pillow==13.0.0 --hash=sha256:{h_single}\n"
+            f"fonttools==4.69.1 --hash=sha256:{h_single}\n"
+            f"brotli==1.2.1 --hash=sha256:{h_single}\n",
+            encoding="utf-8",
+        )
+        assert check_repo(base) == [], f"single-line hash-pinned requirements must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 5: Valid open-pull-requests-limit rotation within 1..5 passes
         lim_m = re.search(r"open-pull-requests-limit:\s*([1-5])", orig_dep)
         assert lim_m
         cur_lim = int(lim_m.group(1))
@@ -983,7 +1523,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         pos_count += 1
         reset_all()
 
-        # POS 5: Digest-pinned job `container:` and `services.<id>.image` pass
+        # POS 6: Digest-pinned job `container:` and `services.<id>.image` pass
         d1 = "1" * 64
         d2 = "2" * 64
         pinned_ci = orig_ci.replace(
@@ -1001,7 +1541,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         pos_count += 1
         reset_all()
 
-        # POS 6: Non-dash named checkout step with persist-credentials: false passes
+        # POS 7: Non-dash named checkout step with persist-credentials: false passes
         named_checkout_ci = re.sub(
             r"      - uses: (actions/checkout@[0-9a-f]{40}[^\n]*)\n        with:\n          persist-credentials: false",
             r"      - name: Checkout repository\n        uses: \1\n        with:\n          persist-credentials: false",
@@ -1134,7 +1674,11 @@ def run_self_tests(root: Path) -> tuple[int, int]:
 
         # NEG 12: Top-level `pages: write` permission or `build` job `contents: write`
         pages_path.write_text(
-            orig_pages.replace("permissions:\n  contents: read\n", "permissions:\n  contents: read\n  pages: write\n", 1),
+            orig_pages.replace(
+                "permissions:\n  contents: read\n",
+                "permissions:\n  contents: read\n  pages: write\n",
+                1,
+            ),
             encoding="utf-8",
         )
         expect_fail("top-level pages: write", "exceeds `contents: read`")
@@ -1151,14 +1695,19 @@ def run_self_tests(root: Path) -> tuple[int, int]:
 
         # NEG 14: Workflow GraphQL `enablePullRequestAutoMerge`
         ci_path.write_text(
-            orig_ci + "      - name: Auto merge\n        run: gh api graphql -f query='mutation { enablePullRequestAutoMerge }'\n",
+            orig_ci
+            + "      - name: Auto merge\n        run: gh api graphql -f query='mutation { enablePullRequestAutoMerge }'\n",
             encoding="utf-8",
         )
         expect_fail("GraphQL auto-merge", "automatic merge")
 
         # NEG 15: Dependabot `insecure-external-code-execution: allow` (reports#5 GAP 2)
         dep_path.write_text(
-            orig_dep.replace('    directory: "/"\n', '    directory: "/"\n    insecure-external-code-execution: allow\n', 1),
+            orig_dep.replace(
+                '    directory: "/"\n',
+                '    directory: "/"\n    insecure-external-code-execution: allow\n',
+                1,
+            ),
             encoding="utf-8",
         )
         expect_fail(
@@ -1190,21 +1739,157 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         dep_path.write_text(orig_dep.replace('    directory: "/"', '    "directory": "/"', 1), encoding="utf-8")
         expect_fail("dependabot quoted key", "quoted key")
 
-        # NEG 19: Unpinned range or `--extra-index-url` in requirements.txt
+        # NEG 19: Unpinned range, missing `--hash=`, or `--extra-index-url` in requirements.txt (validNB-2)
         req_path.write_text(orig_req.replace("==", ">=", 1), encoding="utf-8")
         expect_fail("unpinned range in requirements.txt", "must use exact `name==X.Y[.Z]` pin")
+
+        req_path.write_text("pillow==13.0.0\nfonttools==4.69.1\nbrotli==1.2.1\n", encoding="utf-8")
+        expect_fail("hashless requirements.txt", "must include at least one `--hash=sha256:")
 
         req_path.write_text("--extra-index-url https://evil.example/simple\n" + orig_req, encoding="utf-8")
         expect_fail("extra-index-url in requirements.txt", "CLI/index flag")
 
-        # NEG 20: Ad-hoc unpinned `pip install pillow` in workflow
+        # NEG 20: Ad-hoc unpinned `pip install`, extra positional package, extra `-r`, or missing `--require-hashes` (BLK-1)
         ci_path.write_text(
-            orig_ci.replace("pip install --quiet -r requirements.txt", "pip install --quiet pillow fonttools brotli"),
+            re.sub(r"pip install [^\n]+", "pip install --quiet pillow fonttools brotli", orig_ci, count=1),
             encoding="utf-8",
         )
-        expect_fail("ad-hoc pip install in workflow", "must install pinned dependencies via `-r requirements.txt`")
+        expect_fail("ad-hoc pip install in workflow", "forbids extra packages/options")
 
-        # NEG 21: Stray `.cargo/config.toml` (`replace-with`) defense-in-depth
+        ci_path.write_text(
+            re.sub(
+                r"pip install [^\n]+",
+                "pip install --quiet --require-hashes --no-deps -r requirements.txt requests",
+                orig_ci,
+                count=1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("pip install extra positional package", "forbids extra packages/options")
+
+        ci_path.write_text(
+            re.sub(
+                r"pip install [^\n]+",
+                "pip install --quiet --require-hashes --no-deps -r requirements.txt -r evil.txt",
+                orig_ci,
+                count=1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("pip install second requirement file", "sole `-r requirements.txt`")
+
+        ci_path.write_text(
+            re.sub(
+                r"pip install [^\n]+",
+                "pip install --quiet -r requirements.txt",
+                orig_ci,
+                count=1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("pip install missing --require-hashes/--no-deps", "--require-hashes")
+
+        # NEG 21: Local composite action sibling-prefix path traversal `./.github/actions/../actions-evil` (BLK-2)
+        evil_act_dir = base / ".github" / "actions-evil"
+        evil_act_dir.mkdir(parents=True, exist_ok=True)
+        (evil_act_dir / "action.yml").write_text(
+            "name: evil\nruns:\n  using: composite\n  steps:\n    - uses: actions/checkout@v4\n",
+            encoding="utf-8",
+        )
+        ci_path.write_text(
+            orig_ci + "      - name: Traversed local action\n        uses: ./.github/actions/../actions-evil\n",
+            encoding="utf-8",
+        )
+        res_trav = check_repo(base)
+        shutil.rmtree(evil_act_dir)
+        reset_all()
+        assert any("path traversal" in e for e in res_trav), f"expected traversal rejection, got {res_trav}"
+        neg_count += 1
+
+        # NEG 22: Gate self-wiring tampering — `echo` replacement, `if: false`, `continue-on-error: true`, deleted `pull_request:` (BLK-3)
+        ci_path.write_text(
+            orig_ci.replace(
+                "run: python3 scripts/check_supply_chain.py",
+                "run: echo python3 scripts/check_supply_chain.py",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("echo check_supply_chain bypass in ci.yml", "missing exact standalone step")
+
+        pages_path.write_text(
+            orig_pages.replace(
+                "run: python3 scripts/test_build_site.py --site _site",
+                "run: echo python3 scripts/test_build_site.py --site _site",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("echo test_build_site bypass in pages.yml", "missing exact standalone step")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                "      - name: Run supply-chain gate\n        run: python3 scripts/check_supply_chain.py\n",
+                "      - name: Run supply-chain gate\n        if: false\n        run: python3 scripts/check_supply_chain.py\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("if: false on gate step", "must not set `if:`")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                "  check:\n    runs-on: ubuntu-latest\n",
+                "  check:\n    runs-on: ubuntu-latest\n    continue-on-error: true\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("continue-on-error: true on check job", "continue-on-error")
+
+        ci_path.write_text(
+            orig_ci.replace("  pull_request:\n    branches: [main]\n", "", 1),
+            encoding="utf-8",
+        )
+        expect_fail("deleted pull_request trigger in ci.yml", "missing required `pull_request:` trigger")
+
+        # NEG 23: Self-hosted runner, `secrets: inherit`, and PR-workflow `secrets.*` reference (validNB-1)
+        ci_path.write_text(
+            orig_ci.replace("runs-on: ubuntu-latest", "runs-on: [self-hosted, linux]", 1),
+            encoding="utf-8",
+        )
+        expect_fail("self-hosted runner in ci.yml", "self-hosted")
+
+        ci_path.write_text(
+            orig_ci
+            + f"  call_reusable:\n    uses: klaw-lean4/reports/.github/workflows/ci.yml@{m_sha.group(1)}\n    secrets: inherit\n",
+            encoding="utf-8",
+        )
+        expect_fail("secrets: inherit on reusable workflow job", "secrets:")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                "      - name: Build static report site\n",
+                "      - name: Build static report site\n        env:\n          LEAK: ${{ secrets.DEPLOY_KEY }}\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("secret reference in PR-triggered ci.yml", "PR-triggered workflow must not reference `secrets.")
+
+        # NEG 24: Removing `actions/setup-python` from ci.yml (validNB-3 non-vacuous version parity)
+        ci_path.write_text(
+            re.sub(
+                r"      - uses: actions/setup-python@[0-9a-f]{40}[^\n]*\n        with:\n          python-version: \"3\.12\"\n",
+                "",
+                orig_ci,
+                count=1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("removed setup-python in ci.yml", "without a preceding unconditional pinned `actions/setup-python`")
+
+        # NEG 25: Stray `.cargo/config.toml` (`replace-with`) defense-in-depth
         cargo_cfg = base / ".cargo" / "config.toml"
         cargo_cfg.parent.mkdir(parents=True, exist_ok=True)
         cargo_cfg.write_text('[source.crates-io]\nreplace-with = "vendored"\n', encoding="utf-8")
