@@ -62,7 +62,11 @@ from pathlib import Path
 # self-tests can pollute it) and fails closed unless it exactly equals
 # _REQUIRED_EVIDENCE.  An early `return` inserted at the top of run_all() or
 # check_repo(), or emptying the required-evidence list, therefore cannot
-# turn this gate into a vacuous exit 0.
+# turn this gate into a vacuous exit 0.  Likewise every POS/NEG self-test
+# control records its ordinal in _EXECUTED_CONTROLS as it completes, and the
+# returned counts are only trusted when the recorded ordinals are exactly
+# 1..pos and 1..neg, so a forged `return (15, 66)` at the top of run_all()
+# or run_self_tests() cannot impersonate executed controls (INV-03/INV-10).
 _EXECUTED_EVIDENCE: set[str] = set()
 _REQUIRED_EVIDENCE = frozenset({
     "manifest_guard",
@@ -75,10 +79,25 @@ _REQUIRED_EVIDENCE = frozenset({
 })
 _MIN_POS_CONTROLS = 15
 _MIN_NEG_CONTROLS = 66
+_EXECUTED_CONTROLS: list[tuple[str, int]] = []
 
 
 def _record_evidence(name: str) -> None:
     _EXECUTED_EVIDENCE.add(name)
+
+
+def _record_control(kind: str, ordinal: int) -> None:
+    _EXECUTED_CONTROLS.append((kind, ordinal))
+
+
+def _control_evidence_matches(pos_n: int, neg_n: int) -> bool:
+    pos_seen = [ordinal for kind, ordinal in _EXECUTED_CONTROLS if kind == "pos"]
+    neg_seen = [ordinal for kind, ordinal in _EXECUTED_CONTROLS if kind == "neg"]
+    return (
+        len(_EXECUTED_CONTROLS) == pos_n + neg_n
+        and pos_seen == list(range(1, pos_n + 1))
+        and neg_seen == list(range(1, neg_n + 1))
+    )
 
 
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -1828,6 +1847,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         # POS 1: Clean live fixture copy passes
         assert check_repo(base) == [], f"clean copy must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
 
         ci_path = base / ".github" / "workflows" / "ci.yml"
         pages_path = base / ".github" / "workflows" / "pages.yml"
@@ -1855,6 +1875,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         pages_path.write_text(orig_pages.replace(m_sha.group(1), alt_sha, 1), encoding="utf-8")
         assert check_repo(base) == [], f"Dependabot action SHA bump must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 3: Dependabot bumping a pinned pip version & hash in requirements.txt passes
@@ -1869,6 +1890,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         req_path.write_text(bumped_req, encoding="utf-8")
         assert check_repo(base) == [], f"Dependabot pip version bump must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 4: Single-line `name==X.Y.Z --hash=sha256:<64hex>` requirements syntax passes
@@ -1881,6 +1903,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         )
         assert check_repo(base) == [], f"single-line hash-pinned requirements must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 5: Valid open-pull-requests-limit rotation within 1..5 passes
@@ -1894,6 +1917,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         )
         assert check_repo(base) == [], f"Dependabot limit in 1..5 must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 6: Digest-pinned job `container:` and `services.<id>.image` pass
@@ -1912,6 +1936,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(pinned_ci, encoding="utf-8")
         assert check_repo(base) == [], f"digest-pinned container/services must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 7: Non-dash named checkout step with persist-credentials: false passes
@@ -1925,6 +1950,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(named_checkout_ci, encoding="utf-8")
         assert check_repo(base) == [], f"named checkout step must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 8: Valid YAML double-quoted escape decodes to an innocuous value and passes (BLK-3)
@@ -1937,6 +1963,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(esc_name_ci, encoding="utf-8")
         assert check_repo(base) == [], f"quoted escape decoding to safe value must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 9: Single-line single-quoted pinned pip `run:` passes (BLK-2)
@@ -1949,6 +1976,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(sq_pip_ci, encoding="utf-8")
         assert check_repo(base) == [], f"single-line quoted pip run must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 10: Block-scalar `run: |` with a pinned single-line pip command passes (BLK-2)
@@ -1961,6 +1989,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(bs_pip_ci, encoding="utf-8")
         assert check_repo(base) == [], f"block-scalar pinned pip run must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 11: Harmless (non-denylisted) step env on a non-gate build step passes (validNB-1)
@@ -1974,6 +2003,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(env_build_ci, encoding="utf-8")
         assert check_repo(base) == [], f"harmless non-gate step env must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 12: Valid `\x` escapes that decode to the same pinned python-version pass (BLK-3)
@@ -1984,6 +2014,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         pages_path.write_text(esc_ver_pages, encoding="utf-8")
         assert check_repo(base) == [], f"escaped python-version decoding to 3.12 must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 13: Exact requirements allowlist is order-insensitive (validNB-2)
@@ -2002,6 +2033,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         )
         assert check_repo(base) == [], f"reordered exact requirements must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 14: Block-sequence `branches:` list containing main passes (validNB-3)
@@ -2014,6 +2046,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(block_branches_ci, encoding="utf-8")
         assert check_repo(base) == [], f"branches block list with main must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         # POS 15: Quoted flow `branches: ["main"]` passes (validNB-3)
@@ -2026,6 +2059,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         ci_path.write_text(quoted_branches_ci, encoding="utf-8")
         assert check_repo(base) == [], f"quoted flow branches [main] must pass: {check_repo(base)}"
         pos_count += 1
+        _record_control("pos", pos_count)
         reset_all()
 
         def expect_fail(label: str, substr: str) -> None:
@@ -2033,6 +2067,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             res = check_repo(base)
             assert any(substr in e for e in res), f"NEG `{label}` expected `{substr}`, got {res}"
             neg_count += 1
+            _record_control("neg", neg_count)
             reset_all()
 
         # NEG 1: Mutable tag `@v4` on uses
@@ -2279,6 +2314,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         reset_all()
         assert any("path traversal" in e for e in res_trav), f"expected traversal rejection, got {res_trav}"
         neg_count += 1
+        _record_control("neg", neg_count)
 
         # NEG 22: Gate self-wiring tampering — `echo` replacement, `if: false`, `continue-on-error: true`, deleted `pull_request:` (BLK-3)
         ci_path.write_text(
@@ -2371,6 +2407,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         shutil.rmtree(cargo_cfg.parent)
         assert any("unexpected manifest/config" in e for e in res_cargo), f"expected cargo guard, got {res_cargo}"
         neg_count += 1
+        _record_control("neg", neg_count)
 
         # NEG 26-28: `actions/checkout` `with:` allowlist — ref / repository / path (BLK-1)
         checkout_block = (
@@ -2561,7 +2598,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         expect_fail("invalid YAML escape rejected", "invalid or unsupported YAML escape sequence")
 
 
-        # NEG 47-50: Checker self-integrity mutations must fail closed (INV-10).
+        # NEG 47-52: Checker self-integrity mutations must fail closed (INV-10).
         # Mutate a copy of this checker inside the isolated fixture and run it
         # as a subprocess; every mutation must exit non-zero.
         checker_path = base / "scripts" / "check_supply_chain.py"
@@ -2582,6 +2619,7 @@ def run_self_tests(root: Path) -> tuple[int, int]:
                 f"NEG `{label}` mutated checker exited 0: {proc.stdout} {proc.stderr}"
             )
             neg_count += 1
+            _record_control("neg", neg_count)
             reset_all()
 
         # NEG 47: Early `return` at the top of run_all() skips every check.
@@ -2605,12 +2643,25 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             "SystemExit(0) in run_all",
             re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    raise SystemExit(0)\n", orig_checker, count=1),
         )
+        # NEG 51: Forged control counts `return (15, 66)` at the top of
+        # run_all() meet the count floors but record no execution evidence.
+        expect_checker_fail(
+            "forged counts return in run_all",
+            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (15, 66)\n", orig_checker, count=1),
+        )
+        # NEG 52: Forged control counts `return (15, 66)` at the top of
+        # run_self_tests() skip every control without recording evidence.
+        expect_checker_fail(
+            "forged counts return in run_self_tests",
+            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (15, 66)\n", orig_checker, count=1),
+        )
 
     return pos_count, neg_count
 
 
 def run_all(root: Path) -> tuple[int, int]:
     _EXECUTED_EVIDENCE.clear()
+    _EXECUTED_CONTROLS.clear()
     live_errs = check_repo(root)
     live_evidence = frozenset(_EXECUTED_EVIDENCE)
     if live_errs:
@@ -2627,15 +2678,27 @@ def run_all(root: Path) -> tuple[int, int]:
             file=sys.stderr,
         )
         raise SystemExit(1)
-    pos_n, neg_n = run_self_tests(root)
-    if pos_n < _MIN_POS_CONTROLS or neg_n < _MIN_NEG_CONTROLS:
+    _EXECUTED_CONTROLS.clear()
+    result = run_self_tests(root)
+    if (
+        not isinstance(result, tuple)
+        or len(result) != 2
+        or not all(isinstance(n, int) and not isinstance(n, bool) for n in result)
+        or result[0] < _MIN_POS_CONTROLS
+        or result[1] < _MIN_NEG_CONTROLS
+        or not _control_evidence_matches(result[0], result[1])
+    ):
+        # A forged `return (15, 66)` in run_self_tests() lands here: the
+        # counts meet the floors but no control recorded execution evidence.
         print(
-            "SUPPLY-CHAIN FAIL: checker self-integrity: control counts "
-            f"{pos_n} POS + {neg_n} NEG below minimum "
-            f"{_MIN_POS_CONTROLS} POS + {_MIN_NEG_CONTROLS} NEG",
+            "SUPPLY-CHAIN FAIL: checker self-integrity: self-test result "
+            f"{result!r} does not match executed control evidence "
+            f"{_EXECUTED_CONTROLS!r} (minimum "
+            f"{_MIN_POS_CONTROLS} POS + {_MIN_NEG_CONTROLS} NEG)",
             file=sys.stderr,
         )
         raise SystemExit(1)
+    pos_n, neg_n = result
     print(
         "SUPPLY-CHAIN CHECK OK (2 workflows, dependabot actions+pip -> main, "
         f"{pos_n} POS + {neg_n} NEG controls, {len(live_evidence)} evidence stages)"
@@ -2645,6 +2708,10 @@ def run_all(root: Path) -> tuple[int, int]:
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
+    # Clear first so an early return inserted before run_all()'s own clear
+    # cannot reuse stale evidence from an earlier call in this process.
+    _EXECUTED_EVIDENCE.clear()
+    _EXECUTED_CONTROLS.clear()
     try:
         result = run_all(repo_root)
     except SystemExit as exc:
@@ -2661,13 +2728,20 @@ def main() -> int:
     if (
         not isinstance(result, tuple)
         or len(result) != 2
+        or not all(isinstance(n, int) and not isinstance(n, bool) for n in result)
         or result[0] < _MIN_POS_CONTROLS
         or result[1] < _MIN_NEG_CONTROLS
+        or len(_REQUIRED_EVIDENCE) < 7
+        or frozenset(_EXECUTED_EVIDENCE) != _REQUIRED_EVIDENCE
+        or not _control_evidence_matches(result[0], result[1])
     ):
-        # Early `return` in run_all() lands here with result=None.
+        # Early `return` in run_all() lands here with result=None, and a
+        # forged `return (15, 66)` lands here with no execution evidence.
         print(
             "SUPPLY-CHAIN FAIL: checker self-integrity: run_all returned "
-            f"{result!r} without completing all checks",
+            f"{result!r} with executed evidence {sorted(_EXECUTED_EVIDENCE)} "
+            f"and control evidence {_EXECUTED_CONTROLS!r} without "
+            "completing all checks",
             file=sys.stderr,
         )
         return 1

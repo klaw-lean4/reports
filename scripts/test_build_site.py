@@ -194,7 +194,59 @@ def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     repo_root = Path(__file__).resolve().parent.parent
     import check_supply_chain
-    check_supply_chain.run_all(repo_root)
+    # Clear first so a forged early return in the checker cannot reuse
+    # stale evidence, then independently verify the returned counts
+    # against the execution evidence the checker actually recorded.
+    check_supply_chain._EXECUTED_EVIDENCE.clear()
+    check_supply_chain._EXECUTED_CONTROLS.clear()
+    result = check_supply_chain.run_all(repo_root)
+    assert isinstance(result, tuple) and len(result) == 2, (
+        f"supply-chain gate returned {result!r}, expected (pos, neg) counts"
+    )
+    assert all(isinstance(n, int) and not isinstance(n, bool) for n in result), (
+        f"supply-chain gate returned non-integer counts {result!r}"
+    )
+    assert result[0] >= check_supply_chain._MIN_POS_CONTROLS, (
+        f"supply-chain POS controls {result[0]} below minimum "
+        f"{check_supply_chain._MIN_POS_CONTROLS}"
+    )
+    assert result[1] >= check_supply_chain._MIN_NEG_CONTROLS, (
+        f"supply-chain NEG controls {result[1]} below minimum "
+        f"{check_supply_chain._MIN_NEG_CONTROLS}"
+    )
+    assert len(check_supply_chain._REQUIRED_EVIDENCE) >= 7, (
+        "supply-chain required-evidence list was emptied"
+    )
+    assert (
+        frozenset(check_supply_chain._EXECUTED_EVIDENCE)
+        == check_supply_chain._REQUIRED_EVIDENCE
+    ), (
+        "supply-chain executed evidence "
+        f"{sorted(check_supply_chain._EXECUTED_EVIDENCE)} != required "
+        f"{sorted(check_supply_chain._REQUIRED_EVIDENCE)}"
+    )
+    pos_seen = [
+        ordinal
+        for kind, ordinal in check_supply_chain._EXECUTED_CONTROLS
+        if kind == "pos"
+    ]
+    neg_seen = [
+        ordinal
+        for kind, ordinal in check_supply_chain._EXECUTED_CONTROLS
+        if kind == "neg"
+    ]
+    assert pos_seen == list(range(1, result[0] + 1)), (
+        f"supply-chain POS control evidence {pos_seen} does not prove "
+        f"{result[0]} executed POS controls"
+    )
+    assert neg_seen == list(range(1, result[1] + 1)), (
+        f"supply-chain NEG control evidence {neg_seen} does not prove "
+        f"{result[1]} executed NEG controls"
+    )
+    assert len(check_supply_chain._EXECUTED_CONTROLS) == result[0] + result[1], (
+        "supply-chain control evidence contains unknown control kinds: "
+        f"{check_supply_chain._EXECUTED_CONTROLS!r}"
+    )
     check_site(a.site)
     check_synthetic_edge_cases(repo_root)
     return 0
