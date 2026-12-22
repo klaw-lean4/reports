@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supply-chain pinning & workflow security gate for klaw-lean4/reports (INV-03, INV-08, INV-10).
+r"""Supply-chain pinning & workflow security gate for klaw-lean4/reports (INV-03, INV-08, INV-10).
 
 Applicability to klaw-lean4/reports:
 - Repository type: Pure Python static report builder (default branch `main`; no `develop` branch).
@@ -12,23 +12,32 @@ Applicability to klaw-lean4/reports:
        keys and multi-line plain scalars; flow mappings, anchors/aliases/tags, and block-scalar
        `uses:` fail closed), plus strict path-traversal & symlink containment under
        `.github/actions/<subdir>` for local composite actions (`Path.is_relative_to`).
+     - YAML scalar integrity: multi-line plain/quoted scalar continuations are rejected (they fold
+       extra tokens such as `requests`/`; pip install ...` into `run:`), quoted scalars must open
+       and close on the same line, and double-quoted escapes (`\xNN`/`\uNNNN`/`\UNNNNNNNN`, ...) are
+       decoded fail-closed before pip/secrets scanning so escapes cannot hide `pip` or `secrets.`.
      - `@sha256:<64-non-zero-lowercase-hex>` digest pinning on all job `container:`,
        `services.<id>`, and `docker://` image references (`reports#5` GAP 3).
      - Top-level `permissions: contents: read`, least-privilege job permissions (`pages: write` /
        `id-token: write` allowed exclusively on the `deploy` job of non-`pull_request` `pages.yml`),
        `pull_request_target` rejection, GitHub-hosted runner allowlist (`self-hosted` forbidden),
-       `secrets: inherit` / PR-workflow `secrets.*` rejection, and `actions/checkout`
-       `persist-credentials: false` + mandatory preceding `actions/setup-python` explicit
-       `python-version` parity across workflows.
+       `secrets: inherit` / PR-workflow `secrets.*` rejection, `actions/checkout` `with:` allowlist
+       (`persist-credentials: false` only; `ref`/`repository`/`path`/`submodules`/... fail closed),
+       workflow/top-level and gate-job `env:` rejection, gate-step `env:` rejection and a
+       deny-list of execution-hijack env keys (`BASH_ENV`, `PYTHONPATH`, `LD_PRELOAD`, ...) on other
+       steps, plus mandatory preceding `actions/setup-python` explicit `python-version` parity.
      - Non-vacuous CI self-wiring (`INV-03`): `ci.yml` must trigger on `pull_request` and `push`
-       for `main` without path/branch-ignore filters, `pages.yml` `deploy` must `needs: build`, and
-       `ci.yml:check` + `pages.yml:build` must execute the exact standalone `run:` commands
-       `python3 scripts/check_supply_chain.py` and `python3 scripts/test_build_site.py --site _site`
-       with no `if:` or `continue-on-error:` bypass.
+       for `main` without path/branch-ignore filters (a present `branches:` filter must be a
+       non-empty list including `main`, so `branches: []`/null fails closed), `pages.yml` `deploy`
+       must `needs: build`, and `ci.yml:check` + `pages.yml:build` must execute the exact standalone
+       `run:` commands `python3 scripts/check_supply_chain.py` and
+       `python3 scripts/test_build_site.py --site _site` with no `if:`, `continue-on-error:`,
+       `env:`, or shell overrides.
   3. Python dependency & hash pinning (`requirements.txt` exact `==` pins with verified
-     `--hash=sha256:<64-non-zero-lowercase-hex>` digests for `pillow`, `fonttools`, `brotli`,
-     consumed exclusively via `pip install ... --require-hashes --no-deps -r requirements.txt` with
-     zero extra positional packages or extra `-r` files).
+     `--hash=sha256:<64-non-zero-lowercase-hex>` digests for the exact allowlisted set
+     `pillow`, `fonttools`, `brotli` — any extra package fails closed — consumed exclusively via
+     `pip install ... --require-hashes --no-deps -r requirements.txt` with zero extra positional
+     packages or extra `-r` files).
 - Not Applicable (NA) with fail-closed guard:
   - Rust/Cargo manifest `[patch]`/`.cargo/config.toml` `replace-with`/workspace git `branch` and
     Node/npm manifest rules are NA because `reports` contains zero Rust or Node packages; if any
@@ -94,6 +103,29 @@ ALLOWED_DEP_ENTRY_KEYS = {
     "commit-message",
 }
 REQUIRED_REQ_PACKAGES = {"pillow", "fonttools", "brotli"}
+ALLOWED_REQ_PACKAGES = frozenset(REQUIRED_REQ_PACKAGES)
+ALLOWED_CHECKOUT_WITH_KEYS = {"persist-credentials"}
+GATE_JOB_BY_WORKFLOW = {"ci.yml": "check", "pages.yml": "build"}
+DENIED_ENV_KEYS = {
+    "BASH_ENV",
+    "ENV",
+    "PYTHONPATH",
+    "PYTHONHOME",
+    "PYTHONSTARTUP",
+    "PYTHONINSPECT",
+    "LD_PRELOAD",
+    "LD_LIBRARY_PATH",
+    "PATH",
+    "IFS",
+    "SHELLOPTS",
+    "BASHOPTS",
+    "BASH_FUNC",
+    "NODE_OPTIONS",
+    "GIT_CONFIG_PARAMETERS",
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_SYSTEM",
+}
 FORBIDDEN_MANIFEST_NAMES = {
     "Cargo.toml",
     "Cargo.lock",
@@ -135,9 +167,226 @@ def strip_yaml_comment(line: str) -> str:
     return line
 
 
+_YAML_DQ_SIMPLE_ESCAPES = {
+    "0": "\x00",
+    "a": "\x07",
+    "b": "\x08",
+    "t": "\t",
+    "\t": "\t",
+    "n": "\n",
+    "v": "\x0b",
+    "f": "\x0c",
+    "r": "\r",
+    "e": "\x1b",
+    " ": " ",
+    '"': '"',
+    "/": "/",
+    "\\": "\\",
+    "N": "\u0085",
+    "_": "\u00a0",
+    "L": "\u2028",
+    "P": "\u2029",
+}
+_YAML_DQ_HEX_ESCAPES = {"x": 2, "u": 4, "U": 8}
+
+
+def decode_yaml_double_quoted(content: str) -> str | None:
+    """Decode YAML double-quoted scalar escapes (`\\xNN`, `\\uNNNN`, `\\UNNNNNNNN`, ...).
+
+    Returns None for malformed/unsupported escapes (fail closed: GitHub's YAML parser decodes
+    these sequences, so the gate must inspect the decoded value, never the raw escape text).
+    """
+    out: list[str] = []
+    i = 0
+    n = len(content)
+    while i < n:
+        ch = content[i]
+        if ch != "\\":
+            out.append(ch)
+            i += 1
+            continue
+        if i + 1 >= n:
+            return None
+        esc = content[i + 1]
+        if esc in _YAML_DQ_SIMPLE_ESCAPES:
+            out.append(_YAML_DQ_SIMPLE_ESCAPES[esc])
+            i += 2
+            continue
+        if esc in _YAML_DQ_HEX_ESCAPES:
+            width = _YAML_DQ_HEX_ESCAPES[esc]
+            digits = content[i + 2 : i + 2 + width]
+            if len(digits) != width or any(c not in "0123456789abcdefABCDEF" for c in digits):
+                return None
+            cp = int(digits, 16)
+            if cp > 0x10FFFF or 0xD800 <= cp <= 0xDFFF:
+                return None
+            out.append(chr(cp))
+            i += 2 + width
+            continue
+        return None
+    return "".join(out)
+
+
+def decode_quoted_scalar_strict(val: str) -> tuple[str, str | None]:
+    """Decode a single-line YAML scalar starting with `"` or `'`; error on multi-line/trailing data."""
+    if val.startswith('"'):
+        i = 1
+        n = len(val)
+        while i < n:
+            ch = val[i]
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == '"':
+                break
+            i += 1
+        if i >= n:
+            return val, "unterminated double-quoted scalar (multi-line quoted scalars are forbidden)"
+        rest = val[i + 1 :].strip()
+        if rest:
+            return val, f"trailing content after double-quoted scalar: `{rest}`"
+        decoded = decode_yaml_double_quoted(val[1:i])
+        if decoded is None:
+            return val, "invalid or unsupported YAML escape sequence in double-quoted scalar"
+        return decoded, None
+    if val.startswith("'"):
+        i = 1
+        n = len(val)
+        closed = False
+        while i < n:
+            if val[i] == "'":
+                if i + 1 < n and val[i + 1] == "'":
+                    i += 2
+                    continue
+                closed = True
+                break
+            i += 1
+        if not closed:
+            return val, "unterminated single-quoted scalar (multi-line quoted scalars are forbidden)"
+        rest = val[i + 1 :].strip()
+        if rest:
+            return val, f"trailing content after single-quoted scalar: `{rest}`"
+        return val[1:i].replace("''", "'"), None
+    return val, None
+
+
+def decode_flow_for_scan(val: str) -> tuple[str, str | None]:
+    """Decode double-quoted spans inside a single-line flow collection for scanning."""
+    out: list[str] = []
+    i = 0
+    n = len(val)
+    while i < n:
+        ch = val[i]
+        if ch != '"':
+            out.append(ch)
+            i += 1
+            continue
+        j = i + 1
+        while j < n:
+            if val[j] == "\\":
+                j += 2
+                continue
+            if val[j] == '"':
+                break
+            j += 1
+        if j >= n:
+            return "".join(out), "unterminated double-quoted scalar in flow collection"
+        decoded = decode_yaml_double_quoted(val[i + 1 : j])
+        if decoded is None:
+            return "".join(out), "invalid or unsupported YAML escape sequence in double-quoted scalar"
+        out.append(decoded)
+        i = j + 1
+    return "".join(out), None
+
+
+def analyze_yaml_scalars(name: str, txt: str) -> tuple[list[str], dict[int, str]]:
+    """Pre-scan workflow/action text for YAML scalar folding and escape hiding.
+
+    YAML folds continuation lines of plain/quoted scalars into the preceding value and decodes
+    double-quoted escapes. The line-oriented gate must see exactly what GitHub's parser sees, so:
+    - any line indented deeper than a preceding inline scalar (multi-line scalar continuation) fails;
+    - quoted scalars must open and close on the same line with valid escapes;
+    - returns per-line normalized text (double-quoted scalar escapes decoded) for regex scanning.
+    """
+    errs: list[str] = []
+    norm: dict[int, str] = {}
+    block_indent: int | None = None
+    cont: tuple[int, int] | None = None  # (parent indent, line number of scalar start)
+
+    for lineno, raw in enumerate(txt.splitlines(), 1):
+        leading = len(raw) - len(raw.lstrip(" \t"))
+        if block_indent is not None:
+            if not raw.strip() or leading > block_indent:
+                continue
+            block_indent = None
+        clean = strip_yaml_comment(raw).rstrip()
+        trimmed = clean.strip()
+        if not trimmed:
+            continue
+        if cont is not None:
+            p_indent, p_line = cont
+            if leading > p_indent:
+                errs.append(
+                    f"{name}:{lineno}: YAML multi-line scalar continuation of line {p_line} is "
+                    "forbidden (scalars must be single-line and complete on one line)"
+                )
+                continue
+            cont = None
+
+        is_dash = False
+        key_indent = leading
+        cand = trimmed
+        if trimmed.startswith("-"):
+            after = trimmed[1:]
+            if after == "" or after[0].isspace():
+                is_dash = True
+                ws = len(after) - len(after.lstrip(" "))
+                key_indent = leading + 1 + ws
+                cand = after.lstrip(" ")
+        if not cand:
+            continue
+
+        kv = split_yaml_kv(cand)
+        val = ""
+        scalar_text = cand
+        if kv is not None:
+            val = kv[1]
+            if val == "":
+                continue
+            if is_block_scalar_header(val):
+                block_indent = key_indent
+                continue
+            scalar_text = val
+        elif not is_dash:
+            # Bare non-mapping line (e.g. a folded continuation that follows a dedented/empty key).
+            continue
+
+        decoded_line = trimmed
+        if scalar_text.startswith('"') or scalar_text.startswith("'"):
+            decoded, qerr = decode_quoted_scalar_strict(scalar_text)
+            if qerr is not None:
+                errs.append(f"{name}:{lineno}: {qerr}")
+            else:
+                decoded_line = trimmed[: len(trimmed) - len(scalar_text)] + decoded
+        elif scalar_text.startswith("[") or scalar_text.startswith("{"):
+            decoded, ferr = decode_flow_for_scan(scalar_text)
+            if ferr is not None:
+                errs.append(f"{name}:{lineno}: {ferr}")
+            else:
+                decoded_line = trimmed[: len(trimmed) - len(scalar_text)] + decoded
+        norm[lineno] = decoded_line
+        # Both inline mapping values and scalar sequence items can fold onto following lines.
+        cont = (key_indent if kv is not None else leading, lineno)
+
+    return errs, norm
+
+
 def unquote_scalar(val: str) -> str:
     t = val.strip()
     if len(t) >= 2 and ((t[0] == '"' and t[-1] == '"') or (t[0] == "'" and t[-1] == "'")):
+        decoded, qerr = decode_quoted_scalar_strict(t)
+        if qerr is None:
+            return decoded.strip()
         return t[1:-1].strip()
     return t
 
@@ -412,9 +661,15 @@ def check_requirements_text(txt: str) -> list[str]:
             continue
         seen_pkgs.add(norm_name)
 
-    missing = sorted(REQUIRED_REQ_PACKAGES - seen_pkgs)
+    missing = sorted(ALLOWED_REQ_PACKAGES - seen_pkgs)
     if missing:
         errs.append(f"requirements.txt: missing required pinned package(s): {missing}")
+    extra = sorted(seen_pkgs - ALLOWED_REQ_PACKAGES)
+    if extra:
+        errs.append(
+            f"requirements.txt: unexpected extra package(s): {extra} "
+            f"(exact allowlist is {sorted(ALLOWED_REQ_PACKAGES)})"
+        )
     return errs
 
 
@@ -602,7 +857,8 @@ def check_workflow_or_action_text(
     is_composite_action: bool = False,
     seen_py_versions: set[str] | None = None,
 ) -> tuple[list[str], int]:
-    errs: list[str] = []
+    scalar_errs, scan_norm = analyze_yaml_scalars(name, txt)
+    errs: list[str] = list(scalar_errs)
     uses_n = 0
     saw_top_perm = False
     top_contents_read = False
@@ -626,6 +882,8 @@ def check_workflow_or_action_text(
     runs_on_block: tuple[int, str] | None = None
     needs_block: tuple[int, str] | None = None
     on_branches_block: tuple[int, str] | None = None
+    job_env_block: tuple[int, str] | None = None
+    gate_job_name_for_wf = None if is_composite_action else GATE_JOB_BY_WORKFLOW.get(name)
     steps_block_indent: int | None = None
     current_step: dict | None = None
     steps_collected: list[dict] = []
@@ -774,9 +1032,10 @@ def check_workflow_or_action_text(
         if not trimmed:
             continue
 
-        scan_secret_refs(lineno, trimmed)
+        scan_line = scan_norm.get(lineno, trimmed)
+        scan_secret_refs(lineno, scan_line)
 
-        if AUTOMERGE_WF_RE.search(trimmed):
+        if AUTOMERGE_WF_RE.search(scan_line):
             errs.append(f"{name}:{lineno}: automatic merge setting/command is forbidden")
 
         if pending_uses is not None:
@@ -801,6 +1060,8 @@ def check_workflow_or_action_text(
             needs_block = None
         if on_branches_block is not None and leading <= on_branches_block[0]:
             on_branches_block = None
+        if job_env_block is not None and leading <= job_env_block[0]:
+            job_env_block = None
         if container_block is not None and leading <= container_block[0]:
             if not container_block[2][0]:
                 errs.append(f"{name}:{container_block[1]}: `container:` block missing pinned `image:`")
@@ -884,6 +1145,7 @@ def check_workflow_or_action_text(
                     "with_indent": None,
                     "env_indent": None,
                     "with": {},
+                    "env": [],
                     "if": None,
                     "continue_on_error": None,
                     "working_directory": None,
@@ -909,19 +1171,23 @@ def check_workflow_or_action_text(
 
         if in_on_section and leading > 0:
             on_key = kv[0] if kv is not None else unquote_scalar(cand)
-            if on_key == "pull_request_target" or "pull_request_target" in cand:
+            if on_key == "pull_request_target" or "pull_request_target" in scan_line:
                 errs.append(f"{name}:{lineno}: `pull_request_target` trigger is forbidden")
             if on_event_indent is None and not is_dash:
                 on_event_indent = leading
             if not is_dash and on_event_indent is not None and leading == on_event_indent and kv is not None:
                 active_on_event = on_key
-                on_events.setdefault(on_key, {"lineno": lineno, "branches": [], "filters": set()})
+                on_events.setdefault(
+                    on_key,
+                    {"lineno": lineno, "branches": [], "filters": set(), "branches_present": False},
+                )
                 if on_key == "pull_request":
                     has_pull_request_trigger = True
             elif active_on_event is not None and kv is not None and leading > (on_event_indent or 0):
                 ev_info = on_events[active_on_event]
                 ev_info["filters"].add(kv[0])
                 if kv[0] == "branches":
+                    ev_info["branches_present"] = True
                     if kv[1]:
                         fl = _parse_flow_str_list(kv[1])
                         ev_info["branches"].extend(fl if fl is not None else [unquote_scalar(kv[1])])
@@ -993,6 +1259,16 @@ def check_workflow_or_action_text(
                     check_image_digest(lineno, kv[1], f"service `{active_service[2]}`")
             continue
 
+        if job_env_block is not None and leading > job_env_block[0]:
+            if kv is not None:
+                env_key = kv[0].upper()
+                if env_key in DENIED_ENV_KEYS or env_key.startswith("BASH_FUNC"):
+                    errs.append(
+                        f"{name}:{lineno}: job `{job_env_block[1]}` env key `{kv[0]}` is forbidden "
+                        "(can neuter or hijack gate execution)"
+                    )
+            continue
+
         if kv is None:
             continue
 
@@ -1004,14 +1280,22 @@ def check_workflow_or_action_text(
         if not is_composite_action and leading == 0:
             if key in ("on", "true"):
                 in_on_section = True
-                if "pull_request_target" in val:
+                if "pull_request_target" in val or "pull_request_target" in scan_line:
                     errs.append(f"{name}:{lineno}: `pull_request_target` trigger is forbidden")
                 if val:
                     fl = _parse_flow_str_list(val)
                     ev_list = fl if fl is not None else [unquote_scalar(val)]
                     for ev in ev_list:
                         if ev:
-                            on_events.setdefault(ev, {"lineno": lineno, "branches": [], "filters": set()})
+                            on_events.setdefault(
+                                ev,
+                                {
+                                    "lineno": lineno,
+                                    "branches": [],
+                                    "filters": set(),
+                                    "branches_present": False,
+                                },
+                            )
                             if ev == "pull_request":
                                 has_pull_request_trigger = True
                 continue
@@ -1025,9 +1309,12 @@ def check_workflow_or_action_text(
             and key_indent > current_step["with_indent"]
         ):
             if is_block_scalar_header(val):
+                # Record a sentinel so allowlist checks never see a missing key.
+                current_step["with"][key.lower()] = "<block-scalar>"
                 block_scalar = (key_indent, False, None)
             else:
-                current_step["with"][key] = unquote_scalar(val)
+                # Action input names are matched case-insensitively; store normalized keys.
+                current_step["with"][key.lower()] = unquote_scalar(val)
             continue
 
         if (
@@ -1035,6 +1322,13 @@ def check_workflow_or_action_text(
             and current_step["env_indent"] is not None
             and key_indent > current_step["env_indent"]
         ):
+            current_step["env"].append(
+                (
+                    lineno,
+                    key,
+                    "<block-scalar>" if is_block_scalar_header(val) else unquote_scalar(val),
+                )
+            )
             if is_block_scalar_header(val):
                 block_scalar = (key_indent, False, None)
             continue
@@ -1136,11 +1430,30 @@ def check_workflow_or_action_text(
                 current_step["with_indent"] = key_indent
             continue
 
-        if key == "env" and current_step is not None:
-            if val:
-                errs.append(f"{name}:{lineno}: scalar/flow step `env:` is forbidden")
-            else:
-                current_step["env_indent"] = key_indent
+        if key == "env":
+            if current_step is not None:
+                if val:
+                    errs.append(f"{name}:{lineno}: scalar/flow step `env:` is forbidden")
+                else:
+                    current_step["env_indent"] = key_indent
+                continue
+            if leading == 0:
+                errs.append(
+                    f"{name}:{lineno}: workflow/top-level `env:` is forbidden "
+                    "(can neuter or hijack gate execution; set env on non-gate steps only)"
+                )
+                continue
+            if current_job is not None and current_job in jobs_seen:
+                if current_job == gate_job_name_for_wf:
+                    errs.append(
+                        f"{name}:{lineno}: gate job `{current_job}` must not set job-level `env:` "
+                        "(BASH_ENV/PYTHONPATH/etc. can neuter the gate)"
+                    )
+                elif val:
+                    errs.append(f"{name}:{lineno}: scalar/flow job `env:` is forbidden")
+                else:
+                    job_env_block = (key_indent, current_job)
+                continue
             continue
 
         if key == "working-directory" and current_step is not None:
@@ -1227,6 +1540,13 @@ def check_workflow_or_action_text(
             )
 
     for st in steps_collected:
+        for e_line, e_key, _e_val in st["env"]:
+            up_key = e_key.upper()
+            if up_key in DENIED_ENV_KEYS or up_key.startswith("BASH_FUNC"):
+                errs.append(
+                    f"{name}:{e_line}: step env key `{e_key}` is forbidden "
+                    "(can neuter or hijack gate execution)"
+                )
         u = st["uses"]
         if not u or u.startswith(("./", "docker://")) or "@" not in u:
             continue
@@ -1234,6 +1554,13 @@ def check_workflow_or_action_text(
         w = st["with"]
         sline = st["uses_line"]
         if act_repo == "actions/checkout":
+            bad_with = sorted(k for k in w if k not in ALLOWED_CHECKOUT_WITH_KEYS)
+            if bad_with:
+                errs.append(
+                    f"{name}:{sline}: `actions/checkout` `with:` key(s) {bad_with} are forbidden "
+                    "(only `persist-credentials: false` is allowed; ref/repository/path can checkout "
+                    "a different tree than the PR)"
+                )
             if w.get("persist-credentials") != "false":
                 errs.append(
                     f"{name}:{sline}: `actions/checkout` step must set `with.persist-credentials: false`"
@@ -1288,16 +1615,23 @@ def check_workflow_or_action_text(
                             f"{name}:{ev_info['lineno']}: `{req_ev}:` trigger uses restrictive filter(s) "
                             f"{sorted(bad_filters)} that could skip gate execution (INV-03)"
                         )
-                    if ev_info["branches"] and "main" not in ev_info["branches"]:
+                    if ev_info["branches_present"] and (
+                        not ev_info["branches"] or "main" not in ev_info["branches"]
+                    ):
                         errs.append(
-                            f"{name}:{ev_info['lineno']}: `{req_ev}:` trigger must include `main` branch"
+                            f"{name}:{ev_info['lineno']}: `{req_ev}:` trigger `branches:` must be a "
+                            "non-empty list including `main` (empty/null branches evades the check)"
                         )
             gate_job_name = "check"
         else:
             if "push" not in on_events:
                 errs.append(f"{name}: missing required `push:` trigger on `main`")
-            elif on_events["push"]["branches"] and "main" not in on_events["push"]["branches"]:
-                errs.append(f"{name}: `push:` trigger must include `main` branch")
+            elif on_events["push"]["branches_present"] and (
+                not on_events["push"]["branches"] or "main" not in on_events["push"]["branches"]
+            ):
+                errs.append(
+                    f"{name}: `push:` trigger `branches:` must be a non-empty list including `main`"
+                )
             if "deploy" not in jobs_seen:
                 errs.append(f"{name}: missing required `deploy` job")
             elif "build" not in jobs_seen["deploy"]["needs"]:
@@ -1351,6 +1685,11 @@ def check_workflow_or_action_text(
                         if mst["shell"] is not None:
                             errs.append(
                                 f"{name}:{mst['shell'][0]}: gate step `{req_cmd}` must not override `shell`"
+                            )
+                        if mst["env"]:
+                            errs.append(
+                                f"{name}:{mst['env'][0][0]}: gate step `{req_cmd}` must not set `env:` "
+                                f"(keys {[e[1] for e in mst['env']]}; BASH_ENV/PYTHONPATH can neuter the gate)"
                             )
 
     return errs, uses_n
@@ -1551,6 +1890,107 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         assert named_checkout_ci != orig_ci
         ci_path.write_text(named_checkout_ci, encoding="utf-8")
         assert check_repo(base) == [], f"named checkout step must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 8: Valid YAML double-quoted escape decodes to an innocuous value and passes (BLK-3)
+        esc_name_ci = orig_ci.replace(
+            "      - name: Build static report site\n",
+            '      - name: "Build static report \\x73ite"\n',
+            1,
+        )
+        assert esc_name_ci != orig_ci
+        ci_path.write_text(esc_name_ci, encoding="utf-8")
+        assert check_repo(base) == [], f"quoted escape decoding to safe value must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 9: Single-line single-quoted pinned pip `run:` passes (BLK-2)
+        sq_pip_ci = orig_ci.replace(
+            "        run: pip install --quiet --require-hashes --no-deps -r requirements.txt\n",
+            "        run: 'pip install --quiet --require-hashes --no-deps -r requirements.txt'\n",
+            1,
+        )
+        assert sq_pip_ci != orig_ci
+        ci_path.write_text(sq_pip_ci, encoding="utf-8")
+        assert check_repo(base) == [], f"single-line quoted pip run must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 10: Block-scalar `run: |` with a pinned single-line pip command passes (BLK-2)
+        bs_pip_ci = orig_ci.replace(
+            "        run: pip install --quiet --require-hashes --no-deps -r requirements.txt\n",
+            "        run: |\n          pip install --quiet --require-hashes --no-deps -r requirements.txt\n",
+            1,
+        )
+        assert bs_pip_ci != orig_ci
+        ci_path.write_text(bs_pip_ci, encoding="utf-8")
+        assert check_repo(base) == [], f"block-scalar pinned pip run must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 11: Harmless (non-denylisted) step env on a non-gate build step passes (validNB-1)
+        env_build_ci = orig_ci.replace(
+            "      - name: Build static report site\n        run: python3 scripts/build_site.py --out _site\n",
+            "      - name: Build static report site\n        env:\n          SITE_MODE: strict\n"
+            "        run: python3 scripts/build_site.py --out _site\n",
+            1,
+        )
+        assert env_build_ci != orig_ci
+        ci_path.write_text(env_build_ci, encoding="utf-8")
+        assert check_repo(base) == [], f"harmless non-gate step env must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 12: Valid `\x` escapes that decode to the same pinned python-version pass (BLK-3)
+        esc_ver_ci = orig_ci.replace('python-version: "3.12"', 'python-version: "3.\\x31\\x32"', 1)
+        esc_ver_pages = orig_pages.replace('python-version: "3.12"', 'python-version: "3.\\x31\\x32"', 1)
+        assert esc_ver_ci != orig_ci and esc_ver_pages != orig_pages
+        ci_path.write_text(esc_ver_ci, encoding="utf-8")
+        pages_path.write_text(esc_ver_pages, encoding="utf-8")
+        assert check_repo(base) == [], f"escaped python-version decoding to 3.12 must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 13: Exact requirements allowlist is order-insensitive (validNB-2)
+        pos_txt = orig_req
+        vers = {}
+        for pkg in ("pillow", "fonttools", "brotli"):
+            m_v = re.search(rf"^{pkg}==([0-9]+\.[0-9]+(?:\.[0-9]+)?)", pos_txt, re.M)
+            assert m_v, f"expected pinned {pkg} in requirements.txt"
+            vers[pkg] = m_v.group(1)
+        req_path.write_text(
+            "".join(
+                f"{pkg}=={vers[pkg]} --hash=sha256:{c * 64}\n"
+                for pkg, c in (("brotli", "a"), ("pillow", "b"), ("fonttools", "c"))
+            ),
+            encoding="utf-8",
+        )
+        assert check_repo(base) == [], f"reordered exact requirements must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 14: Block-sequence `branches:` list containing main passes (validNB-3)
+        block_branches_ci = orig_ci.replace(
+            "  pull_request:\n    branches: [main]\n",
+            "  pull_request:\n    branches:\n      - main\n",
+            1,
+        )
+        assert block_branches_ci != orig_ci
+        ci_path.write_text(block_branches_ci, encoding="utf-8")
+        assert check_repo(base) == [], f"branches block list with main must pass: {check_repo(base)}"
+        pos_count += 1
+        reset_all()
+
+        # POS 15: Quoted flow `branches: ["main"]` passes (validNB-3)
+        quoted_branches_ci = orig_ci.replace(
+            "  pull_request:\n    branches: [main]\n",
+            '  pull_request:\n    branches: ["main"]\n',
+            1,
+        )
+        assert quoted_branches_ci != orig_ci
+        ci_path.write_text(quoted_branches_ci, encoding="utf-8")
+        assert check_repo(base) == [], f"quoted flow branches [main] must pass: {check_repo(base)}"
         pos_count += 1
         reset_all()
 
@@ -1897,6 +2337,194 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         shutil.rmtree(cargo_cfg.parent)
         assert any("unexpected manifest/config" in e for e in res_cargo), f"expected cargo guard, got {res_cargo}"
         neg_count += 1
+
+        # NEG 26-28: `actions/checkout` `with:` allowlist — ref / repository / path (BLK-1)
+        checkout_block = (
+            "      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0\n"
+            "        with:\n"
+            "          persist-credentials: false\n"
+        )
+        assert checkout_block in orig_ci
+        for label, extra_line, key in (
+            ("checkout with.ref: main", "          ref: main\n", "ref"),
+            ("checkout with.repository: evil/repo", "          repository: evil/repo\n", "repository"),
+            ("checkout with.path: sub", "          path: sub\n", "path"),
+        ):
+            ci_path.write_text(orig_ci.replace(checkout_block, checkout_block + extra_line, 1), encoding="utf-8")
+            expect_fail(label, f"`actions/checkout` `with:` key(s) ['{key}'] are forbidden")
+
+        # NEG 29-32: YAML multi-line scalar continuation on `run:` folds extra pip commands (BLK-2)
+        pip_run_line = "        run: pip install --quiet --require-hashes --no-deps -r requirements.txt\n"
+        build_run_line = "        run: python3 scripts/build_site.py --out _site\n"
+        assert pip_run_line in orig_ci and build_run_line in orig_ci
+        ci_path.write_text(
+            orig_ci.replace(pip_run_line, pip_run_line.rstrip("\n") + "\n          requests\n", 1),
+            encoding="utf-8",
+        )
+        expect_fail("run plain continuation extra package", "YAML multi-line scalar continuation")
+
+        ci_path.write_text(
+            orig_ci.replace(pip_run_line, pip_run_line.rstrip("\n") + "\n          -r evil.txt\n", 1),
+            encoding="utf-8",
+        )
+        expect_fail("run plain continuation extra -r", "YAML multi-line scalar continuation")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                build_run_line,
+                build_run_line.rstrip("\n") + "\n          ; pip install requests\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("run plain continuation shell chain", "YAML multi-line scalar continuation")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                build_run_line,
+                '        run: "python3 scripts/build_site.py --out _site\n          ; pip install requests"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("double-quoted multi-line run scalar", "unterminated double-quoted scalar")
+
+        # NEG 33-35: YAML double-quoted escapes hide pip / secrets.* from the scanner (BLK-3)
+        ci_path.write_text(
+            orig_ci.replace(
+                "      - name: Build static report site\n",
+                '      - name: Escaped pip\n        run: "\\x70ip install requests"\n'
+                "      - name: Build static report site\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("escaped pip command", "forbids extra packages/options")
+
+        secret_anchor = (
+            "      - name: Build static report site\n"
+            "        run: python3 scripts/build_site.py --out _site\n"
+        )
+        assert secret_anchor in orig_ci
+        for label, esc in (("escaped secrets \\x", "\\x73ecrets"), ("escaped secrets \\u", "\\u0073ecrets")):
+            ci_path.write_text(
+                orig_ci.replace(
+                    secret_anchor,
+                    "      - name: Build static report site\n"
+                    f'        env:\n          X: "${{{{ {esc}.DEPLOY_KEY }}}}"\n'
+                    "        run: python3 scripts/build_site.py --out _site\n",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            expect_fail(label, "PR-triggered workflow must not reference `secrets.DEPLOY_KEY`")
+
+        # NEG 36-39: Gate step/job/top-level env injection (validNB-1)
+        gate_step = (
+            "      - name: Run supply-chain gate\n"
+            "        run: python3 scripts/check_supply_chain.py\n"
+        )
+        assert gate_step in orig_ci
+        ci_path.write_text(
+            orig_ci.replace(
+                gate_step,
+                "      - name: Run supply-chain gate\n"
+                "        env:\n          BASH_ENV: scripts/evil.sh\n"
+                "        run: python3 scripts/check_supply_chain.py\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("gate step env BASH_ENV", "gate step `python3 scripts/check_supply_chain.py` must not set `env:`")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                gate_step,
+                "      - name: Run supply-chain gate\n"
+                "        env:\n          PYTHONPATH: evil\n"
+                "        run: python3 scripts/check_supply_chain.py\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("gate step env PYTHONPATH", "step env key `PYTHONPATH` is forbidden")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                "  check:\n    runs-on: ubuntu-latest\n",
+                "  check:\n    runs-on: ubuntu-latest\n    env:\n      PYTHONPATH: evil\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("gate job env PYTHONPATH", "gate job `check` must not set job-level `env:`")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                "permissions:\n  contents: read\n",
+                "env:\n  LD_PRELOAD: /tmp/evil.so\npermissions:\n  contents: read\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("workflow top-level env LD_PRELOAD", "workflow/top-level `env:` is forbidden")
+
+        # NEG 40: Exact requirements.txt allowlist rejects an extra pinned package (validNB-2)
+        req_path.write_text(orig_req + "requests==2.32.3 --hash=sha256:" + "c" * 64 + "\n", encoding="utf-8")
+        expect_fail("requirements extra pinned package", "unexpected extra package(s): ['requests']")
+
+        # NEG 41-43: `pull_request.branches:` empty flow / null and pages `push.branches: []` (validNB-3)
+        ci_path.write_text(
+            orig_ci.replace("  pull_request:\n    branches: [main]\n", "  pull_request:\n    branches: []\n", 1),
+            encoding="utf-8",
+        )
+        expect_fail("pull_request branches empty flow list", "`branches:` must be a non-empty list including `main`")
+
+        ci_path.write_text(
+            orig_ci.replace("  pull_request:\n    branches: [main]\n", "  pull_request:\n    branches:\n", 1),
+            encoding="utf-8",
+        )
+        expect_fail("pull_request branches null block", "`branches:` must be a non-empty list including `main`")
+
+        pages_path.write_text(
+            orig_pages.replace("  push:\n    branches: [main]\n", "  push:\n    branches: []\n", 1),
+            encoding="utf-8",
+        )
+        expect_fail("pages push branches empty flow list", "`push:` trigger `branches:` must be a non-empty list including `main`")
+
+        # NEG 44-46: Block-scalar forms and malformed escapes fail closed (BLK-1, validNB-1, BLK-3)
+        ci_path.write_text(
+            orig_ci.replace(
+                "          persist-credentials: false\n",
+                "          persist-credentials: false\n          ref: |\n            main\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("checkout ref as block scalar", "`actions/checkout` `with:` key(s) ['ref'] are forbidden")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                gate_step,
+                "      - name: Run supply-chain gate\n"
+                "        env:\n          BASH_ENV: |\n            scripts/evil.sh\n"
+                "        run: python3 scripts/check_supply_chain.py\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("gate step env BASH_ENV block scalar", "gate step `python3 scripts/check_supply_chain.py` must not set `env:`")
+
+        ci_path.write_text(
+            orig_ci.replace(
+                "      - name: Build static report site\n",
+                '      - name: "bad \\q escape"\n'
+                "      - name: Build static report site\n",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("invalid YAML escape rejected", "invalid or unsupported YAML escape sequence")
 
     return pos_count, neg_count
 
