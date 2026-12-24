@@ -46,6 +46,7 @@ Applicability to klaw-lean4/reports:
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shlex
@@ -98,6 +99,45 @@ def _control_evidence_matches(pos_n: int, neg_n: int) -> bool:
         and pos_seen == list(range(1, pos_n + 1))
         and neg_seen == list(range(1, neg_n + 1))
     )
+
+
+# --- Baseline integrity (INV-10) -------------------------------------------
+# The site test (scripts/test_build_site.py) is the second half of CI's gate:
+# it invokes this checker in a child process and validates this checker's exact
+# success output contract.  In the other direction, pin the site test itself by
+# sha256 here, so replacing scripts/test_build_site.py with a stub/no-op fails
+# the supply-chain gate (stage 1) instead of silently skipping site checks.
+# The site test also pins this checker's source with the value of this
+# `scripts/test_build_site.py` entry normalized to 64 zeros (avoids a circular
+# pin).  Refreshing both pins after a reviewed change to either baseline script:
+#   1. write check_supply_chain.py with BASELINE_SHA256["scripts/test_build_site.py"]
+#      = 64 zeros;
+#   2. set EXPECTED_CHECKER_SHA256 in scripts/test_build_site.py = sha256 of the
+#      step-1 checker source;
+#   3. set BASELINE_SHA256["scripts/test_build_site.py"] below = sha256 of the
+#      step-2 scripts/test_build_site.py bytes.
+BASELINE_SHA256 = {
+    "scripts/test_build_site.py": "67a6d517fe25d710d0d7a474a3531b9b3d28874f91cf680e57196bebeedb6615",
+}
+
+
+def check_baseline_integrity(base: Path) -> list[str]:
+    errs: list[str] = []
+    for rel, expected in sorted(BASELINE_SHA256.items()):
+        path = base / rel
+        if path.is_symlink():
+            errs.append(f"baseline `{rel}` must not be a symlink")
+            continue
+        if not path.is_file():
+            errs.append(f"baseline `{rel}` is missing")
+            continue
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            errs.append(
+                f"baseline `{rel}` sha256 mismatch: expected {expected}, got {actual} "
+                "(refresh BASELINE_SHA256 in check_supply_chain.py only with reviewed changes to the site test)"
+            )
+    return errs
 
 
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -1743,6 +1783,9 @@ def check_workflow_or_action_text(
 
 def check_repo(base: Path) -> list[str]:
     errs: list[str] = []
+
+    # Fail-closed guard on the pinned site-test baseline (INV-10).
+    errs.extend(check_baseline_integrity(base))
 
     # Fail-closed guard if Rust/Node/pip-config manifests are ever added without gate support.
     for path in sorted(base.rglob("*")):

@@ -3,12 +3,47 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import struct
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
+# Output contract for scripts/check_supply_chain.py.  The checker is invoked as
+# a child process and its success line must match these exact counts, so a
+# replaced/no-op checker (stub, import-time `raise SystemExit(0)`, early
+# `return`) cannot turn this test script into a silent exit-0 success.
+EXPECTED_SUPPLY_CHAIN_WORKFLOWS = 2
+EXPECTED_SUPPLY_CHAIN_POS = 15
+EXPECTED_SUPPLY_CHAIN_NEG = 68
+EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES = 7
+# Baseline integrity: pin the checker source itself by sha256 so even a stub
+# that prints the exact success line is rejected.  The checker in turn pins
+# this file's raw sha256 in BASELINE_SHA256.  To avoid a circular pin, the
+# checker digest is computed with the value of its `scripts/test_build_site.py`
+# BASELINE_SHA256 entry normalized to 64 zeros (`CHECKER_HASH_PLACEHOLDER`).
+# Refreshing both pins after a reviewed change to either baseline script:
+#   1. write check_supply_chain.py with BASELINE_SHA256["scripts/test_build_site.py"]
+#      = 64 zeros;
+#   2. set EXPECTED_CHECKER_SHA256 below = sha256(checker source from step 1);
+#   3. set check_supply_chain.py BASELINE_SHA256["scripts/test_build_site.py"]
+#      = sha256(this file as saved in step 2).
+CHECKER_HASH_PLACEHOLDER = "0" * 64
+EXPECTED_CHECKER_SHA256 = "5042f5844ab5a2e41c43fce729f4e26e92f236a707226ca0aab1c6ce946e02e7"
+CHECKER_BASELINE_ENTRY_RE = re.compile(
+    r'(?m)^(\s*"scripts/test_build_site\.py":\s*")[0-9a-f]{64}(")'
+)
+SUPPLY_CHAIN_OK_RE = re.compile(
+    r"^SUPPLY-CHAIN CHECK OK \("
+    r"(\d+) workflows, "
+    r"dependabot actions\+pip -> main, "
+    r"(\d+) POS \+ (\d+) NEG controls, "
+    r"(\d+) evidence stages\)$"
+)
 
 
 def check_site(site: Path) -> None:
@@ -187,66 +222,92 @@ def check_synthetic_edge_cases(repo_root: Path) -> None:
     print("SYNTHETIC EDGE CONTROLS OK")
 
 
+def check_supply_chain_gate(repo_root: Path) -> None:
+    """Run the supply-chain checker as a child process and assert its output contract.
+
+    Importing the checker in-process let a replaced checker's import-time
+    `raise SystemExit(0)` end this whole test process successfully before any
+    assertion ran (CI stages 1-3 all rc=0 with zero output).  A subprocess makes
+    the checker an external command whose exit status AND output are checked:
+    rc must be 0, stdout must carry exactly one canonical
+    `SUPPLY-CHAIN CHECK OK (...)` line with the pinned counts, and a silent
+    exit-0 (stub, import-time SystemExit, early return) or a downgraded count
+    fails the output-contract assertions below.
+    """
+    checker = repo_root / "scripts" / "check_supply_chain.py"
+    assert checker.is_file(), f"Missing supply-chain checker: {checker}"
+    checker_src = checker.read_bytes().decode("utf-8")
+    normalized, n_match = CHECKER_BASELINE_ENTRY_RE.subn(
+        lambda m: m.group(1) + CHECKER_HASH_PLACEHOLDER + m.group(2), checker_src
+    )
+    assert n_match == 1, (
+        "checker baseline entry `scripts/test_build_site.py` not found exactly once "
+        f"in check_supply_chain.py (found {n_match}); checker source was replaced or "
+        "the BASELINE_SHA256 pin was removed"
+    )
+    checker_digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+    assert checker_digest == EXPECTED_CHECKER_SHA256, (
+        f"Supply-chain checker baseline sha256 mismatch: expected {EXPECTED_CHECKER_SHA256}, "
+        f"got {checker_digest} (replaced/edited checker source without refreshing the pin)"
+    )
+    proc = subprocess.run(
+        [sys.executable, str(checker)],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    stdout = proc.stdout or ""
+    stderr = proc.stderr or ""
+    assert proc.returncode == 0, (
+        f"Supply-chain gate exited {proc.returncode} (expected 0)\n"
+        f"stdout: {stdout!r}\nstderr: {stderr!r}"
+    )
+    assert "SUPPLY-CHAIN FAIL" not in stdout and "SUPPLY-CHAIN FAIL" not in stderr, (
+        "Supply-chain gate emitted FAIL markers despite rc=0\n"
+        f"stdout: {stdout!r}\nstderr: {stderr!r}"
+    )
+    assert "Traceback (most recent call last)" not in stderr, (
+        f"Supply-chain gate wrote a traceback to stderr: {stderr!r}"
+    )
+    ok_lines = [
+        line.strip()
+        for line in stdout.splitlines()
+        if line.strip().startswith("SUPPLY-CHAIN CHECK OK")
+    ]
+    assert len(ok_lines) == 1, (
+        "Supply-chain gate exited 0 without exactly one `SUPPLY-CHAIN CHECK OK` "
+        f"success line (stub or replaced checker?); stdout: {stdout!r}, stderr: {stderr!r}"
+    )
+    m = SUPPLY_CHAIN_OK_RE.match(ok_lines[0])
+    assert m is not None, (
+        f"Supply-chain gate success line violates the output contract: {ok_lines[0]!r}"
+    )
+    workflows, pos, neg, stages = (int(group) for group in m.groups())
+    assert workflows == EXPECTED_SUPPLY_CHAIN_WORKFLOWS, (
+        f"Supply-chain workflow count {workflows} != expected "
+        f"{EXPECTED_SUPPLY_CHAIN_WORKFLOWS}"
+    )
+    assert pos == EXPECTED_SUPPLY_CHAIN_POS, (
+        f"Supply-chain POS control count {pos} != expected {EXPECTED_SUPPLY_CHAIN_POS}"
+    )
+    assert neg == EXPECTED_SUPPLY_CHAIN_NEG, (
+        f"Supply-chain NEG control count {neg} != expected {EXPECTED_SUPPLY_CHAIN_NEG}"
+    )
+    assert stages == EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES, (
+        f"Supply-chain evidence stage count {stages} != expected "
+        f"{EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES}"
+    )
+    print(ok_lines[0])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", type=Path, default=Path("_site"))
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     repo_root = Path(__file__).resolve().parent.parent
-    import check_supply_chain
-    # Clear first so a forged early return in the checker cannot reuse
-    # stale evidence, then independently verify the returned counts
-    # against the execution evidence the checker actually recorded.
-    check_supply_chain._EXECUTED_EVIDENCE.clear()
-    check_supply_chain._EXECUTED_CONTROLS.clear()
-    result = check_supply_chain.run_all(repo_root)
-    assert isinstance(result, tuple) and len(result) == 2, (
-        f"supply-chain gate returned {result!r}, expected (pos, neg) counts"
-    )
-    assert all(isinstance(n, int) and not isinstance(n, bool) for n in result), (
-        f"supply-chain gate returned non-integer counts {result!r}"
-    )
-    assert result[0] >= check_supply_chain._MIN_POS_CONTROLS, (
-        f"supply-chain POS controls {result[0]} below minimum "
-        f"{check_supply_chain._MIN_POS_CONTROLS}"
-    )
-    assert result[1] >= check_supply_chain._MIN_NEG_CONTROLS, (
-        f"supply-chain NEG controls {result[1]} below minimum "
-        f"{check_supply_chain._MIN_NEG_CONTROLS}"
-    )
-    assert len(check_supply_chain._REQUIRED_EVIDENCE) >= 7, (
-        "supply-chain required-evidence list was emptied"
-    )
-    assert (
-        frozenset(check_supply_chain._EXECUTED_EVIDENCE)
-        == check_supply_chain._REQUIRED_EVIDENCE
-    ), (
-        "supply-chain executed evidence "
-        f"{sorted(check_supply_chain._EXECUTED_EVIDENCE)} != required "
-        f"{sorted(check_supply_chain._REQUIRED_EVIDENCE)}"
-    )
-    pos_seen = [
-        ordinal
-        for kind, ordinal in check_supply_chain._EXECUTED_CONTROLS
-        if kind == "pos"
-    ]
-    neg_seen = [
-        ordinal
-        for kind, ordinal in check_supply_chain._EXECUTED_CONTROLS
-        if kind == "neg"
-    ]
-    assert pos_seen == list(range(1, result[0] + 1)), (
-        f"supply-chain POS control evidence {pos_seen} does not prove "
-        f"{result[0]} executed POS controls"
-    )
-    assert neg_seen == list(range(1, result[1] + 1)), (
-        f"supply-chain NEG control evidence {neg_seen} does not prove "
-        f"{result[1]} executed NEG controls"
-    )
-    assert len(check_supply_chain._EXECUTED_CONTROLS) == result[0] + result[1], (
-        "supply-chain control evidence contains unknown control kinds: "
-        f"{check_supply_chain._EXECUTED_CONTROLS!r}"
-    )
+    check_supply_chain_gate(repo_root)
     check_site(a.site)
     check_synthetic_edge_cases(repo_root)
     return 0
