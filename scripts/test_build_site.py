@@ -19,7 +19,7 @@ from pathlib import Path
 # `return`) cannot turn this test script into a silent exit-0 success.
 EXPECTED_SUPPLY_CHAIN_WORKFLOWS = 2
 EXPECTED_SUPPLY_CHAIN_POS = 15
-EXPECTED_SUPPLY_CHAIN_NEG = 71
+EXPECTED_SUPPLY_CHAIN_NEG = 73
 EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES = 7
 # Baseline integrity: pin the checker source itself by sha256 so even a stub
 # that prints the exact success line is rejected.  Three CI scripts pin each
@@ -42,7 +42,7 @@ EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES = 7
 #   4. set BASELINE_SHA256 in check_supply_chain.py (test = raw sha256 of this
 #      file, build_site = normalized sha256 of scripts/build_site.py).
 CHECKER_HASH_PLACEHOLDER = "0" * 64
-EXPECTED_CHECKER_SHA256 = "f53eceeef4bea6097e5cd5b17b8c5a7c6a48c65aeeb3efb182dd4e775a935844"
+EXPECTED_CHECKER_SHA256 = "1344c9191010651b277ef81d1ce291579d62f2768c953cf6fb9c7d938477e96c"
 CHECKER_BASELINE_PIN_COUNT = 2
 CHECKER_BASELINE_ENTRY_RE = re.compile(
     r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'

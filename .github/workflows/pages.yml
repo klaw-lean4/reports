@@ -32,12 +32,30 @@ jobs:
         run: pip install --quiet --require-hashes --no-deps -r requirements.txt
       - name: Run supply-chain gate
         run: python3 scripts/check_supply_chain.py
+      - name: Assert supply-chain gate output contract
+        run: |
+          set -euo pipefail
+          out="$(python3 scripts/check_supply_chain.py)"
+          printf '%s\n' "$out"
+          grep -F 'SUPPLY-CHAIN CHECK OK (' <<<"$out" >/dev/null
+          grep -F '15 POS + 73 NEG controls, 7 evidence stages)' <<<"$out" >/dev/null
       - name: Build static report site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/build_site.py --out _site --github-api
       - name: Verify SEO, HTML, JSON-LD, and OG PNG
         run: python3 scripts/test_build_site.py --site _site
+      - name: Assert site verification output contract
+        run: |
+          set -euo pipefail
+          out="$(python3 scripts/test_build_site.py --site _site 2>&1)"
+          printf '%s\n' "$out"
+          grep -F 'SUPPLY-CHAIN CHECK OK (' <<<"$out" >/dev/null
+          grep -F '15 POS + 73 NEG controls, 7 evidence stages)' <<<"$out" >/dev/null
+          grep -F 'SITE CHECK OK (_site)' <<<"$out" >/dev/null
+          grep -F 'SYNTHETIC EDGE CONTROLS OK' <<<"$out" >/dev/null
+          test -s _site/index.html
+          test -s _site/assets/img/og.png
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - name: Upload artifact

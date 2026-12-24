@@ -1685,16 +1685,16 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
 # remaining genuine script.  Residual trust boundary (honest): coordinated
 # replacement of ALL THREE scripts with every pin refreshed is NOT detectable
 # in-tree — the external anchor is the `.github/workflows/ci.yml` marker
-# assertions (prepared as reports-6-ci-marker.patch because the GitHub App
-# lacks `workflows` permission) plus branch protection on `main`.
+# and artifact assertions in `.github/workflows/ci.yml` and `pages.yml`
+# plus branch protection on `main`.
 GATE_PIN_PLACEHOLDER = "0" * 64
 GATE_PIN_ENTRY_RE = re.compile(
     r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'
 )
 GATE_CHECKER_PIN_COUNT = 2
 EXPECTED_GATE_SHA256 = {
-    "scripts/check_supply_chain.py": "f53eceeef4bea6097e5cd5b17b8c5a7c6a48c65aeeb3efb182dd4e775a935844",
-    "scripts/test_build_site.py": "7b1e10f1c6a77b57b1e87e712ba7e2b356cedfbc525b9762b03573ce56ab898f",
+    "scripts/check_supply_chain.py": "1344c9191010651b277ef81d1ce291579d62f2768c953cf6fb9c7d938477e96c",
+    "scripts/test_build_site.py": "83ebe4e8206f114a9689f8b6827f5240805385c454a963355215fe49e00013fb",
 }
 
 

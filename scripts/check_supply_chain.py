@@ -52,9 +52,9 @@ Residual trust boundary (INV-10, documented honestly):
   stubs — the stage 2 builder baseline check then exits non-zero.
 - Coordinated replacement of ALL THREE scripts with every pin refreshed cannot be detected
   from inside the tree; that is the accepted trust boundary of this design.  The external
-  anchors are the `.github/workflows/ci.yml` marker-assertion steps (prepared as
-  `reports-6-ci-marker.patch`, not landed because the GitHub App lacks `workflows`
-  permission) and branch protection/ruleset review on `main`.
+  anchors are the `.github/workflows/ci.yml` and `.github/workflows/pages.yml`
+  output-contract & artifact-marker assertion steps (enforced fail-closed by this checker)
+  and branch protection/ruleset review on `main`.
 """
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ _REQUIRED_EVIDENCE = frozenset({
     "python_versions",
 })
 _MIN_POS_CONTROLS = 15
-_MIN_NEG_CONTROLS = 71
+_MIN_NEG_CONTROLS = 73
 _EXECUTED_CONTROLS: list[tuple[str, int]] = []
 
 
@@ -147,8 +147,8 @@ BASELINE_PIN_ENTRY_RE = re.compile(
 )
 BASELINE_PIN_ENTRY_COUNTS = {"scripts/build_site.py": 2}
 BASELINE_SHA256 = {
-    "scripts/build_site.py": "9d2d2cf52ba0d8166896fc23712c9ea6866cc439c5cc08936df879e0b9df53c9",
-    "scripts/test_build_site.py": "7b1e10f1c6a77b57b1e87e712ba7e2b356cedfbc525b9762b03573ce56ab898f",
+    "scripts/build_site.py": "ef72cd8fd2919c13afb24188a8c3bfbc45ec376dcfc5336fc692949078052532",
+    "scripts/test_build_site.py": "83ebe4e8206f114a9689f8b6827f5240805385c454a963355215fe49e00013fb",
 }
 
 
@@ -272,6 +272,32 @@ FORBIDDEN_MANIFEST_NAMES = {
 REQUIRED_GATE_COMMANDS = (
     "python3 scripts/check_supply_chain.py",
     "python3 scripts/test_build_site.py --site _site",
+)
+REQUIRED_GATE_MARKER_BLOCKS = (
+    (
+        "Assert supply-chain gate output contract",
+        [
+            "set -euo pipefail",
+            'out="$(python3 scripts/check_supply_chain.py)"',
+            "printf '%s\\n' \"$out\"",
+            "grep -F 'SUPPLY-CHAIN CHECK OK (' <<<\"$out\" >/dev/null",
+            f"grep -F '{_MIN_POS_CONTROLS} POS + {_MIN_NEG_CONTROLS} NEG controls, 7 evidence stages)' <<<\"$out\" >/dev/null",
+        ],
+    ),
+    (
+        "Assert site verification output contract",
+        [
+            "set -euo pipefail",
+            'out="$(python3 scripts/test_build_site.py --site _site 2>&1)"',
+            "printf '%s\\n' \"$out\"",
+            "grep -F 'SUPPLY-CHAIN CHECK OK (' <<<\"$out\" >/dev/null",
+            f"grep -F '{_MIN_POS_CONTROLS} POS + {_MIN_NEG_CONTROLS} NEG controls, 7 evidence stages)' <<<\"$out\" >/dev/null",
+            "grep -F 'SITE CHECK OK (_site)' <<<\"$out\" >/dev/null",
+            "grep -F 'SYNTHETIC EDGE CONTROLS OK' <<<\"$out\" >/dev/null",
+            "test -s _site/index.html",
+            "test -s _site/assets/img/og.png",
+        ],
+    ),
 )
 
 
@@ -1823,6 +1849,25 @@ def check_workflow_or_action_text(
                                 f"{name}:{mst['env'][0][0]}: gate step `{req_cmd}` must not set `env:` "
                                 f"(keys {[e[1] for e in mst['env']]}; BASH_ENV/PYTHONPATH can neuter the gate)"
                             )
+            for m_label, m_lines in REQUIRED_GATE_MARKER_BLOCKS:
+                m_steps = [st for st in gjob["steps"] if st["run_lines"] == m_lines]
+                if not m_steps:
+                    errs.append(
+                        f"{name}: gate job `{gate_job_name}` missing exact output-contract marker assertion step "
+                        f"(`{m_label}`, INV-03)"
+                    )
+                else:
+                    for mst in m_steps:
+                        for attr, msg in (
+                            ("if", "must not set `if:` (INV-03)"),
+                            ("continue_on_error", "must not set `continue-on-error` (INV-03)"),
+                            ("working_directory", "must not override `working-directory`"),
+                            ("shell", "must not override `shell`"),
+                        ):
+                            if mst[attr] is not None:
+                                errs.append(f"{name}:{mst[attr][0]}: marker assertion step `{m_label}` {msg}")
+                        if mst["env"]:
+                            errs.append(f"{name}:{mst['env'][0][0]}: marker assertion step `{m_label}` must not set `env:`")
 
     return errs, uses_n
 
@@ -2739,17 +2784,17 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             "SystemExit(0) in run_all",
             re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    raise SystemExit(0)\n", orig_checker, count=1),
         )
-        # NEG 51: Forged control counts `return (15, 71)` at the top of
+        # NEG 51: Forged control counts `return (15, 73)` at the top of
         # run_all() meet the count floors but record no execution evidence.
         expect_checker_fail(
             "forged counts return in run_all",
-            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (15, 71)\n", orig_checker, count=1),
+            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (15, 73)\n", orig_checker, count=1),
         )
-        # NEG 52: Forged control counts `return (15, 71)` at the top of
+        # NEG 52: Forged control counts `return (15, 73)` at the top of
         # run_self_tests() skip every control without recording evidence.
         expect_checker_fail(
             "forged counts return in run_self_tests",
-            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (15, 71)\n", orig_checker, count=1),
+            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (15, 73)\n", orig_checker, count=1),
         )
 
         # NEG 53: scripts/test_build_site.py replaced with a silent stub ->
@@ -2791,6 +2836,30 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             "NEG `both gate scripts stubbed` missing stage-2 integrity marker: "
             f"{proc_stub.stderr!r}"
         )
+        neg_count += 1
+        _record_control("neg", neg_count)
+        reset_all()
+
+        # NEG 56: Deleting/weakening ci.yml output-contract marker assertion fails check_repo.
+        ci_path.write_text(orig_ci.replace("          test -s _site/assets/img/og.png\n", "", 1), encoding="utf-8")
+        expect_fail("missing ci.yml marker assertion line", "missing exact output-contract marker assertion step")
+
+        # NEG 57: All THREE scripts stubbed with SystemExit(0) -> ci.yml marker steps fail closed (rc != 0).
+        stub_src = "#!/usr/bin/env python3\nraise SystemExit(0)\n"
+        checker_path.write_text(stub_src, encoding="utf-8")
+        build_site_path.write_text(stub_src, encoding="utf-8")
+        site_test_path.write_text(stub_src, encoding="utf-8")
+        ci_run_script = "\n".join([
+            "set -euo pipefail",
+            "rm -rf _site_all3_stub",
+            "python3 scripts/check_supply_chain.py",
+            *REQUIRED_GATE_MARKER_BLOCKS[0][1],
+            "python3 scripts/build_site.py --out _site_all3_stub",
+            "python3 scripts/test_build_site.py --site _site_all3_stub",
+            *[ln.replace("_site", "_site_all3_stub") for ln in REQUIRED_GATE_MARKER_BLOCKS[1][1]],
+        ]).replace("python3", sys.executable)
+        proc_all3 = subprocess.run(["bash", "-c", ci_run_script], cwd=base, capture_output=True, text=True, timeout=120)
+        assert proc_all3.returncode != 0, f"NEG `all three scripts stubbed` exited 0: {proc_all3.stdout} {proc_all3.stderr}"
         neg_count += 1
         _record_control("neg", neg_count)
         reset_all()
