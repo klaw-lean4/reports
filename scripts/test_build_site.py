@@ -42,7 +42,7 @@ EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES = 7
 #   4. set BASELINE_SHA256 in check_supply_chain.py (test = raw sha256 of this
 #      file, build_site = normalized sha256 of scripts/build_site.py).
 CHECKER_HASH_PLACEHOLDER = "0" * 64
-EXPECTED_CHECKER_SHA256 = "1344c9191010651b277ef81d1ce291579d62f2768c953cf6fb9c7d938477e96c"
+EXPECTED_CHECKER_SHA256 = "1f4627ebe163ddea5455bb109d93c2e3e4591be7eb1a3aa932b1c176df04f83c"
 CHECKER_BASELINE_PIN_COUNT = 2
 CHECKER_BASELINE_ENTRY_RE = re.compile(
     r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'

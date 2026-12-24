@@ -148,7 +148,7 @@ BASELINE_PIN_ENTRY_RE = re.compile(
 BASELINE_PIN_ENTRY_COUNTS = {"scripts/build_site.py": 2}
 BASELINE_SHA256 = {
     "scripts/build_site.py": "ef72cd8fd2919c13afb24188a8c3bfbc45ec376dcfc5336fc692949078052532",
-    "scripts/test_build_site.py": "83ebe4e8206f114a9689f8b6827f5240805385c454a963355215fe49e00013fb",
+    "scripts/test_build_site.py": "919d3d73af9c25a04975af06ed86948aa2798ea7a63084e3857ca3c7878de0c3",
 }
 
 
@@ -2849,6 +2849,15 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         checker_path.write_text(stub_src, encoding="utf-8")
         build_site_path.write_text(stub_src, encoding="utf-8")
         site_test_path.write_text(stub_src, encoding="utf-8")
+        # Retarget ONLY the standalone `_site` output-dir token to `_site_all3_stub`.
+        # A bare `str.replace("_site", ...)` also rewrites the script path
+        # `scripts/test_build_site.py` (it contains the substring `_site`) into a
+        # nonexistent `test_build_site_all3_stub.py`, so that marker step would fail
+        # on a missing script instead of exercising the output-contract assertion.
+        site_marker_lines = [
+            re.sub(r"(?<![A-Za-z0-9_])_site(?![A-Za-z0-9_])", "_site_all3_stub", ln)
+            for ln in REQUIRED_GATE_MARKER_BLOCKS[1][1]
+        ]
         ci_run_script = "\n".join([
             "set -euo pipefail",
             "rm -rf _site_all3_stub",
@@ -2856,8 +2865,18 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             *REQUIRED_GATE_MARKER_BLOCKS[0][1],
             "python3 scripts/build_site.py --out _site_all3_stub",
             "python3 scripts/test_build_site.py --site _site_all3_stub",
-            *[ln.replace("_site", "_site_all3_stub") for ln in REQUIRED_GATE_MARKER_BLOCKS[1][1]],
+            *site_marker_lines,
         ]).replace("python3", sys.executable)
+        # Guard: output-dir retargeting must preserve every script path.
+        assert "scripts/test_build_site.py --site _site_all3_stub" in ci_run_script, (
+            "NEG `all three scripts stubbed` lost the real test_build_site.py script path"
+        )
+        assert "test_build_site_all3_stub" not in ci_run_script, (
+            "NEG `all three scripts stubbed` renamed the script path instead of only the output dir"
+        )
+        assert "test -s _site_all3_stub/index.html" in ci_run_script, (
+            "NEG `all three scripts stubbed` did not retarget the artifact check to the stub output dir"
+        )
         proc_all3 = subprocess.run(["bash", "-c", ci_run_script], cwd=base, capture_output=True, text=True, timeout=120)
         assert proc_all3.returncode != 0, f"NEG `all three scripts stubbed` exited 0: {proc_all3.stdout} {proc_all3.stderr}"
         neg_count += 1
