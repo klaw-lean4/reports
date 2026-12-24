@@ -3,12 +3,57 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import struct
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
+# Output contract for scripts/check_supply_chain.py.  The checker is invoked as
+# a child process and its success line must match these exact counts, so a
+# replaced/no-op checker (stub, import-time `raise SystemExit(0)`, early
+# `return`) cannot turn this test script into a silent exit-0 success.
+EXPECTED_SUPPLY_CHAIN_WORKFLOWS = 2
+EXPECTED_SUPPLY_CHAIN_POS = 15
+EXPECTED_SUPPLY_CHAIN_NEG = 73
+EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES = 7
+# Baseline integrity: pin the checker source itself by sha256 so even a stub
+# that prints the exact success line is rejected.  Three CI scripts pin each
+# other (checker <-> site test <-> builder) without a circular digest:
+#   - this file pins the checker (EXPECTED_CHECKER_SHA256, computed after
+#     normalizing the checker's BASELINE_SHA256 pin entries to 64 zeros);
+#   - the checker pins this file's raw sha256 and scripts/build_site.py's
+#     normalized sha256 in BASELINE_SHA256;
+#   - scripts/build_site.py pins both gate scripts and fails the stage 2 build
+#     step on mismatch, which kills the `M5` both-gate-stubs mutation.
+# Any single-file or two-file replacement/stub is caught by the remaining
+# genuine script; coordinated replacement of ALL THREE scripts with refreshed
+# pins is the documented residual trust boundary (the external anchor is the
+# ci.yml marker-assertion patch plus branch protection).
+# Refreshing pins after a reviewed baseline change (see check_supply_chain.py):
+#   1. write check_supply_chain.py with BASELINE_SHA256 values = 64 zeros;
+#   2. set EXPECTED_CHECKER_SHA256 below = sha256 of the step-1 checker source;
+#   3. set EXPECTED_GATE_SHA256 in scripts/build_site.py (checker = step 2,
+#      test = sha256 of this file's bytes);
+#   4. set BASELINE_SHA256 in check_supply_chain.py (test = raw sha256 of this
+#      file, build_site = normalized sha256 of scripts/build_site.py).
+CHECKER_HASH_PLACEHOLDER = "0" * 64
+EXPECTED_CHECKER_SHA256 = "1f4627ebe163ddea5455bb109d93c2e3e4591be7eb1a3aa932b1c176df04f83c"
+CHECKER_BASELINE_PIN_COUNT = 2
+CHECKER_BASELINE_ENTRY_RE = re.compile(
+    r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'
+)
+SUPPLY_CHAIN_OK_RE = re.compile(
+    r"^SUPPLY-CHAIN CHECK OK \("
+    r"(\d+) workflows, "
+    r"dependabot actions\+pip -> main, "
+    r"(\d+) POS \+ (\d+) NEG controls, "
+    r"(\d+) evidence stages\)$"
+)
 
 
 def check_site(site: Path) -> None:
@@ -187,13 +232,94 @@ def check_synthetic_edge_cases(repo_root: Path) -> None:
     print("SYNTHETIC EDGE CONTROLS OK")
 
 
+def check_supply_chain_gate(repo_root: Path) -> None:
+    """Run the supply-chain checker as a child process and assert its output contract.
+
+    Importing the checker in-process let a replaced checker's import-time
+    `raise SystemExit(0)` end this whole test process successfully before any
+    assertion ran (CI stages 1-3 all rc=0 with zero output).  A subprocess makes
+    the checker an external command whose exit status AND output are checked:
+    rc must be 0, stdout must carry exactly one canonical
+    `SUPPLY-CHAIN CHECK OK (...)` line with the pinned counts, and a silent
+    exit-0 (stub, import-time SystemExit, early return) or a downgraded count
+    fails the output-contract assertions below.
+    """
+    checker = repo_root / "scripts" / "check_supply_chain.py"
+    assert checker.is_file(), f"Missing supply-chain checker: {checker}"
+    checker_src = checker.read_bytes().decode("utf-8")
+    normalized, n_match = CHECKER_BASELINE_ENTRY_RE.subn(
+        lambda m: m.group(1) + CHECKER_HASH_PLACEHOLDER + m.group(2), checker_src
+    )
+    assert n_match == CHECKER_BASELINE_PIN_COUNT, (
+        f"checker baseline pin entries `scripts/*.py` not found exactly "
+        f"{CHECKER_BASELINE_PIN_COUNT} times in check_supply_chain.py (found {n_match}); "
+        "checker source was replaced or the BASELINE_SHA256 pin was removed"
+    )
+    checker_digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+    assert checker_digest == EXPECTED_CHECKER_SHA256, (
+        f"Supply-chain checker baseline sha256 mismatch: expected {EXPECTED_CHECKER_SHA256}, "
+        f"got {checker_digest} (replaced/edited checker source without refreshing the pin)"
+    )
+    proc = subprocess.run(
+        [sys.executable, str(checker)],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    stdout = proc.stdout or ""
+    stderr = proc.stderr or ""
+    assert proc.returncode == 0, (
+        f"Supply-chain gate exited {proc.returncode} (expected 0)\n"
+        f"stdout: {stdout!r}\nstderr: {stderr!r}"
+    )
+    assert "SUPPLY-CHAIN FAIL" not in stdout and "SUPPLY-CHAIN FAIL" not in stderr, (
+        "Supply-chain gate emitted FAIL markers despite rc=0\n"
+        f"stdout: {stdout!r}\nstderr: {stderr!r}"
+    )
+    assert "Traceback (most recent call last)" not in stderr, (
+        f"Supply-chain gate wrote a traceback to stderr: {stderr!r}"
+    )
+    ok_lines = [
+        line.strip()
+        for line in stdout.splitlines()
+        if line.strip().startswith("SUPPLY-CHAIN CHECK OK")
+    ]
+    assert len(ok_lines) == 1, (
+        "Supply-chain gate exited 0 without exactly one `SUPPLY-CHAIN CHECK OK` "
+        f"success line (stub or replaced checker?); stdout: {stdout!r}, stderr: {stderr!r}"
+    )
+    m = SUPPLY_CHAIN_OK_RE.match(ok_lines[0])
+    assert m is not None, (
+        f"Supply-chain gate success line violates the output contract: {ok_lines[0]!r}"
+    )
+    workflows, pos, neg, stages = (int(group) for group in m.groups())
+    assert workflows == EXPECTED_SUPPLY_CHAIN_WORKFLOWS, (
+        f"Supply-chain workflow count {workflows} != expected "
+        f"{EXPECTED_SUPPLY_CHAIN_WORKFLOWS}"
+    )
+    assert pos == EXPECTED_SUPPLY_CHAIN_POS, (
+        f"Supply-chain POS control count {pos} != expected {EXPECTED_SUPPLY_CHAIN_POS}"
+    )
+    assert neg == EXPECTED_SUPPLY_CHAIN_NEG, (
+        f"Supply-chain NEG control count {neg} != expected {EXPECTED_SUPPLY_CHAIN_NEG}"
+    )
+    assert stages == EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES, (
+        f"Supply-chain evidence stage count {stages} != expected "
+        f"{EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES}"
+    )
+    print(ok_lines[0])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", type=Path, default=Path("_site"))
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    repo_root = Path(__file__).resolve().parent.parent
+    check_supply_chain_gate(repo_root)
     check_site(a.site)
-    check_synthetic_edge_cases(Path(__file__).resolve().parent.parent)
+    check_synthetic_edge_cases(repo_root)
     return 0
 
 
