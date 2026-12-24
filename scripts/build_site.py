@@ -1665,7 +1665,77 @@ def build(root: Path, out_dir: Path, use_github_api: bool = False) -> None:
     print(f"build_site: built {out_dir} (latest={st['latest_date']}, laws={st['core_laws']:,}, ir={st['law_ir']})")
 
 
+# --- Gate-script baseline integrity (INV-10) -------------------------------
+# CI runs this builder as stage 2 between the supply-chain gate
+# (scripts/check_supply_chain.py) and the site verification gate
+# (scripts/test_build_site.py).  Both gate scripts are pinned here by sha256:
+# replacing BOTH gate scripts with silent `raise SystemExit(0)` stubs while
+# leaving this builder genuine makes this build step exit non-zero instead of
+# letting all three CI stages pass with zero output (the `M5` mutation), and a
+# forged checker + re-pinned site test pair is rejected here too.
+#   - `scripts/check_supply_chain.py` is hashed after normalizing its
+#     BASELINE_SHA256 pin entries (`"scripts/<name>.py": "<64 hex>"`) to 64
+#     zeros (`GATE_PIN_PLACEHOLDER`), the same convention used by
+#     scripts/test_build_site.py's EXPECTED_CHECKER_SHA256.
+#   - `scripts/test_build_site.py` is hashed as raw bytes.
+# Filling the pin values below does not change this file's own normalized
+# digest, so the three scripts form a consistent pin cycle: checker pins
+# {site test, builder}; site test pins {checker}; builder pins {checker, site
+# test}.  Any single-file or two-file replacement/stub is caught by the
+# remaining genuine script.  Residual trust boundary (honest): coordinated
+# replacement of ALL THREE scripts with every pin refreshed is NOT detectable
+# in-tree — the external anchor is the `.github/workflows/ci.yml` marker
+# assertions (prepared as reports-6-ci-marker.patch because the GitHub App
+# lacks `workflows` permission) plus branch protection on `main`.
+GATE_PIN_PLACEHOLDER = "0" * 64
+GATE_PIN_ENTRY_RE = re.compile(
+    r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'
+)
+GATE_CHECKER_PIN_COUNT = 2
+EXPECTED_GATE_SHA256 = {
+    "scripts/check_supply_chain.py": "f53eceeef4bea6097e5cd5b17b8c5a7c6a48c65aeeb3efb182dd4e775a935844",
+    "scripts/test_build_site.py": "7b1e10f1c6a77b57b1e87e712ba7e2b356cedfbc525b9762b03573ce56ab898f",
+}
+
+
+def verify_gate_scripts(repo_root: Path) -> list[str]:
+    errs: list[str] = []
+    for rel, expected in sorted(EXPECTED_GATE_SHA256.items()):
+        path = repo_root / rel
+        if path.is_symlink():
+            errs.append(f"gate script `{rel}` must not be a symlink")
+            continue
+        if not path.is_file():
+            errs.append(f"gate script `{rel}` is missing")
+            continue
+        raw = path.read_bytes()
+        if rel == "scripts/check_supply_chain.py":
+            source = raw.decode("utf-8", errors="replace")
+            normalized, n_pins = GATE_PIN_ENTRY_RE.subn(
+                lambda m: m.group(1) + GATE_PIN_PLACEHOLDER + m.group(2), source
+            )
+            if n_pins != GATE_CHECKER_PIN_COUNT:
+                errs.append(
+                    f"gate script `{rel}` pin entries not found exactly "
+                    f"{GATE_CHECKER_PIN_COUNT} times (found {n_pins}): checker source was replaced"
+                )
+                continue
+            digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+        else:
+            digest = hashlib.sha256(raw).hexdigest()
+        if digest != expected:
+            errs.append(
+                f"gate script `{rel}` sha256 mismatch: expected {expected}, got {digest}"
+            )
+    return errs
+
+
 def main() -> int:
+    gate_errs = verify_gate_scripts(Path(__file__).resolve().parent.parent)
+    if gate_errs:
+        for err in gate_errs:
+            print(f"BUILD_SITE GATE INTEGRITY FAIL: {err}", file=sys.stderr)
+        return 1
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     ap.add_argument("--out", type=Path, default=Path("_site"))

@@ -43,6 +43,18 @@ Applicability to klaw-lean4/reports:
     Node/npm manifest rules are NA because `reports` contains zero Rust or Node packages; if any
     `Cargo.toml`, `Cargo.lock`, `.cargo/config(.toml)`, `package.json`, `pip.conf`, or `.pip`
     appears in the tree, this gate fails closed until corresponding checks are added.
+
+Residual trust boundary (INV-10, documented honestly):
+- The three CI scripts `scripts/check_supply_chain.py`, `scripts/test_build_site.py`, and
+  `scripts/build_site.py` pin each other's sha256 (a pin cycle rooted in no external secret).
+  Any single-file or two-file replacement/stub is caught by the remaining genuine script,
+  including the `M5` case where both gate scripts are replaced with `raise SystemExit(0)`
+  stubs — the stage 2 builder baseline check then exits non-zero.
+- Coordinated replacement of ALL THREE scripts with every pin refreshed cannot be detected
+  from inside the tree; that is the accepted trust boundary of this design.  The external
+  anchors are the `.github/workflows/ci.yml` marker-assertion steps (prepared as
+  `reports-6-ci-marker.patch`, not landed because the GitHub App lacks `workflows`
+  permission) and branch protection/ruleset review on `main`.
 """
 from __future__ import annotations
 
@@ -79,7 +91,7 @@ _REQUIRED_EVIDENCE = frozenset({
     "python_versions",
 })
 _MIN_POS_CONTROLS = 15
-_MIN_NEG_CONTROLS = 66
+_MIN_NEG_CONTROLS = 71
 _EXECUTED_CONTROLS: list[tuple[str, int]] = []
 
 
@@ -102,22 +114,41 @@ def _control_evidence_matches(pos_n: int, neg_n: int) -> bool:
 
 
 # --- Baseline integrity (INV-10) -------------------------------------------
-# The site test (scripts/test_build_site.py) is the second half of CI's gate:
-# it invokes this checker in a child process and validates this checker's exact
-# success output contract.  In the other direction, pin the site test itself by
-# sha256 here, so replacing scripts/test_build_site.py with a stub/no-op fails
-# the supply-chain gate (stage 1) instead of silently skipping site checks.
-# The site test also pins this checker's source with the value of this
-# `scripts/test_build_site.py` entry normalized to 64 zeros (avoids a circular
-# pin).  Refreshing both pins after a reviewed change to either baseline script:
-#   1. write check_supply_chain.py with BASELINE_SHA256["scripts/test_build_site.py"]
-#      = 64 zeros;
+# CI runs three scripts in order: stage 1 this checker, stage 2
+# scripts/build_site.py, stage 3 scripts/test_build_site.py.  They pin each
+# other by sha256 so that replacing one or two of them with silent
+# `raise SystemExit(0)` stubs cannot make every CI stage exit 0 with no output
+# (the `M5` both-gate-stubs mutation, and the `validNB` forged-success pair):
+#   - this checker pins scripts/test_build_site.py (raw sha256) and
+#     scripts/build_site.py (sha256 after normalizing its EXPECTED_GATE_SHA256
+#     pin entries to 64 zeros);
+#   - scripts/test_build_site.py pins this checker's source (sha256 after
+#     normalizing this BASELINE_SHA256 dict's pin entries to 64 zeros);
+#   - scripts/build_site.py pins this checker (normalized the same way) and
+#     scripts/test_build_site.py (raw sha256) and fails the stage 2 build step
+#     on mismatch, which catches the both-gate-stubs mutation.
+# Residual trust boundary: coordinated replacement of ALL THREE scripts with all
+# pins refreshed is outside in-tree detection (see module docstring).  The
+# external anchor is the ci.yml marker-assertion patch plus branch protection.
+# Refreshing all pins after a reviewed change to any of the three scripts
+# (pin entries are normalized to 64 zeros when their own file is hashed, so
+# filling them never changes an upstream digest):
+#   1. write check_supply_chain.py with both BASELINE_SHA256 values = 64 zeros;
 #   2. set EXPECTED_CHECKER_SHA256 in scripts/test_build_site.py = sha256 of the
 #      step-1 checker source;
-#   3. set BASELINE_SHA256["scripts/test_build_site.py"] below = sha256 of the
-#      step-2 scripts/test_build_site.py bytes.
+#   3. set EXPECTED_GATE_SHA256 in scripts/build_site.py: checker = the step-2
+#      value, test = sha256 of scripts/test_build_site.py bytes;
+#   4. set BASELINE_SHA256 below: test = sha256 of scripts/test_build_site.py
+#      bytes, build_site = sha256 of scripts/build_site.py with its
+#      EXPECTED_GATE_SHA256 hex values normalized to 64 zeros.
+BASELINE_PIN_PLACEHOLDER = "0" * 64
+BASELINE_PIN_ENTRY_RE = re.compile(
+    r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'
+)
+BASELINE_PIN_ENTRY_COUNTS = {"scripts/build_site.py": 2}
 BASELINE_SHA256 = {
-    "scripts/test_build_site.py": "67a6d517fe25d710d0d7a474a3531b9b3d28874f91cf680e57196bebeedb6615",
+    "scripts/build_site.py": "9d2d2cf52ba0d8166896fc23712c9ea6866cc439c5cc08936df879e0b9df53c9",
+    "scripts/test_build_site.py": "7b1e10f1c6a77b57b1e87e712ba7e2b356cedfbc525b9762b03573ce56ab898f",
 }
 
 
@@ -131,11 +162,26 @@ def check_baseline_integrity(base: Path) -> list[str]:
         if not path.is_file():
             errs.append(f"baseline `{rel}` is missing")
             continue
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        raw = path.read_bytes()
+        if rel in BASELINE_PIN_ENTRY_COUNTS:
+            source = raw.decode("utf-8", errors="replace")
+            normalized, n_pins = BASELINE_PIN_ENTRY_RE.subn(
+                lambda m: m.group(1) + BASELINE_PIN_PLACEHOLDER + m.group(2), source
+            )
+            want_pins = BASELINE_PIN_ENTRY_COUNTS[rel]
+            if n_pins != want_pins:
+                errs.append(
+                    f"baseline `{rel}` pin entries not found exactly {want_pins} times "
+                    f"(found {n_pins}): baseline script was replaced or its pin dict removed"
+                )
+                continue
+            actual = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+        else:
+            actual = hashlib.sha256(raw).hexdigest()
         if actual != expected:
             errs.append(
                 f"baseline `{rel}` sha256 mismatch: expected {expected}, got {actual} "
-                "(refresh BASELINE_SHA256 in check_supply_chain.py only with reviewed changes to the site test)"
+                "(refresh BASELINE_SHA256 in check_supply_chain.py only with reviewed baseline changes)"
             )
     return errs
 
@@ -1901,12 +1947,21 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         orig_pages = pages_path.read_text(encoding="utf-8")
         orig_dep = dep_path.read_text(encoding="utf-8")
         orig_req = req_path.read_text(encoding="utf-8")
+        checker_path = base / "scripts" / "check_supply_chain.py"
+        site_test_path = base / "scripts" / "test_build_site.py"
+        build_site_path = base / "scripts" / "build_site.py"
+        orig_checker = checker_path.read_text(encoding="utf-8")
+        orig_site_test = site_test_path.read_text(encoding="utf-8")
+        orig_build_site = build_site_path.read_text(encoding="utf-8")
 
         def reset_all() -> None:
             ci_path.write_text(orig_ci, encoding="utf-8")
             pages_path.write_text(orig_pages, encoding="utf-8")
             dep_path.write_text(orig_dep, encoding="utf-8")
             req_path.write_text(orig_req, encoding="utf-8")
+            checker_path.write_text(orig_checker, encoding="utf-8")
+            site_test_path.write_text(orig_site_test, encoding="utf-8")
+            build_site_path.write_text(orig_build_site, encoding="utf-8")
 
         # POS 2: Dependabot bumping an action SHA to another valid 40-char lowercase SHA passes
         alt_sha = "a1b2c3d4" * 5
@@ -2641,11 +2696,9 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         expect_fail("invalid YAML escape rejected", "invalid or unsupported YAML escape sequence")
 
 
-        # NEG 47-52: Checker self-integrity mutations must fail closed (INV-10).
+        # NEG 47-55: Checker self-integrity mutations must fail closed (INV-10).
         # Mutate a copy of this checker inside the isolated fixture and run it
         # as a subprocess; every mutation must exit non-zero.
-        checker_path = base / "scripts" / "check_supply_chain.py"
-        orig_checker = checker_path.read_text(encoding="utf-8")
 
         def expect_checker_fail(label: str, mutated: str) -> None:
             nonlocal neg_count
@@ -2686,18 +2739,61 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             "SystemExit(0) in run_all",
             re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    raise SystemExit(0)\n", orig_checker, count=1),
         )
-        # NEG 51: Forged control counts `return (15, 66)` at the top of
+        # NEG 51: Forged control counts `return (15, 71)` at the top of
         # run_all() meet the count floors but record no execution evidence.
         expect_checker_fail(
             "forged counts return in run_all",
-            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (15, 66)\n", orig_checker, count=1),
+            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (15, 71)\n", orig_checker, count=1),
         )
-        # NEG 52: Forged control counts `return (15, 66)` at the top of
+        # NEG 52: Forged control counts `return (15, 71)` at the top of
         # run_self_tests() skip every control without recording evidence.
         expect_checker_fail(
             "forged counts return in run_self_tests",
-            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (15, 66)\n", orig_checker, count=1),
+            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (15, 71)\n", orig_checker, count=1),
         )
+
+        # NEG 53: scripts/test_build_site.py replaced with a silent stub ->
+        # baseline sha256 mismatch fails the supply-chain gate (stage 1).
+        site_test_path.write_text(
+            "#!/usr/bin/env python3\nraise SystemExit(0)\n", encoding="utf-8"
+        )
+        expect_fail(
+            "site test silent stub replaced",
+            "baseline `scripts/test_build_site.py` sha256 mismatch",
+        )
+
+        # NEG 54: scripts/build_site.py edited without refreshing its baseline
+        # pin -> normalized sha256 mismatch fails the supply-chain gate.
+        build_site_path.write_text(orig_build_site + "\n# tampered\n", encoding="utf-8")
+        expect_fail(
+            "build site tampered",
+            "baseline `scripts/build_site.py` sha256 mismatch",
+        )
+
+        # NEG 55: Both gate scripts replaced with silent SystemExit(0) stubs
+        # (the M5 mutation) -> the genuine stage 2 builder rejects them with a
+        # non-zero exit and BUILD_SITE GATE INTEGRITY FAIL on stderr.
+        checker_path.write_text(
+            "#!/usr/bin/env python3\nraise SystemExit(0)\n", encoding="utf-8"
+        )
+        site_test_path.write_text(
+            "#!/usr/bin/env python3\nraise SystemExit(0)\n", encoding="utf-8"
+        )
+        proc_stub = subprocess.run(
+            [sys.executable, str(build_site_path), "--out", "_site_stub_neg"],
+            cwd=base, capture_output=True, text=True, timeout=120,
+        )
+        assert proc_stub.returncode != 0, (
+            "NEG `both gate scripts stubbed` build_site exited 0: "
+            f"{proc_stub.stdout} {proc_stub.stderr}"
+        )
+        assert "BUILD_SITE GATE INTEGRITY FAIL" in (proc_stub.stderr or ""), (
+            "NEG `both gate scripts stubbed` missing stage-2 integrity marker: "
+            f"{proc_stub.stderr!r}"
+        )
+        neg_count += 1
+        _record_control("neg", neg_count)
+        reset_all()
 
     return pos_count, neg_count
 

@@ -19,23 +19,33 @@ from pathlib import Path
 # `return`) cannot turn this test script into a silent exit-0 success.
 EXPECTED_SUPPLY_CHAIN_WORKFLOWS = 2
 EXPECTED_SUPPLY_CHAIN_POS = 15
-EXPECTED_SUPPLY_CHAIN_NEG = 68
+EXPECTED_SUPPLY_CHAIN_NEG = 71
 EXPECTED_SUPPLY_CHAIN_EVIDENCE_STAGES = 7
 # Baseline integrity: pin the checker source itself by sha256 so even a stub
-# that prints the exact success line is rejected.  The checker in turn pins
-# this file's raw sha256 in BASELINE_SHA256.  To avoid a circular pin, the
-# checker digest is computed with the value of its `scripts/test_build_site.py`
-# BASELINE_SHA256 entry normalized to 64 zeros (`CHECKER_HASH_PLACEHOLDER`).
-# Refreshing both pins after a reviewed change to either baseline script:
-#   1. write check_supply_chain.py with BASELINE_SHA256["scripts/test_build_site.py"]
-#      = 64 zeros;
-#   2. set EXPECTED_CHECKER_SHA256 below = sha256(checker source from step 1);
-#   3. set check_supply_chain.py BASELINE_SHA256["scripts/test_build_site.py"]
-#      = sha256(this file as saved in step 2).
+# that prints the exact success line is rejected.  Three CI scripts pin each
+# other (checker <-> site test <-> builder) without a circular digest:
+#   - this file pins the checker (EXPECTED_CHECKER_SHA256, computed after
+#     normalizing the checker's BASELINE_SHA256 pin entries to 64 zeros);
+#   - the checker pins this file's raw sha256 and scripts/build_site.py's
+#     normalized sha256 in BASELINE_SHA256;
+#   - scripts/build_site.py pins both gate scripts and fails the stage 2 build
+#     step on mismatch, which kills the `M5` both-gate-stubs mutation.
+# Any single-file or two-file replacement/stub is caught by the remaining
+# genuine script; coordinated replacement of ALL THREE scripts with refreshed
+# pins is the documented residual trust boundary (the external anchor is the
+# ci.yml marker-assertion patch plus branch protection).
+# Refreshing pins after a reviewed baseline change (see check_supply_chain.py):
+#   1. write check_supply_chain.py with BASELINE_SHA256 values = 64 zeros;
+#   2. set EXPECTED_CHECKER_SHA256 below = sha256 of the step-1 checker source;
+#   3. set EXPECTED_GATE_SHA256 in scripts/build_site.py (checker = step 2,
+#      test = sha256 of this file's bytes);
+#   4. set BASELINE_SHA256 in check_supply_chain.py (test = raw sha256 of this
+#      file, build_site = normalized sha256 of scripts/build_site.py).
 CHECKER_HASH_PLACEHOLDER = "0" * 64
-EXPECTED_CHECKER_SHA256 = "5042f5844ab5a2e41c43fce729f4e26e92f236a707226ca0aab1c6ce946e02e7"
+EXPECTED_CHECKER_SHA256 = "f53eceeef4bea6097e5cd5b17b8c5a7c6a48c65aeeb3efb182dd4e775a935844"
+CHECKER_BASELINE_PIN_COUNT = 2
 CHECKER_BASELINE_ENTRY_RE = re.compile(
-    r'(?m)^(\s*"scripts/test_build_site\.py":\s*")[0-9a-f]{64}(")'
+    r'(?m)^(\s*"scripts/[A-Za-z0-9_.-]+":\s*")[0-9a-f]{64}(")'
 )
 SUPPLY_CHAIN_OK_RE = re.compile(
     r"^SUPPLY-CHAIN CHECK OK \("
@@ -240,10 +250,10 @@ def check_supply_chain_gate(repo_root: Path) -> None:
     normalized, n_match = CHECKER_BASELINE_ENTRY_RE.subn(
         lambda m: m.group(1) + CHECKER_HASH_PLACEHOLDER + m.group(2), checker_src
     )
-    assert n_match == 1, (
-        "checker baseline entry `scripts/test_build_site.py` not found exactly once "
-        f"in check_supply_chain.py (found {n_match}); checker source was replaced or "
-        "the BASELINE_SHA256 pin was removed"
+    assert n_match == CHECKER_BASELINE_PIN_COUNT, (
+        f"checker baseline pin entries `scripts/*.py` not found exactly "
+        f"{CHECKER_BASELINE_PIN_COUNT} times in check_supply_chain.py (found {n_match}); "
+        "checker source was replaced or the BASELINE_SHA256 pin was removed"
     )
     checker_digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
     assert checker_digest == EXPECTED_CHECKER_SHA256, (
