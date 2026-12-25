@@ -148,7 +148,7 @@ BASELINE_PIN_ENTRY_RE = re.compile(
 BASELINE_PIN_ENTRY_COUNTS = {"scripts/build_site.py": 2}
 BASELINE_SHA256 = {
     "scripts/build_site.py": "ef72cd8fd2919c13afb24188a8c3bfbc45ec376dcfc5336fc692949078052532",
-    "scripts/test_build_site.py": "919d3d73af9c25a04975af06ed86948aa2798ea7a63084e3857ca3c7878de0c3",
+    "scripts/test_build_site.py": "760f8badc7e4ed0ea453647a8288a8221c5754aab856271c065aeea3c8bd3cb3",
 }
 
 
@@ -2553,12 +2553,24 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         _record_control("neg", neg_count)
 
         # NEG 26-28: `actions/checkout` `with:` allowlist — ref / repository / path (BLK-1)
-        checkout_block = (
-            "      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0\n"
-            "        with:\n"
-            "          persist-credentials: false\n"
+        # Resolve the checkout step block from the live ci.yml fixture instead
+        # of hardcoding one action SHA/version comment, so a reviewed
+        # dependabot SHA bump (e.g. #7 checkout v4.4.0 -> v7.0.1) does not break
+        # the self-test while the allowlist control stays exercised.  The fixture
+        # structure is still exact: 6-space `- uses:` step, 8-space `with:`,
+        # 10-space `persist-credentials: false`.  A missing block fails closed.
+        m_checkout = re.search(
+            r"^      - uses: actions/checkout@[0-9a-f]{40}\b[^\n]*\n"
+            r"        with:\n"
+            r"          persist-credentials: false\n",
+            orig_ci,
+            re.MULTILINE,
         )
-        assert checkout_block in orig_ci
+        assert m_checkout is not None, (
+            "self-test fixture: ci.yml must contain a pinned `actions/checkout` "
+            "step with `persist-credentials: false`"
+        )
+        checkout_block = m_checkout.group(0)
         for label, extra_line, key in (
             ("checkout with.ref: main", "          ref: main\n", "ref"),
             ("checkout with.repository: evil/repo", "          repository: evil/repo\n", "repository"),
