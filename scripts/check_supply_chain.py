@@ -7,6 +7,11 @@ Applicability to klaw-lean4/reports:
   1. `.github/dependabot.yml` strict allowlist parser (`github-actions` + `pip`, weekly `main`,
      bounded PR limit 1..5, fail-closed on unknown/dangerous keys such as
      `insecure-external-code-execution`, `registries`, flow collections, quoted keys, or auto-merge).
+     klaw-spec#45 extension: `schedule.day` lowercase `monday`..`sunday`, `schedule.time` 24-hour
+     `HH:MM` (00:00~23:59), `schedule.timezone` `Asia/Seoul` only, `groups.<name>.patterns` block
+     list, `groups.<name>.update-types` block list with `minor`/`patch` only (`major` rejected),
+     and `ignore` block list items of the single key `- dependency-name:` with value `klaw-*` or
+     `ksem-*` only.
   2. `.github/workflows/*.{yml,yaml}` and `.github/actions/**/action.{yml,yaml}` audit:
      - 40-char lowercase commit SHA pinning on all `uses:` steps (including quoted/colon-spaced
        keys and multi-line plain scalars; flow mappings, anchors/aliases/tags, and block-scalar
@@ -78,7 +83,7 @@ from pathlib import Path
 # turn this gate into a vacuous exit 0.  Likewise every POS/NEG self-test
 # control records its ordinal in _EXECUTED_CONTROLS as it completes, and the
 # returned counts are only trusted when the recorded ordinals are exactly
-# 1..pos and 1..neg, so a forged `return (15, 66)` at the top of run_all()
+# 1..pos and 1..neg, so a forged `return (16, 83)` at the top of run_all()
 # or run_self_tests() cannot impersonate executed controls (INV-03/INV-10).
 _EXECUTED_EVIDENCE: set[str] = set()
 _REQUIRED_EVIDENCE = frozenset({
@@ -90,8 +95,8 @@ _REQUIRED_EVIDENCE = frozenset({
     "actions",
     "python_versions",
 })
-_MIN_POS_CONTROLS = 15
-_MIN_NEG_CONTROLS = 73
+_MIN_POS_CONTROLS = 16
+_MIN_NEG_CONTROLS = 83
 _EXECUTED_CONTROLS: list[tuple[str, int]] = []
 
 
@@ -148,7 +153,7 @@ BASELINE_PIN_ENTRY_RE = re.compile(
 BASELINE_PIN_ENTRY_COUNTS = {"scripts/build_site.py": 2}
 BASELINE_SHA256 = {
     "scripts/build_site.py": "ef72cd8fd2919c13afb24188a8c3bfbc45ec376dcfc5336fc692949078052532",
-    "scripts/test_build_site.py": "760f8badc7e4ed0ea453647a8288a8221c5754aab856271c065aeea3c8bd3cb3",
+    "scripts/test_build_site.py": "d1cf3ba6f2bc17f9de05a6e6b97cf99b401b870aa9f7fabfd5de4fa6ebcc7e1f",
 }
 
 
@@ -231,9 +236,24 @@ ALLOWED_DEP_ENTRY_KEYS = {
     "directory",
     "target-branch",
     "schedule",
+    "groups",
+    "ignore",
     "open-pull-requests-limit",
     "commit-message",
 }
+DEPENDABOT_ALLOWED_DAYS = frozenset({
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+})
+DEPENDABOT_ALLOWED_UPDATE_TYPES = frozenset({"minor", "patch"})
+DEPENDABOT_ALLOWED_IGNORE_DEPENDENCIES = frozenset({"klaw-*", "ksem-*"})
+DEPENDABOT_ALLOWED_TIMEZONES = frozenset({"Asia/Seoul"})
+DEPENDABOT_SCHEDULE_TIME_RE = re.compile(r"^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
 REQUIRED_REQ_PACKAGES = {"pillow", "fonttools", "brotli"}
 ALLOWED_REQ_PACKAGES = frozenset(REQUIRED_REQ_PACKAGES)
 ALLOWED_CHECKOUT_WITH_KEYS = {"persist-credentials"}
@@ -844,6 +864,11 @@ def check_dependabot_text(dtxt: str) -> list[str]:
     entry_indent: int | None = None
     in_sched: int | None = None
     in_commit_msg: int | None = None
+    in_groups: int | None = None
+    cur_group: tuple[str, int] | None = None
+    in_patterns: int | None = None
+    in_update_types: int | None = None
+    in_ignore: int | None = None
 
     for lineno, raw in enumerate(dtxt.splitlines(), 1):
         leading = len(raw) - len(raw.lstrip(" \t"))
@@ -863,6 +888,7 @@ def check_dependabot_text(dtxt: str) -> list[str]:
         if leading == 0:
             in_updates = False
             in_sched = in_commit_msg = None
+            in_groups = cur_group = in_patterns = in_update_types = in_ignore = None
             kv_raw = split_yaml_kv(trimmed, return_raw_key=True)
             if kv_raw is None:
                 errs.append(f"dependabot.yml:{lineno}: malformed top-level line")
@@ -888,9 +914,62 @@ def check_dependabot_text(dtxt: str) -> list[str]:
             in_commit_msg = None
         if in_sched is not None and leading <= in_sched:
             in_sched = None
+        if in_patterns is not None and leading <= in_patterns:
+            in_patterns = None
+        if in_update_types is not None and leading <= in_update_types:
+            in_update_types = None
+        if cur_group is not None and leading <= cur_group[1]:
+            cur_group = None
+        if in_groups is not None and leading <= in_groups:
+            in_groups = None
+            cur_group = None
+            in_patterns = None
+            in_update_types = None
+        if in_ignore is not None and leading <= in_ignore:
+            in_ignore = None
 
         if trimmed.startswith("- "):
             item = trimmed[2:].strip()
+            if in_patterns is not None and leading > in_patterns:
+                if not unquote_scalar(item):
+                    errs.append(
+                        f"dependabot.yml:{lineno}: empty `groups.<name>.patterns` item: `{trimmed}`"
+                    )
+                continue
+            if in_update_types is not None and leading > in_update_types:
+                ut = unquote_scalar(item)
+                if ut not in DEPENDABOT_ALLOWED_UPDATE_TYPES:
+                    errs.append(
+                        f"dependabot.yml:{lineno}: `groups.<name>.update-types` value `{ut}` "
+                        "is not allowed (allowlist: minor, patch; major forbidden)"
+                    )
+                continue
+            if in_ignore is not None and leading > in_ignore:
+                ikv_raw = split_yaml_kv(item, return_raw_key=True)
+                if ikv_raw is None:
+                    errs.append(
+                        f"dependabot.yml:{lineno}: `ignore` item must be `- dependency-name: ...`: `{trimmed}`"
+                    )
+                    continue
+                ik, iv = ikv_raw
+                if ik[:1] in ('"', "'"):
+                    errs.append(f"dependabot.yml:{lineno}: quoted key `{ik}` is forbidden")
+                    continue
+                if ik == "<<":
+                    errs.append(f"dependabot.yml:{lineno}: YAML merge key `<<` is forbidden")
+                    continue
+                ikv = unquote_scalar(iv)
+                if ik != "dependency-name":
+                    errs.append(
+                        f"dependabot.yml:{lineno}: unsupported `ignore` item key `{ik}` "
+                        "(allowlist: dependency-name)"
+                    )
+                elif ikv not in DEPENDABOT_ALLOWED_IGNORE_DEPENDENCIES:
+                    errs.append(
+                        f"dependabot.yml:{lineno}: `ignore.dependency-name` value `{ikv}` "
+                        "is not allowed (allowlist: klaw-*, ksem-*)"
+                    )
+                continue
             kv_raw = split_yaml_kv(item, return_raw_key=True)
             if kv_raw is not None and kv_raw[0][:1] in ('"', "'"):
                 errs.append(f"dependabot.yml:{lineno}: quoted key `{kv_raw[0]}` is forbidden")
@@ -910,10 +989,12 @@ def check_dependabot_text(dtxt: str) -> list[str]:
                         "interval": "",
                         "limit": None,
                         "prefix": "",
+                        "sched_keys": set(),
                         "seen_keys": {"package-ecosystem"},
                     }
                 )
                 in_sched = in_commit_msg = None
+                in_groups = cur_group = in_patterns = in_update_types = in_ignore = None
                 continue
             errs.append(f"dependabot.yml:{lineno}: invalid list item `{trimmed}`")
             continue
@@ -933,10 +1014,30 @@ def check_dependabot_text(dtxt: str) -> list[str]:
         cur = entries[-1]
 
         if in_sched is not None and leading > in_sched:
-            if rk == "interval" and not cur["interval"]:
-                cur["interval"] = v
-            else:
+            if rk not in ("interval", "day", "time", "timezone") or rk in cur["sched_keys"]:
                 errs.append(f"dependabot.yml:{lineno}: unsupported or duplicate schedule key `{rk}`")
+            else:
+                cur["sched_keys"].add(rk)
+                if rk == "interval":
+                    cur["interval"] = v
+                elif rk == "day":
+                    if v not in DEPENDABOT_ALLOWED_DAYS:
+                        errs.append(
+                            f"dependabot.yml:{lineno}: `schedule.day` value `{v}` is not allowed "
+                            "(allowlist: monday, tuesday, wednesday, thursday, friday, saturday, sunday)"
+                        )
+                elif rk == "time":
+                    if not DEPENDABOT_SCHEDULE_TIME_RE.fullmatch(v):
+                        errs.append(
+                            f"dependabot.yml:{lineno}: `schedule.time` value `{v}` must be 24-hour "
+                            "`HH:MM` (00:00~23:59, exactly two digits each)"
+                        )
+                elif rk == "timezone":
+                    if v not in DEPENDABOT_ALLOWED_TIMEZONES:
+                        errs.append(
+                            f"dependabot.yml:{lineno}: `schedule.timezone` value `{v}` is not allowed "
+                            "(allowlist: Asia/Seoul)"
+                        )
             continue
 
         if in_commit_msg is not None and leading > in_commit_msg:
@@ -944,6 +1045,59 @@ def check_dependabot_text(dtxt: str) -> list[str]:
                 cur["prefix"] = v
             else:
                 errs.append(f"dependabot.yml:{lineno}: unsupported or duplicate commit-message key `{rk}`")
+            continue
+
+        if in_patterns is not None and leading > in_patterns:
+            errs.append(
+                f"dependabot.yml:{lineno}: `groups.<name>.patterns` must be a block list of "
+                f"`- item` entries: `{trimmed}`"
+            )
+            continue
+
+        if in_update_types is not None and leading > in_update_types:
+            errs.append(
+                f"dependabot.yml:{lineno}: `groups.<name>.update-types` must be a block list of "
+                f"`- item` entries: `{trimmed}`"
+            )
+            continue
+
+        if in_ignore is not None and leading > in_ignore:
+            errs.append(
+                f"dependabot.yml:{lineno}: `ignore` items allow only a single `- dependency-name:` "
+                f"key (continuation/extra key forbidden): `{trimmed}`"
+            )
+            continue
+
+        if in_groups is not None and leading > in_groups:
+            if cur_group is None:
+                if v != "":
+                    errs.append(
+                        f"dependabot.yml:{lineno}: `groups` definition `{rk}` must be a block "
+                        f"mapping (got `{v}`)"
+                    )
+                else:
+                    cur_group = (rk, leading)
+            elif rk == "patterns":
+                if v == "":
+                    in_patterns = leading
+                else:
+                    errs.append(
+                        f"dependabot.yml:{lineno}: `groups.<name>.patterns` must be a block list "
+                        f"(got `{v}`)"
+                    )
+            elif rk == "update-types":
+                if v == "":
+                    in_update_types = leading
+                else:
+                    errs.append(
+                        f"dependabot.yml:{lineno}: `groups.<name>.update-types` must be a block list "
+                        f"(got `{v}`)"
+                    )
+            else:
+                errs.append(
+                    f"dependabot.yml:{lineno}: unsupported `groups` definition key `{rk}` "
+                    "(allowlist: patterns, update-types)"
+                )
             continue
 
         if leading != entry_indent:
@@ -967,6 +1121,10 @@ def check_dependabot_text(dtxt: str) -> list[str]:
             in_sched = leading
         elif rk == "commit-message" and v == "":
             in_commit_msg = leading
+        elif rk == "groups" and v == "":
+            in_groups = leading
+        elif rk == "ignore" and v == "":
+            in_ignore = leading
         else:
             errs.append(f"dependabot.yml:{lineno}: invalid value for `{rk}`: `{v}`")
 
@@ -2205,6 +2363,46 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         _record_control("pos", pos_count)
         reset_all()
 
+        def extended_dep(text: str) -> str:
+            ext = text.replace(
+                '    schedule:\n      interval: "weekly"\n'
+                '    open-pull-requests-limit: 5\n'
+                '    commit-message:\n'
+                '      prefix: "ci(deps)"\n',
+                '    schedule:\n      interval: "weekly"\n      day: "monday"\n'
+                '      time: "09:00"\n      timezone: "Asia/Seoul"\n'
+                '    groups:\n      bundle:\n        patterns:\n          - "actions/*"\n'
+                '        update-types:\n          - "minor"\n          - "patch"\n'
+                '    open-pull-requests-limit: 5\n'
+                '    commit-message:\n'
+                '      prefix: "ci(deps)"\n',
+                1,
+            )
+            ext = ext.replace(
+                '    schedule:\n      interval: "weekly"\n'
+                '    open-pull-requests-limit: 5\n'
+                '    commit-message:\n'
+                '      prefix: "chore(deps)"\n',
+                '    schedule:\n      interval: "weekly"\n      day: "sunday"\n'
+                '      time: "23:59"\n      timezone: "Asia/Seoul"\n'
+                '    ignore:\n      - dependency-name: "klaw-*"\n'
+                '      - dependency-name: "ksem-*"\n'
+                '    open-pull-requests-limit: 5\n'
+                '    commit-message:\n'
+                '      prefix: "chore(deps)"\n',
+                1,
+            )
+            assert ext.count("Asia/Seoul") == 2, "self-test fixture: extended dependabot.yml build failed"
+            return ext
+
+        # POS 16: Extended Dependabot allowlist — schedule day/time/timezone,
+        # groups patterns/update-types block lists, ignore dependency-name (klaw-*/ksem-*)
+        dep_path.write_text(extended_dep(orig_dep), encoding="utf-8")
+        assert check_repo(base) == [], f"extended dependabot allowlist must pass: {check_repo(base)}"
+        pos_count += 1
+        _record_control("pos", pos_count)
+        reset_all()
+
         def expect_fail(label: str, substr: str) -> None:
             nonlocal neg_count
             res = check_repo(base)
@@ -2796,17 +2994,17 @@ def run_self_tests(root: Path) -> tuple[int, int]:
             "SystemExit(0) in run_all",
             re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    raise SystemExit(0)\n", orig_checker, count=1),
         )
-        # NEG 51: Forged control counts `return (15, 73)` at the top of
+        # NEG 51: Forged control counts `return (16, 83)` at the top of
         # run_all() meet the count floors but record no execution evidence.
         expect_checker_fail(
             "forged counts return in run_all",
-            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (15, 73)\n", orig_checker, count=1),
+            re.sub(r"(def run_all\(root: Path\)[^:]*:\n)", r"\1    return (16, 83)\n", orig_checker, count=1),
         )
-        # NEG 52: Forged control counts `return (15, 73)` at the top of
+        # NEG 52: Forged control counts `return (16, 83)` at the top of
         # run_self_tests() skip every control without recording evidence.
         expect_checker_fail(
             "forged counts return in run_self_tests",
-            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (15, 73)\n", orig_checker, count=1),
+            re.sub(r"(def run_self_tests\(root: Path\)[^:]*:\n)", r"\1    return (16, 83)\n", orig_checker, count=1),
         )
 
         # NEG 53: scripts/test_build_site.py replaced with a silent stub ->
@@ -2895,6 +3093,102 @@ def run_self_tests(root: Path) -> tuple[int, int]:
         _record_control("neg", neg_count)
         reset_all()
 
+        # NEG 74-83: Extended Dependabot allowlist bypasses and weakened values fail closed (INV-10)
+        base_ext_dep = extended_dep(orig_dep)
+
+        # NEG 74: `schedule.day` case variant is rejected.
+        dep_path.write_text(base_ext_dep.replace('day: "monday"', 'day: "Monday"', 1), encoding="utf-8")
+        expect_fail("dependabot schedule day invalid", "`schedule.day` value `Monday` is not allowed")
+
+        # NEG 75: `schedule.time` single-digit hour is rejected.
+        dep_path.write_text(base_ext_dep.replace('time: "09:00"', 'time: "9:00"', 1), encoding="utf-8")
+        expect_fail("dependabot schedule time malformed", "`schedule.time` value `9:00` must be 24-hour")
+
+        # NEG 76: `schedule.timezone` other than Asia/Seoul is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace('timezone: "Asia/Seoul"', 'timezone: "UTC"', 1),
+            encoding="utf-8",
+        )
+        expect_fail("dependabot schedule timezone invalid", "`schedule.timezone` value `UTC` is not allowed")
+
+        # NEG 77: Unknown `schedule` key is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace('      time: "09:00"\n', '      time: "09:00"\n      cron: "0 9 * * 1"\n', 1),
+            encoding="utf-8",
+        )
+        expect_fail("dependabot schedule unknown key", "unsupported or duplicate schedule key `cron`")
+
+        # NEG 78: `groups.<name>.update-types` with `major` is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace(
+                '          - "minor"\n          - "patch"\n',
+                '          - "minor"\n          - "major"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail(
+            "dependabot group update-types major",
+            "`groups.<name>.update-types` value `major` is not allowed",
+        )
+
+        # NEG 79: Unknown `groups` definition key is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace(
+                '        patterns:\n          - "actions/*"\n',
+                '        exclude-patterns:\n          - "actions/*"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail(
+            "dependabot group unknown key",
+            "unsupported `groups` definition key `exclude-patterns`",
+        )
+
+        # NEG 80: `ignore.dependency-name` wildcard pattern is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace('      - dependency-name: "klaw-*"\n', '      - dependency-name: "*"\n', 1),
+            encoding="utf-8",
+        )
+        expect_fail("dependabot ignore wildcard", "`ignore.dependency-name` value `*` is not allowed")
+
+        # NEG 81: Continuation key after an `ignore` item is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace(
+                '      - dependency-name: "klaw-*"\n',
+                '      - dependency-name: "klaw-*"\n        versions:\n          - "<1.0.0"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail(
+            "dependabot ignore continuation key",
+            "`ignore` items allow only a single `- dependency-name:`",
+        )
+
+        # NEG 82: `ignore` item key other than dependency-name is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace(
+                '      - dependency-name: "klaw-*"\n',
+                '      - versions:\n          - "<1.0.0"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("dependabot ignore item key", "unsupported `ignore` item key `versions`")
+
+        # NEG 83: Scalar `ignore:` value is rejected.
+        dep_path.write_text(
+            base_ext_dep.replace(
+                '    ignore:\n      - dependency-name: "klaw-*"\n      - dependency-name: "ksem-*"\n',
+                '    ignore: "klaw-*"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        expect_fail("dependabot ignore scalar", "invalid value for `ignore`: `klaw-*`")
+
     return pos_count, neg_count
 
 
@@ -2927,7 +3221,7 @@ def run_all(root: Path) -> tuple[int, int]:
         or result[1] < _MIN_NEG_CONTROLS
         or not _control_evidence_matches(result[0], result[1])
     ):
-        # A forged `return (15, 66)` in run_self_tests() lands here: the
+        # A forged `return (16, 83)` in run_self_tests() lands here: the
         # counts meet the floors but no control recorded execution evidence.
         print(
             "SUPPLY-CHAIN FAIL: checker self-integrity: self-test result "
@@ -2975,7 +3269,7 @@ def main() -> int:
         or not _control_evidence_matches(result[0], result[1])
     ):
         # Early `return` in run_all() lands here with result=None, and a
-        # forged `return (15, 66)` lands here with no execution evidence.
+        # forged `return (16, 83)` lands here with no execution evidence.
         print(
             "SUPPLY-CHAIN FAIL: checker self-integrity: run_all returned "
             f"{result!r} with executed evidence {sorted(_EXECUTED_EVIDENCE)} "
