@@ -1693,8 +1693,8 @@ GATE_PIN_ENTRY_RE = re.compile(
 )
 GATE_CHECKER_PIN_COUNT = 2
 EXPECTED_GATE_SHA256 = {
-    "scripts/check_supply_chain.py": "d4ca013e5ab6457e2875f78ede83ce1c80e6f10ea807b2c55c9cfd2c3d411d81",
-    "scripts/test_build_site.py": "760f8badc7e4ed0ea453647a8288a8221c5754aab856271c065aeea3c8bd3cb3",
+    "scripts/check_supply_chain.py": "a032a2fd828298ba33acd1cad56f98bcb10591ddd074f13279a245fab8edf8a8",
+    "scripts/test_build_site.py": "d1cf3ba6f2bc17f9de05a6e6b97cf99b401b870aa9f7fabfd5de4fa6ebcc7e1f",
 }
 
 
